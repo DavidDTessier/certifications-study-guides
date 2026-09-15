@@ -1,0 +1,140 @@
+# ============================================================
+# Section 4: Managing Operations — Cloud Build CI/CD Pipeline
+# ============================================================
+# Cloud Build pipeline that:
+#   1. Builds container image
+#   2. Scans for vulnerabilities (On-Demand Scanning)
+#   3. Generates SBOM
+#   4. Verifies with Binary Authorization
+#   5. Deploys to GKE (only if policy passes)
+# ============================================================
+
+substitutions:
+  _PROJECT_ID: "security-engineer-demo"
+  _REGION: "us-central1"
+  _REPO: "prod-repo"
+  _CLUSTER: "prod-cluster"
+  _NAMESPACE: "production"
+
+steps:
+  # -----------------------------------------------------------
+  # Step 1: Build container image
+  # -----------------------------------------------------------
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    entrypoint: /bin/bash
+    args:
+      - -c
+      - |
+        docker build -t ${_REGION}-docker.pkg.dev/$_PROJECT_ID/$_REPO/${_SERVICE}:latest -f ./Dockerfile . &&
+        docker image inspect ${_REGION}-docker.pkg.dev/$_PROJECT_ID/$_REPO/${_SERVICE}:latest --format '{{index .RepoTags 0}}@{{.Id}}' > /workspace/image-digest.txt &&
+        cat /workspace/image-digest.txt
+
+  # -----------------------------------------------------------
+  # Step 2: Scan image for vulnerabilities (On-Demand Scanning)
+  # -----------------------------------------------------------
+  - id: scan
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: /bin/bash
+    args:
+      - -c
+      - |
+        IMAGE_REF=$(cat /workspace/image-digest.txt)
+        echo "Scanning image: $IMAGE_REF"
+
+        # Trigger On-Demand Scanning
+        SCAN_RESULT=$(gcloud artifacts docker images scan $IMAGE_REF \
+          --format='value(response.scan)' 2>&1)
+
+        echo "Scan ID: $SCAN_RESULT"
+
+        # Check severity
+        SEVERITY=$(gcloud artifacts docker images list-vulnerabilities $SCAN_RESULT \
+          --format='value(vulnerability.effectiveSeverity)' 2>&1)
+
+        echo "Vulnerabilities found: $SEVERITY"
+
+        # Fail build if critical/high severity vulnerabilities found
+        if echo "$SEVERITY" | grep -q "CRITICAL\|HIGH"; then
+          echo "ERROR: Critical or high severity vulnerabilities detected!"
+          exit 1
+        fi
+
+        # Save scan result
+        echo "$SCAN_RESULT" > /workspace/scan_id.txt
+
+  # -----------------------------------------------------------
+  # Step 3: Generate SBOM (Software Bill of Materials)
+  # -----------------------------------------------------------
+  - id: sbom
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: /bin/bash
+    args:
+      - -c
+      - |
+        IMAGE_REF=$(cat /workspace/image-digest.txt)
+        gcloud artifacts sbom create sbom-$(date +%Y%m%d) \
+          --image="$IMAGE_REF" \
+          --format=SPDX
+
+        echo "SBOM generated for $IMAGE_REF"
+
+  # -----------------------------------------------------------
+  # Step 4: Verify image with Binary Authorization
+  # -----------------------------------------------------------
+  - id: verify
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: /bin/bash
+    args:
+      - -c
+      - |
+        IMAGE_REF=$(cat /workspace/image-digest.txt)
+        SCAN_ID=$(cat /workspace/scan_id.txt)
+
+        echo "Verifying image with Binary Authorization..."
+
+        # Check if image has required attestations
+        gcloud binauthz attestations list \
+          --project="$_PROJECT_ID" \
+          --attestor="prod-attestor" \
+          --filter="image=$IMAGE_REF"
+
+        if [ $? -ne 0 ]; then
+          echo "ERROR: Image not attested by prod-attestor!"
+          exit 1
+        fi
+
+        echo "Image verified: $IMAGE_REF"
+
+  # -----------------------------------------------------------
+  # Step 5: Deploy to GKE (only if all checks passed)
+  # -----------------------------------------------------------
+  - id: deploy
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: /bin/bash
+    args:
+      - -c
+      - |
+        IMAGE_REF=$(cat /workspace/image-digest.txt)
+
+        echo "Deploying to GKE cluster..."
+
+        # Get cluster credentials
+        gcloud container clusters get-credentials $_CLUSTER \
+          --zone=$_REGION \
+          --project="$_PROJECT_ID"
+
+        # Update deployment
+        kubectl set image deployment/$_SERVICE \
+          ${_SERVICE}=$IMAGE_REF \
+          --namespace=$_NAMESPACE
+
+        # Verify deployment
+        kubectl rollout status deployment/$_SERVICE \
+          --namespace=$_NAMESPACE \
+          --timeout=300s
+
+        echo "Deployment successful!"
+
+images:
+  - ${_REGION}-docker.pkg.dev/$_PROJECT_ID/$_REPO/${_SERVICE}:latest

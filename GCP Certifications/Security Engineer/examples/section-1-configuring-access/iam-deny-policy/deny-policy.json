@@ -1,0 +1,38 @@
+{
+  "displayName": "Block-Sensitive-Permissions",
+  "description": "Deny policy to prevent dangerous permissions from being granted to non-admin users",
+  "rules": [
+    {
+      "denyRule": {
+        "deniedPrincipals": ["user:*"],
+        "deniedPermissions": [
+          "resourcemanager.organizations.setIamPolicy",
+          "resourcemanager.projects.delete",
+          "billing.accounts.update",
+          "compute.instances.delete",
+          "storage.buckets.delete"
+        ],
+        "excludePrincipals": [
+          "group:security-admins@example.com",
+          "group:org-owners@example.com"
+        ],
+        "effect": "DENY"
+      }
+    },
+    {
+      "denyRule": {
+        "deniedPrincipals": ["serviceAccount:*"],
+        "deniedPermissions": [
+          "iam.serviceAccounts.setIamPolicy",
+          "iam.serviceAccounts.actAs"
+        ],
+        "condition": {
+          "title": "exclude-prod-sa",
+          "description": "Allow production service accounts to act as",
+          "expression": "!resource.name.contains('prod-')"
+        },
+        "effect": "DENY"
+      }
+    }
+  ]
+}
