@@ -1354,6 +1354,31 @@ Testing and proofs of concept
 * [Mulit-cloud - Hybrid Design Patterns](https://cloud.google.com/architecture/hybrid-and-multi-cloud-architecture-patterns)
 * 
 
+### Google Distributed Cloud
+
+[Google Distributed Cloud](https://cloud.google.com/distributed-cloud/docs) is a portfolio of fully managed hardware and software solutions that extends Google Cloud into sovereign settings and private data centers. It is relevant to the Professional Cloud Architect exam when designing for regulated industries, edge workloads, and hybrid environments.
+
+#### Components
+
+*   **Connected**: Brings Google Cloud infrastructure and services closer to where your data is generated and consumed. Optimized for low-latency edge workloads across retail, finance, telecom, manufacturing, media, and public sectors.
+*   **Air-gapped**: A fully disconnected solution consisting of hardware and software with no Google Cloud link. Supports regulatory compliance plus ML and data services in isolated environments.
+*   **Software-only**: Google-provided code that runs on customer bare metal or VMware infrastructure.
+*   **Gemini on Connected API**: Runs local Gemini inference via Confidential VMs on certified hardware.
+
+#### Use cases
+
+*   Sovereign environments and regulated industries
+*   On-premises expansion where data residency is required
+*   Edge AI and low-latency workloads
+*   Air-gapped security boundaries
+
+#### Architectural trade-offs
+
+*   **Connectivity vs. isolation**: Connected offers lower latency through Google Cloud integration; air-gapped provides stronger isolation at the cost of management overhead.
+*   **Edge networking**: Consider latency, bandwidth, and SLA requirements when choosing between Distributed Cloud edge options and traditional Cloud Interconnect/VPN.
+*   **CVM-based hosting models**: Gemini on Connected runs inference inside Confidential VMs, which affects security and compliance design decisions.
+
+Reference: [Google Distributed Cloud documentation](https://cloud.google.com/distributed-cloud/docs)
 
 ### Security protection (e.g. intrusion protection, access control, firewalls)
 **Access Control**

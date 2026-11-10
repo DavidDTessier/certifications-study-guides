@@ -205,6 +205,7 @@ Best practices to reduce latency:
     -   Leverage VPC Service controls
     -   Cloud Identity-Aware Proxy (IAP)
     -   Cloud Armor
+    -   DNS Armor (Advanced Threat Detection)
 *   Control access to resources
     -   Assigning IAM roles with least privileged approach. Only necessary access should be granted to your resources.
 
@@ -3465,6 +3466,81 @@ gcloud dns response-policies create NAME \
 ```
 
 If your GKE cluster is zonal, specify the `--location=LOCATION` which is the same ZONE that the gke cluster resides in, example: `us-east1-a`
+
+## DNS Armor (Advanced Threat Detection)
+
+[DNS Armor](https://cloud.google.com/dns/docs/threat-detection), powered by **Infoblox**, is a fully-managed service that provides DNS-layer security for your Google Cloud workloads. No additional software installation is required.
+
+### What it does
+
+DNS Armor's advanced threat detector identifies malicious activity at the earliest point in the attack chain — the DNS query — without adding operational complexity or performance overhead. It protects Compute Engine and GKE instances by inspecting internet-bound DNS queries.
+
+Key characteristics:
+
+*   **Threat checking** is supported for **Compute Engine and GKE instances**.
+*   DNS queries are processed and analyzed **within your existing cloud infrastructure** — there is no need to redirect traffic to a third-party proxy.
+*   When enabled, DNS Armor securely sends **internet-bound DNS query logs** to a dedicated deployment of the Infoblox threat engine within Google Cloud.
+*   The Infoblox threat engine uses **threat intelligence feeds** combined with **AI-based behavioral analysis** to detect malicious domains.
+*   Detected threats automatically generate **DNS Armor threat logs** written to **Cloud Logging**.
+*   It is **globally configured** at the project level but **operates independently per region**.
+*   Can be enabled for **all VPC networks** with the ability to **exclude up to 100 specific networks**.
+*   Analysis is **asynchronous**, so it adds **no additional latency** to DNS resolution.
+
+### Exclusions
+
+The following traffic is **not** inspected by DNS Armor:
+
+*   VPC networks in the exclusion list
+*   Serverless workloads (Cloud Run, Cloud Run functions, App Engine standard)
+*   Queries that bypass the Cloud DNS resolver (for example, queries sent directly to `8.8.8.8`)
+*   DNS peering zones and inbound forwarding endpoints
+
+### Detected threat types
+
+DNS Armor can detect threats including:
+
+*   **Phishing**
+*   **Malware**
+*   **DGA (Domain Generation Algorithm)** domains (for example, Mylobot, Suppobox)
+*   **DNS Tunneling (DNST)**
+
+### Configuring DNS Armor
+
+**Prerequisites**
+
+*   Enable the Network Security API (`networksecurity.googleapis.com`).
+*   Grant the required IAM roles: `roles/networkSecurity.admin`, `roles/compute.networkAdmin`, and `roles/logging.admin`.
+*   Update the gcloud CLI to the latest version.
+
+**Create a DNS threat detector (gcloud CLI)**
+
+```bash
+gcloud network-security dns-threat-detectors create NAME \
+    --location=global \
+    --project=PROJECT_ID \
+    --provider="INFOBLOX"
+```
+
+**Exclude specific VPC networks**
+
+```bash
+gcloud network-security dns-threat-detectors update NAME \
+    --add-excluded-networks=LIST_OF_NETWORKS \
+    --provider="INFOBLOX" \
+    --location=global
+```
+
+You can also configure DNS Armor through the Google Cloud Console by navigating to **Advanced threat detection** under DNS Armor, or via the REST API.
+
+### Validating and analyzing threats
+
+After enabling DNS Armor, you can:
+
+*   **Test the detector** by running emulated malicious DNS queries (for example, using the Infoblox threat detection simulator).
+*   **Analyze threat logs** using **Logs Explorer** (Cloud Logging) to review detected malicious domains and affected instances.
+*   **Integrate with Chronicle** (Google Security Operations) for deeper analysis of DNS Armor threat detector logs.
+
+Reference: [Advanced Threat Detection with DNS Armor](https://cloud.google.com/dns/docs/threat-detection)
 
 </details>
 <details>
