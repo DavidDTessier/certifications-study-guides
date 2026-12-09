@@ -340,8 +340,8 @@ Choose the BEST answer. Difficulty tags are for pacing practice.
 
 **Q1 (Easy)** Which AI risk framework is voluntary and organized around the functions Govern, Map, Measure, and Manage?
 
-A. EU AI Act
-B. NIST AI Risk Management Framework
+A. NIST AI Risk Management Framework
+B. EU AI Act
 C. GDPR
 D. A regulatory certification scheme required in the EU
 
@@ -355,8 +355,8 @@ D. Unacceptable risk
 **Q3 (Medium)** A company operates a customer-facing chatbot in the EU. Which obligation most directly applies to the chatbot itself?
 
 A. Full conformity assessment as a high-risk system
-B. Transparency: users must be informed they are interacting with an AI system
-C. Registration of the training dataset in a public database
+B. Registration of the training dataset in a public database
+C. Transparency: users must be informed they are interacting with an AI system
 D. Prohibition on any customer data processing
 
 **Q4 (Medium)** Which description of the NIST Govern function is MOST accurate?
@@ -368,8 +368,8 @@ D. It covers decommissioning only
 
 **Q5 (Medium)** A credit-scoring model was approved for one customer segment. Product now wants to deploy it to a new segment with different demographics. What is the BEST action?
 
-A. Proceed, because the approval covers the model
-B. Trigger reassessment, since a new population can change impact, fairness, and risk tier
+A. Trigger reassessment, since a new population can change impact, fairness, and risk tier
+B. Proceed, because the approval covers the model
 C. Retrain the model and skip further review
 D. Notify customers only after launch
 
@@ -383,16 +383,16 @@ D. Report only the metric that passes
 **Q7 (Hard)** A SaaS LLM vendor's terms allow it to use customer prompts for training unless the customer opts out. Who is accountable for the risk of that data use?
 
 A. The vendor alone, because it controls the service
-B. The customer, which must verify contract terms and govern whether its data may be used this way
-C. No one, because the data is anonymized
+B. No one, because the data is anonymized
+C. The customer, which must verify contract terms and govern whether its data may be used this way
 D. The regulator, which pre-approves all vendor terms
 
 **Q8 (Medium)** The organization discovers employees using unapproved AI tools with customer data. What is the BEST first step?
 
 A. Ban all AI tools immediately
-B. Discover the usage through monitoring and surveys, bring it into the inventory, then apply risk-based governance
-C. Ignore it because the tools are popular
-D. Delete the employees' accounts
+B. Ignore it because the tools are popular
+C. Delete the employees' accounts
+D. Discover the usage through monitoring and surveys, bring it into the inventory, then apply risk-based governance
 
 **Q9 (Medium)** An AI policy states "AI must be fair," a second document sets maximum subgroup error rates, and a third describes how to run the fairness test and who signs off. Which document is the standard?
 
@@ -445,21 +445,21 @@ D. More training hours delivered per employee
 
 ## Answers and rationale
 
-**Q1 (Easy) answer: B.** The NIST AI RMF (NIST AI 100-1, January 2023) is voluntary and not sector-specific. The EU AI Act is binding law, and the GDPR governs personal data.
+**Q1 (Easy) answer: A.** The NIST AI RMF (NIST AI 100-1, January 2023) is voluntary and not sector-specific. The EU AI Act is binding law, and the GDPR governs personal data.
 
 **Q2 (Easy) answer: D.** Social scoring by public authorities is among the prohibited unacceptable-risk practices, banned from February 2, 2025.
 
-**Q3 (Medium) answer: B.** Chatbots fall under limited-risk transparency duties. Conformity assessment applies to high-risk systems, which a generic customer chatbot usually is not.
+**Q3 (Medium) answer: C.** Chatbots fall under limited-risk transparency duties. Conformity assessment applies to high-risk systems, which a generic customer chatbot usually is not.
 
 **Q4 (Medium) answer: B.** NIST describes Govern as cross-cutting and foundational. Map, Measure, and Manage are typically applied per system, while Govern runs across the organization.
 
-**Q5 (Medium) answer: B.** Reassessment triggers include changes in population and use context, not only model updates. Approval is tied to the context it was granted in.
+**Q5 (Medium) answer: A.** Reassessment triggers include changes in population and use context, not only model updates. Approval is tied to the context it was granted in.
 
 **Q6 (Hard) answer: B.** Fairness metrics can conflict, so the choice is a value-laden governance decision. Removing a sensitive attribute does not remove proxy bias, and cherry-picking metrics is a governance failure.
 
-**Q7 (Hard) answer: B.** Under shared responsibility, the customer remains accountable for its data governance decisions, including whether to accept a vendor's data-use terms. Vendor anonymization claims must be verified.
+**Q7 (Hard) answer: C.** Under shared responsibility, the customer remains accountable for its data governance decisions, including whether to accept a vendor's data-use terms. Vendor anonymization claims must be verified.
 
-**Q8 (Medium) answer: B.** Discovery and inventory precede enforcement. A blanket ban often drives use underground, increasing risk.
+**Q8 (Medium) answer: D.** Discovery and inventory precede enforcement. A blanket ban often drives use underground, increasing risk.
 
 **Q9 (Medium) answer: B.** In the policy hierarchy, the policy states principles, the standard sets mandatory measurable requirements, and the procedure describes how to meet them. A principle alone is not testable, and a procedure does not set the threshold.
 

@@ -353,24 +353,24 @@ Choose the BEST answer. Difficulty tags are for pacing practice.
 
 **Q1 (Easy)** Under the GDPR, which statement about pseudonymized data is CORRECT?
 
-A. It is anonymous and falls outside the regulation
-B. It is still personal data because re-identification remains possible with additional information
+A. It is still personal data because re-identification remains possible with additional information
+B. It is anonymous and falls outside the regulation
 C. It is exempt if encrypted at rest
 D. It is exempt if the dataset is used only for training
 
 **Q2 (Easy)** Which technique provides a formal, mathematically bounded limit on how much any single record can influence an output?
 
 A. Tokenization
-B. Masking
-C. Differential privacy
+B. Differential privacy
+C. Masking
 D. Hashing
 
 **Q3 (Medium)** A backdoored classifier performs normally on clean test data. Which detection approach is MOST likely to reveal the backdoor?
 
 A. Additional clean-accuracy testing
-B. Trigger-based testing combined with training data provenance review
-C. Lowering the learning rate
-D. Adding a web application firewall
+B. Lowering the learning rate
+C. Adding a web application firewall
+D. Trigger-based testing combined with training data provenance review
 
 **Q4 (Medium)** Model weights are loaded into GPU memory on an inference server. Which encryption state applies to that data?
 
@@ -381,8 +381,8 @@ D. No encryption state applies
 
 **Q5 (Medium)** What is the MAIN benefit of Bring Your Own Key (BYOK) for a customer of a hosted AI service?
 
-A. It lowers the service price
-B. The customer controls the key, so revoking it cuts the provider's access to the customer's encrypted data
+A. The customer controls the key, so revoking it cuts the provider's access to the customer's encrypted data
+B. It lowers the service price
 C. It prevents model extraction
 D. It replaces identity and access management
 
@@ -396,16 +396,16 @@ D. Hashing the phrase would prevent reproduction
 **Q7 (Hard)** An engineer wants to use a pre-trained model from a public hub. Which sequence is the BEST practice?
 
 A. Load the model and test it
-B. Verify hash or signature and license, screen for backdoors, then load in an isolated environment
-C. Trust the hub's verified badge and fine-tune immediately
+B. Trust the hub's verified badge and fine-tune immediately
+C. Verify hash or signature and license, screen for backdoors, then load in an isolated environment
 D. Fine-tune first so that any hidden behavior is overwritten
 
 **Q8 (Medium)** Overwriting is considered unreliable for sanitizing modern SSD storage. Why?
 
 A. Overwriting is slower than deletion
-B. Wear-leveling and flash translation layers can leave data in locations overwrites do not reach
-C. SSDs do not store data
-D. Overwriting is illegal in the EU
+B. SSDs do not store data
+C. Overwriting is illegal in the EU
+D. Wear-leveling and flash translation layers can leave data in locations overwrites do not reach
 
 **Q9 (Medium)** A hospital wants to train a model on patient records. Under the GDPR, which role determines the purposes and means of processing that data?
 
@@ -458,21 +458,21 @@ D. A cryptographic signature plus a hash verified against the registry
 
 ## Answers and rationale
 
-**Q1 (Easy) answer: B.** Pseudonymization reduces risk but keeps data within scope because the key or mapping can re-identify individuals. Encryption at rest and training purpose do not remove personal-data status.
+**Q1 (Easy) answer: A.** Pseudonymization reduces risk but keeps data within scope because the key or mapping can re-identify individuals. Encryption at rest and training purpose do not remove personal-data status.
 
-**Q2 (Easy) answer: C.** Differential privacy bounds influence through calibrated noise governed by a privacy parameter. The others are useful controls but do not provide that guarantee.
+**Q2 (Easy) answer: B.** Differential privacy bounds influence through calibrated noise governed by a privacy parameter. The others are useful controls but do not provide that guarantee.
 
-**Q3 (Medium) answer: B.** Backdoors are designed to pass clean-input testing, so detection requires probing for triggers and examining where training data came from.
+**Q3 (Medium) answer: D.** Backdoors are designed to pass clean-input testing, so detection requires probing for triggers and examining where training data came from.
 
 **Q4 (Medium) answer: C.** Data being actively processed is in use. Confidential computing and trusted execution environments target this state.
 
-**Q5 (Medium) answer: B.** BYOK shifts key control to the customer, which changes the trust relationship. It does not address price, extraction, or identity.
+**Q5 (Medium) answer: A.** BYOK shifts key control to the customer, which changes the trust relationship. It does not address price, extraction, or identity.
 
 **Q6 (Hard) answer: B.** Deleting source data does not automatically remove memorized influence. Organizations must choose unlearning or retraining and document what they can and cannot prove.
 
-**Q7 (Hard) answer: B.** Provenance, licensing, and backdoor testing come before loading, and loading untrusted model files should occur in isolation because some formats execute code.
+**Q7 (Hard) answer: C.** Provenance, licensing, and backdoor testing come before loading, and loading untrusted model files should occur in isolation because some formats execute code.
 
-**Q8 (Medium) answer: B.** Flash media remaps writes, so overwrites may not touch every physical location. Cryptographic erasure removes access by destroying the key.
+**Q8 (Medium) answer: D.** Flash media remaps writes, so overwrites may not touch every physical location. Cryptographic erasure removes access by destroying the key.
 
 **Q9 (Medium) answer: A.** The controller determines the purposes and means of processing personal data under the GDPR. The steward maintains quality and metadata, and the model owner is accountable for the model, not for the legal basis of processing.
 

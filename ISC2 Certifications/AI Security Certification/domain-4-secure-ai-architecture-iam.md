@@ -373,8 +373,8 @@ Choose the BEST answer. Difficulty tags are for pacing practice.
 
 **Q1 (Easy)** Applying Zero Trust to an AI agent means which of the following?
 
-A. The agent trusts any request originating inside the corporate network
-B. Every tool call is authenticated, authorized, and inspected, regardless of origin
+A. Every tool call is authenticated, authorized, and inspected, regardless of origin
+B. The agent trusts any request originating inside the corporate network
 C. The agent receives administrator rights to avoid failures
 D. Tools from the same vendor are trusted automatically
 
@@ -388,16 +388,16 @@ D. The developer's own personal token
 **Q3 (Medium)** Which authorization model BEST handles agent permissions that must change with context, such as data sensitivity, time, or task?
 
 A. Static RBAC alone
-B. Attribute-based or policy-based access control
-C. No authorization, since agents are internal
+B. No authorization, since agents are internal
+C. Attribute-based or policy-based access control
 D. A single shared password
 
 **Q4 (Medium)** A content filter times out during a request. What is the BEST design behavior?
 
 A. Pass the traffic through to avoid latency
-B. Fail safe by blocking or falling back to a restricted mode, and raise an alert
-C. Skip logging to speed recovery
-D. Disable authentication until the filter returns
+B. Skip logging to speed recovery
+C. Disable authentication until the filter returns
+D. Fail safe by blocking or falling back to a restricted mode, and raise an alert
 
 **Q5 (Medium)** Which isolation approach is STRONGER for running untrusted, hostile tenant workloads?
 
@@ -409,23 +409,23 @@ D. A shared Python virtual environment
 **Q6 (Hard)** An agent reading a tool output is instructed to send internal files to an external address. Which control is the MOST effective?
 
 A. Improve the system prompt wording
-B. Constrain tool scope, enforce egress controls, and require approval for external transfers
-C. Increase the model's output token limit
+B. Increase the model's output token limit
+C. Constrain tool scope, enforce egress controls, and require approval for external transfers
 D. Lower the temperature
 
 **Q7 (Hard)** Developers can push to the model registry and also approve their own deployments. What is the BEST fix?
 
-A. Add more logging only
-B. Separate duties between build, approval, and deployment, so no single identity completes a sensitive change alone
+A. Separate duties between build, approval, and deployment, so no single identity completes a sensitive change alone
+B. Add more logging only
 C. Rename the roles
 D. Give approval rights to the registry instead
 
 **Q8 (Medium)** Which identity category is MOST often missing from AI identity inventories?
 
 A. Human employees
-B. Agents and service accounts
-C. Laptops
-D. Printers
+B. Laptops
+C. Printers
+D. Agents and service accounts
 
 **Q9 (Medium)** In a RAG pipeline, an attacker recovers approximate source text by analyzing stored vectors. Which component is the PRIMARY target?
 
@@ -478,21 +478,21 @@ D. Incomplete deprovisioning in the identity lifecycle
 
 ## Answers and rationale
 
-**Q1 (Easy) answer: B.** Zero Trust removes implicit trust based on location or vendor. Every request, including agent tool calls, must be verified.
+**Q1 (Easy) answer: A.** Zero Trust removes implicit trust based on location or vendor. Every request, including agent tool calls, must be verified.
 
 **Q2 (Easy) answer: B.** Scoped, short-lived credentials limit what an agent can do and how long a compromise remains useful.
 
-**Q3 (Medium) answer: B.** ABAC and PBAC evaluate attributes and policies at decision time, which suits context-dependent agent permissions. Static roles cannot express that context well.
+**Q3 (Medium) answer: C.** ABAC and PBAC evaluate attributes and policies at decision time, which suits context-dependent agent permissions. Static roles cannot express that context well.
 
-**Q4 (Medium) answer: B.** Fail-safe behavior prevents an error from opening a control gap. Fail-open designs are a common exam distractor.
+**Q4 (Medium) answer: D.** Fail-safe behavior prevents an error from opening a control gap. Fail-open designs are a common exam distractor.
 
 **Q5 (Medium) answer: B.** Containers share a kernel, so a kernel escape affects all containers on that host. VM isolation adds a hypervisor boundary.
 
-**Q6 (Hard) answer: B.** Prompt wording is probabilistic and can be bypassed. Architectural controls on scope, network egress, and approval are what prevent the action.
+**Q6 (Hard) answer: C.** Prompt wording is probabilistic and can be bypassed. Architectural controls on scope, network egress, and approval are what prevent the action.
 
-**Q7 (Hard) answer: B.** Separation of duties prevents a single identity from both creating and releasing a change. Logging alone detects but does not prevent.
+**Q7 (Hard) answer: A.** Separation of duties prevents a single identity from both creating and releasing a change. Logging alone detects but does not prevent.
 
-**Q8 (Medium) answer: B.** Non-human identities such as agents and service accounts are often created by pipelines and go unrecorded, which hides orphaned or over-privileged access.
+**Q8 (Medium) answer: D.** Non-human identities such as agents and service accounts are often created by pipelines and go unrecorded, which hides orphaned or over-privileged access.
 
 **Q9 (Medium) answer: C.** Embeddings are derived from source text and can leak it through inversion. The prompt template, output filter, and registry are not where vectors are stored.
 

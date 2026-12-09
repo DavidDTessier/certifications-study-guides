@@ -327,17 +327,17 @@ D. A penetration test checklist
 
 **Q3 (Medium)** An LLM repeatedly recommends a software package name that does not exist. An attacker publishes a malicious package under that name. How should this finding be classified?
 
-A. A model limitation only, because hallucinations are expected
-B. A security vulnerability, because an attacker can exploit the hallucination to cause harm
+A. A security vulnerability, because an attacker can exploit the hallucination to cause harm
+B. A model limitation only, because hallucinations are expected
 C. Not a finding, because no harm has occurred yet
 D. A licensing issue only
 
 **Q4 (Medium)** A red team ran one attack that failed. Which conclusion is correct?
 
 A. The system is secure against that attack
-B. One failed attempt does not establish security, because outputs are non-deterministic and tests should be repeated across trials and phrasings
-C. The attack was invalid and should be discarded
-D. Logging the failure is sufficient to prove security
+B. The attack was invalid and should be discarded
+C. Logging the failure is sufficient to prove security
+D. One failed attempt does not establish security, because outputs are non-deterministic and tests should be repeated across trials and phrasings
 
 **Q5 (Medium)** Which resource is designed to map adversarial ML tactics and techniques for threat modeling and red teaming?
 
@@ -356,16 +356,16 @@ D. Assume the AI service is covered because the vendor is reputable
 **Q7 (Hard)** Adversarial training improves robustness but reduces clean accuracy for a high-volume customer-facing model. What is the BEST decision approach?
 
 A. Always use adversarial training, regardless of tradeoffs
-B. Weigh robustness against accuracy by risk and business context, document the decision and residual risk, and validate with regression tests
-C. Never use adversarial training
+B. Never use adversarial training
+C. Weigh robustness against accuracy by risk and business context, document the decision and residual risk, and validate with regression tests
 D. Choose the setting that maximizes accuracy and ignore robustness
 
 **Q8 (Medium)** What is the primary purpose of a canary deployment?
 
 A. Release a new version to all users at once
-B. Send a small share of traffic to a new version and monitor it before wider rollout
-C. Archive the previous model
-D. Remove the need for rollback
+B. Archive the previous model
+C. Remove the need for rollback
+D. Send a small share of traffic to a new version and monitor it before wider rollout
 
 **Q9 (Medium)** An architecture uses several agents that delegate tasks to one another. Which threat modeling method is MOST appropriate for the multi-agent interactions?
 
@@ -422,17 +422,17 @@ D. Disable all logging
 
 **Q2 (Easy) answer: B.** PASTA connects business objectives to attack simulation. STRIDE is component-focused, and it is a good starting point for component analysis.
 
-**Q3 (Medium) answer: B.** The distinguishing test is whether an attacker can use the behavior to cause harm. Here they can, so the finding needs security remediation as well as accuracy work.
+**Q3 (Medium) answer: A.** The distinguishing test is whether an attacker can use the behavior to cause harm. Here they can, so the finding needs security remediation as well as accuracy work.
 
-**Q4 (Medium) answer: B.** Non-determinism means a single failure can be chance. Repeated trials and varied phrasing are needed to characterize risk.
+**Q4 (Medium) answer: D.** Non-determinism means a single failure can be chance. Repeated trials and varied phrasing are needed to characterize risk.
 
 **Q5 (Medium) answer: A.** ATLAS is the adversarial ML knowledge base modeled on ATT&CK. The others are management, audit, or payment standards.
 
 **Q6 (Hard) answer: B.** A report only covers what its scope names. Confirmation and direct assessment close the gap.
 
-**Q7 (Hard) answer: B.** Mitigation selection is a documented risk decision with validation and residual risk acceptance, not a single technical preference.
+**Q7 (Hard) answer: C.** Mitigation selection is a documented risk decision with validation and residual risk acceptance, not a single technical preference.
 
-**Q8 (Medium) answer: B.** Canary releases limit blast radius while monitoring for unexpected behavior. Rollback capability is still required.
+**Q8 (Medium) answer: D.** Canary releases limit blast radius while monitoring for unexpected behavior. Rollback capability is still required.
 
 **Q9 (Medium) answer: A.** MAESTRO is designed for multi-agent systems and models threats across layers from foundation models to agent interactions. STRIDE is component-focused and PASTA is business-risk-driven; CVSS scores severity.
 

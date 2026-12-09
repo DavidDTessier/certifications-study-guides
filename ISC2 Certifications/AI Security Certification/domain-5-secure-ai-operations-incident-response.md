@@ -353,8 +353,8 @@ Choose the BEST answer. Difficulty tags are for pacing practice.
 
 **Q1 (Easy)** A model is suspected of being poisoned. Which action is the BEST first step?
 
-A. Roll back the model immediately and delete the logs to save storage
-B. Isolate the affected endpoint and snapshot weights, configurations, and logs before any rollback
+A. Isolate the affected endpoint and snapshot weights, configurations, and logs before any rollback
+B. Roll back the model immediately and delete the logs to save storage
 C. Retrain immediately on the same dataset
 D. Publicly announce the incident before investigating
 
@@ -368,21 +368,21 @@ D. It requires manual approval through the same pipeline it stops
 **Q3 (Medium)** An attacker places instructions inside a web page that an agent retrieves during a task, causing the agent to take an unauthorized action. How should responders classify this?
 
 A. Jailbreak
-B. Indirect prompt injection
-C. Model extraction
+B. Model extraction
+C. Indirect prompt injection
 D. Membership inference
 
 **Q4 (Medium)** After a poisoned model is rolled back, the system still gives incorrect answers. What is the MOST likely cause?
 
 A. The model rollback was not valid
-B. The retrieval index was not cleaned or restored, so poisoned content still surfaces
-C. The GPU driver is outdated
-D. The context window is too small
+B. The GPU driver is outdated
+C. The context window is too small
+D. The retrieval index was not cleaned or restored, so poisoned content still surfaces
 
 **Q5 (Medium)** A content filter's reject rate is set so high that almost nothing is rejected. What does this MOST likely indicate?
 
-A. The system is highly secure
-B. The filter is not effectively catching problematic content
+A. The filter is not effectively catching problematic content
+B. The system is highly secure
 C. The model is fully aligned
 D. The logs are incomplete
 
@@ -396,16 +396,16 @@ D. Marketing campaign logs
 **Q7 (Medium)** A provider's automated update changed agent behavior overnight without a change ticket. What is the MOST significant control gap?
 
 A. Insufficient GPU capacity
-B. Change management and configuration tracking that does not cover automated vendor updates
-C. The model is too accurate
+B. The model is too accurate
+C. Change management and configuration tracking that does not cover automated vendor updates
 D. Logs are too detailed
 
 **Q8 (Hard)** A legacy model cannot be patched or replaced in the near term. Which response is MOST appropriate?
 
 A. Continue operating it without changes
-B. Apply compensating controls, restrict its use case, monitor it, and document the accepted residual risk with an owner
-C. Delete its training data
-D. Remove all logging to reduce load
+B. Delete its training data
+C. Remove all logging to reduce load
+D. Apply compensating controls, restrict its use case, monitor it, and document the accepted residual risk with an owner
 
 **Q9 (Medium)** A single identity shows a new prompt pattern, an unusual tool call, and a 40-fold token spike within ten minutes. Which capability turns these signals into one incident?
 
@@ -458,21 +458,21 @@ D. Confirm the replacement model is larger
 
 ## Answers and rationale
 
-**Q1 (Easy) answer: B.** Containment limits harm, and preservation prevents loss of the artifacts needed for forensics. Rollback or retraining before snapshotting can destroy evidence.
+**Q1 (Easy) answer: A.** Containment limits harm, and preservation prevents loss of the artifacts needed for forensics. Rollback or retraining before snapshotting can destroy evidence.
 
 **Q2 (Easy) answer: B.** A kill switch that depends on the system it controls can fail with that system. Independence is the design requirement.
 
-**Q3 (Medium) answer: B.** The instructions arrive through retrieved content rather than the user's direct input, which is indirect prompt injection. Jailbreaking targets safety behavior through direct prompting.
+**Q3 (Medium) answer: C.** The instructions arrive through retrieved content rather than the user's direct input, which is indirect prompt injection. Jailbreaking targets safety behavior through direct prompting.
 
-**Q4 (Medium) answer: B.** A poisoned vector store persists after model rollback. Recovery must cover the index, not only the model.
+**Q4 (Medium) answer: D.** A poisoned vector store persists after model rollback. Recovery must cover the index, not only the model.
 
-**Q5 (Medium) answer: B.** Reject-rate thresholds reveal filter behavior. An unrealistically low rate is a warning sign, not evidence of safety.
+**Q5 (Medium) answer: A.** Reject-rate thresholds reveal filter behavior. An unrealistically low rate is a warning sign, not evidence of safety.
 
 **Q6 (Hard) answer: B.** Kill chain reconstruction needs lineage linking dataset versions to training runs, artifacts, deployments, and runtime events. Final artifacts alone do not explain how the poison entered.
 
-**Q7 (Medium) answer: B.** Automated updates are changes and must be governed like any other. Configuration drift tracking exists to detect changes that bypass approval.
+**Q7 (Medium) answer: C.** Automated updates are changes and must be governed like any other. Configuration drift tracking exists to detect changes that bypass approval.
 
-**Q8 (Hard) answer: B.** Compensating controls, usage restriction, and documented risk acceptance are the standard response when remediation is not immediately possible.
+**Q8 (Hard) answer: D.** Compensating controls, usage restriction, and documented risk acceptance are the standard response when remediation is not immediately possible.
 
 **Q9 (Medium) answer: D.** Correlation combines separate AI, identity, and network signals into one incident. Watermarking, differential privacy, and minimization serve other purposes.
 
