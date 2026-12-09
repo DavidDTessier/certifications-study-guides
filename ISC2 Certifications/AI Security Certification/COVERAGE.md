@@ -459,5 +459,6 @@ Guide file: [domain-6-ai-threats-testing-lifecycle.md](domain-6-ai-threats-testi
 
 - [Study guide README](README.md)
 - [Glossary](GLOSSARY.md)
+- [Revision sheets](REVISION.md)
 - [Study plan and verification status](00-overview.md)
 

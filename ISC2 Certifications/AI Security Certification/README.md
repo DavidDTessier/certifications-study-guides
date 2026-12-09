@@ -34,6 +34,7 @@
 2. Work through one domain at a time. Each domain file contains exam requirements, study notes, diagrams, key terms, common misconceptions, grounding sources, and practice questions with rationales.
 3. Attempt the questions before reading the answers. Use [GLOSSARY.md](GLOSSARY.md) to look up a term across domains.
 4. Re-read the weakest domain and the rationales for every question you missed or guessed.
+5. In the final week, use [REVISION.md](REVISION.md) for the per-domain "remember / typical trap" sheets, then retake the questions you missed.
 
 The overview suggests a seven-week sequence. Readiness targets in this guide are study guidance, not ISC2 passing standards.
 
@@ -49,6 +50,7 @@ The overview suggests a seven-week sequence. Readiness targets in this guide are
 | Key terms | 149 (Domains 1–5 have 22–32 each; Domain 6 has 11) |
 | Common misconceptions | 62 (10–12 per domain) |
 | Glossary | 141 unique terms in [GLOSSARY.md](GLOSSARY.md) |
+| Revision sheets | 80 rows across 6 domains in [REVISION.md](REVISION.md) |
 | Coverage matrix | 41 objectives and 197 topics mapped in [COVERAGE.md](COVERAGE.md) |
 
 ## Coverage status
