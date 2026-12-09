@@ -453,10 +453,11 @@ Guide file: [domain-6-ai-threats-testing-lifecycle.md](domain-6-ai-threats-testi
 1. When ISC2 publishes a new outline edition, diff the objective and topic counts in the summary table against the new outline before changing anything else.
 2. Add or remove rows here at the same time as the matching exam-requirements bullet in the domain file. A topic that appears in one place but not the other is a defect.
 3. Keep the objective ID stable even if the title changes, so links and revision notes remain comparable. Record title changes in the revision history.
-4. A link-check step can fail the build when a domain file listed here is missing or renamed.
+4. The `Link check` GitHub Actions workflow runs `scripts/check_links.py`, which fails when a domain file listed here is missing or renamed. Run it locally with `python3 scripts/check_links.py`.
 
 ## Related
 
 - [Study guide README](README.md)
+- [Glossary](GLOSSARY.md)
 - [Study plan and verification status](00-overview.md)
 

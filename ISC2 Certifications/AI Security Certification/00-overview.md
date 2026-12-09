@@ -62,7 +62,7 @@ flowchart TD
 
 A workable seven-week plan follows the domain order. Spend week one on the two ISC2 codes and Domain 1, week two on Domain 2, week three on Domain 3, week four on Domain 4, week five on Domain 5, and week six on Domain 6. Use week seven for mixed practice and for revisiting the objectives you find hardest. Domains 3, 4, and 5 carry the most weight, so give them an extra session each if time is tight.
 
-For each objective group, a useful loop is to read the relevant chapter, write a one-paragraph explanation without notes, and then answer the exam angles for that group in writing. Explanations written from memory expose gaps faster than rereading does.
+For each objective group, a useful loop is to read the relevant chapter, write a one-paragraph explanation without notes, and then answer the exam angles for that group in writing. Explanations written from memory expose gaps faster than rereading does. For an alphabetical term lookup across all domains, use [GLOSSARY.md](GLOSSARY.md).
 
 ## Primary sources to read directly
 

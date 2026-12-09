@@ -32,7 +32,7 @@
 
 1. Read [00-overview.md](00-overview.md) for the study plan, the per-objective study loop, the self-check prompts, and the verification status.
 2. Work through one domain at a time. Each domain file contains exam requirements, study notes, diagrams, key terms, common misconceptions, grounding sources, and practice questions with rationales.
-3. Attempt the questions before reading the answers.
+3. Attempt the questions before reading the answers. Use [GLOSSARY.md](GLOSSARY.md) to look up a term across domains.
 4. Re-read the weakest domain and the rationales for every question you missed or guessed.
 
 The overview suggests a seven-week sequence. Readiness targets in this guide are study guidance, not ISC2 passing standards.
@@ -48,6 +48,7 @@ The overview suggests a seven-week sequence. Readiness targets in this guide are
 | Diagrams | 20 Mermaid diagrams and 9 images |
 | Key terms | 149 (Domains 1–5 have 22–32 each; Domain 6 has 11) |
 | Common misconceptions | 62 (10–12 per domain) |
+| Glossary | 141 unique terms in [GLOSSARY.md](GLOSSARY.md) |
 | Coverage matrix | 41 objectives and 197 topics mapped in [COVERAGE.md](COVERAGE.md) |
 
 ## Coverage status
