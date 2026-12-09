@@ -360,6 +360,10 @@ AI hardware is a finite, highly strategic, and capital-intensive resource. This 
 
 **Sources.** Is Building Secure ML Possible? (Nelson) gives the ML foundations. Machine Learning Solutions Architect Handbook (Ping) covers how the components fit into systems.
 
+**Deep analysis.** The paradigm is the first clue to the threat model. In supervised learning the label is the trust anchor, so label poisoning, annotator bias, and train/test leakage dominate; in unsupervised learning there is no label to check, so poisoned similarity, contaminated clusters, and unverifiable output quality dominate; in reinforcement learning the reward function is the objective, so reward hacking, unsafe exploration, and simulator gaps dominate. The exam rarely asks you to define a paradigm; it describes a failure and asks which learning setup produced it. That is why "the model learned the wrong thing from labels" points to supervised learning, while "the agent found a shortcut to the reward" points to reinforcement learning. Evaluation evidence should match the paradigm too: a confusion matrix for classification, a reward curve with safety constraints for RL, and human or task-specific scoring for generative systems. Finally, overfitting is not only an accuracy problem. A model that memorizes training records creates a membership-inference and extraction surface, which is why regularization, holdout data, and privacy testing belong in the same conversation.
+
+The foundations also explain why AI security cannot be delegated to the model. Parameters are learned, not asserted; the training loop optimizes a loss, not a security property. Controls therefore sit around the learned component: data validation before training, integrity checks on artifacts, isolation during execution, and monitoring after deployment. If an answer places the security guarantee inside the model's learned behavior, it is usually the wrong layer.
+
 ### 1.2 Generative AI and Modern Architectures
 
 - GenAI, language, and multi-modal models
@@ -562,6 +566,10 @@ Other building blocks: natural language processing covers tokenization, parsing,
 
 **Sources.** AI-Native LLM Security (Malik, Huang, Dawson) covers LLM and agent architecture in security terms. Adversarial AI Attacks, Mitigations, and Defense Strategies (Sotiropoulos) gives attack context for these components.
 
+**Deep analysis.** A modern GenAI system is a chain of trust boundaries, not a single model. Text is tokenized, embedded, stored in a vector index, retrieved into a context window, decoded, and possibly passed to a tool. Each handoff has a different owner and a different control: tokenizer normalization for lookalike and smuggling attacks, embedding-store authorization for cross-tenant retrieval, context-boundary labels for instruction and data separation, output schema validation before downstream execution, and tool authorization before any action. The exam often names one component and asks which threat or control belongs there. If you can place the component on the chain, the answer usually follows.
+
+The context window is the critical design fact. Instructions, user text, retrieved documents, tool output, and memory all become one token sequence, and the model has no enforced privilege bit that says "this part is data." Prompt injection is therefore an architectural condition, not a bug to patch. RAG adds an authorization problem because retrieval can return documents the caller should never see; fine-tuning adds a supply chain problem because an adapter can be swapped or backdoored; agent memory adds a persistence problem because a poisoned summary can influence later sessions. Multimodal inputs widen the channel: an image or audio clip can carry instructions that text-only filters never inspect. The safe pattern is to treat every non-system input as untrusted data, keep authorization outside the model, and gate actions rather than trusting generated text.
+
 ### 1.3 Evaluating AI Limitations and Performance
 
 
@@ -585,6 +593,10 @@ Operational modes describe how much human involvement a system has. Human-in-the
 
 **Sources.** Principles of AI Governance and Model Risk Management (Sayles) covers model risk and validation. Machine Learning Solutions Architect Handbook (Ping) covers monitoring in production.
 
+**Deep analysis.** Reliability and security are different claims. A hallucination is a quality failure until an adversary can turn it into harm, such as a fabricated package name that gets installed, a fake citation that drives a decision, or a wrong summary that hides a safety issue. Non-determinism is also more than randomness: sampling settings, batching, hardware kernels, and silent model updates all change outputs, so a single pass or fail is weak evidence. This is why testing must report rates and configurations, and why audit evidence must record the model version, parameters, and inputs. A control that assumes identical outputs from identical inputs will fail in production and in an investigation.
+
+The drift taxonomy tells you what to revalidate. Data drift means the input distribution moved; model drift means the input-output relationship moved; behavioral drift means users or agents changed how they interact; concept drift means the correct answer itself changed. Model collapse is a different failure: recursive training on synthetic output erodes rare patterns across generations. Metrics need the same scrutiny. Aggregate accuracy can hide subgroup failure, calibration matters when confidence scores drive approvals, and benchmark contamination can make a model look better than it is. Human oversight is a design response to these limits: use human-in-the-loop for consequential, irreversible decisions, human-on-the-loop for high-volume reversible work, and automation only where the failure is cheap and detectable.
+
 ### 1.4 Applying Data Management and Privacy in AI
 
 **What to know.** Data is the raw material of every AI system and usually the largest part of its attack surface. A model learns from data, answers with data, and can leak data. The security questions are the same as for any data asset, namely what it is, where it came from, who can use it, and how long it is kept. AI adds two twists: a model can memorize data, and derived artifacts such as embeddings can reveal their sources.
@@ -605,6 +617,10 @@ Provenance and lineage are security controls, not paperwork. They let you answer
 
 **Sources.** NIST AI RMF and the NIST Privacy Framework; GDPR Articles 4, 5, 17, and 22; ISO/IEC 42001 for data governance; ISO/IEC 20889 for de-identification terminology. Confirm article numbers and current guidance before relying on them.
 
+**Deep analysis.** Domain 1's second half follows the order of an assessment: data, threats, controls, use cases. Data is the substrate, and the first useful move is to map each dataset by type, source, lifecycle stage, sensitivity, and provenance. That map determines which privacy technique fits, which integrity control applies, and what deletion must reach. Structured transaction data needs row and column controls; unstructured documents need document-level permissions; embeddings and prompt logs are data stores too, even though teams often forget them.
+
+Privacy technique selection is a requirements exercise, not a brand preference. Tokenization preserves joinability but is reversible with the vault; masking hides display values without a strong guarantee; k-anonymity can fail against linkage; differential privacy gives a bounded mathematical guarantee at a utility cost; synthetic data can memorize its source. The exam asks for the BEST technique for a stated requirement, so match the guarantee to the threat. Memorization is the AI-specific twist: a model can retain traces of training data, embeddings can be inverted, and derived artifacts can outlive the source record. Deletion therefore has to cover datasets, embeddings, logs, backups, and possibly the weights themselves through retraining or unlearning. Provenance and lineage are what make that possible, and they are also what let you scope a poisoning incident to the models and customers affected.
+
 ### 1.5 Identifying AI Security Fundamentals and Threats
 
 **What to know.** AI security extends ordinary security principles to a system whose behavior is learned and probabilistic. Zero Trust is the organizing idea: do not trust the model, its input, its retrieved context, or its output. Verify identity and authorization outside the model, give every actor the least privilege, and assume compromise by logging enough to detect it.
@@ -623,6 +639,10 @@ Frameworks are complementary, not interchangeable. OWASP tells builders what goe
 **Exam angles.** Match a scenario to the threat and to the control layer. Expect indirect injection hidden in retrieved content, a poisoned model artifact, or an agent with excessive tool rights. Do not answer a governance question with a filter, or a technical containment question with a policy.
 
 **Sources.** OWASP Top 10 for LLM Applications 2026; MITRE ATLAS; NIST AI 100-2 (Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations); NIST AI RMF 1.0.
+
+**Deep analysis.** Classify threats by what changed and when, because the timing determines the control. Prompt injection changes the instructions the model sees, whether from the user, retrieved content, tool output, or memory; poisoning changes the data or artifact the model learns from; evasion changes the input at inference; extraction and inversion change the queries to recover what the model should not reveal. A backdoor is a special case: it is implanted at training or artifact-swap time and triggered at inference, which is why clean-input testing misses it. If you can say what the attacker modified and when the model consumed it, you can usually eliminate the wrong answers.
+
+Zero Trust is the organizing response. The model is not an authorization engine, retrieved content is not trusted because it is internal, and tool output is not trusted because the tool is approved. Identity, authorization, least privilege, and logging belong outside the model, at the tool gate and the data boundary. The frameworks are complementary: OWASP describes application-level failure modes, MITRE ATLAS describes adversary techniques, and NIST AI 100-2 and the AI RMF provide taxonomy and process. A question asking for attacker technique wants ATLAS; one asking for an application risk wants OWASP; one asking for governance wants NIST. Do not answer a governance question with a filter, or a containment question with a policy.
 
 ### 1.6 Implementing AI Controls, Safeguards, and Principles
 
@@ -643,6 +663,10 @@ Responsible AI principles become controls only when they have an owner, a metric
 
 **Sources.** OWASP Top 10 for LLM Applications 2026; NIST AI RMF 1.0; ISO/IEC 42001; NIST SP 800-218A (Secure Software Development Practices for Generative AI) for pipeline controls.
 
+**Deep analysis.** The most reliable distinction in this objective is probabilistic versus deterministic. Filters, classifiers, prompt instructions, and toxicity detection reduce the volume of bad behavior, but they are bypassable because natural language has unlimited phrasings. Authorization, schema validation, sandboxing, rate limits, and human approval bound what the system can do even if the model is fooled. When a question asks what MOST reliably prevents harm, choose the deterministic boundary; when it asks how to reduce noise or improve quality, a probabilistic layer is appropriate. Defense in depth combines both, but the weakest layer should never be the only layer.
+
+Two further distinctions matter. Verification asks whether you have the artifact you intended: source, hash, signature, safe serialization, malware scan, inventory. Validation asks whether the artifact is fit for this use: representative evaluation data, subgroup performance, independent review. A signed model can still be unsafe for a new population. Responsible AI principles become controls only when they have an owner, a metric, and a test; otherwise they are statements of intent. Isolation is the control of last resort: separate accounts, sandboxes, no default egress, no standing secrets, and a dual-LLM pattern where the model that reads untrusted content has no tools. If an answer depends on the model behaving correctly under adversarial pressure, it is not a boundary.
+
 ### 1.7 Analyzing AI Solutions and Use Cases
 
 **What to know.** Risk is a property of the use case, not only of the model. The same model that drafts marketing copy can screen job applicants or summarize clinical notes. The difference is the population, the consequence of error, the legal regime, and the amount of autonomy. Use-case analysis is how you choose the risk tier and the oversight mode.
@@ -662,6 +686,10 @@ Use-case risk tiers combine human impact and technical complexity. High-impact, 
 **Sources.** NIST AI RMF 1.0; EU AI Act risk tiers and Annex III; sector guidance from HHS, FDA, and financial regulators; NIST AI 600-1 for generative AI use cases. Confirm current sector rules before relying on them.
 
 ---
+
+**Deep analysis.** Risk belongs to the use case, not to the model alone. The same model can draft marketing copy, screen job applicants, summarize clinical notes, or approve refunds. The variables that change the risk tier are population, consequence of error, reversibility, autonomy, data sensitivity, and regulation. A high-impact, irreversible, regulated, or autonomous use needs stronger documentation, testing, oversight, and approval; a low-impact, reversible, human-reviewed use can move faster. The exam often changes one variable, such as expanding to a new population or removing a human review step, and asks whether the old approval still applies. The answer is to reassess the tier, not to retrain and proceed.
+
+Keep two questions separate: AI for security and security for AI. AI for security inherits the risks of any AI system plus the consequence of a missed detection or a suppressed alert; security for AI concerns the model, data, pipeline, and access controls themselves. A control may belong to one and not the other, and the exam can ask which. Use-case inventories and risk tiers are how governance connects to engineering: the inventory finds shadow AI, the tier sets the control depth, and the approval records who accepted the residual risk. When the use case changes, all three must be revisited.
 
 ## Diagrams
 
@@ -811,18 +839,6 @@ Each item below is a belief that leads to a wrong answer on ISC2-style questions
 - GDPR Articles 4, 5, 17, and 22: personal data, principles, erasure, and automated decision-making. Article numbers are not re-verified in this revision.
 - EU AI Act risk tiers and Annex III: high-risk use cases. Dates were amended by the Digital Omnibus, so verify the current timetable on EUR-Lex.
 - Not re-verified in this revision: definitions of embeddings, context windows, LoRA, and PEFT, which come from general ML knowledge.
-
-## Deep analysis
-
-Domain 1 is the vocabulary layer, but its second half is the bridge to every other domain. Objectives 1.4 to 1.7 move from data to threats to controls to use cases, which is the same order a security professional follows in an assessment.
-
-Data is the substrate. If you cannot describe the data type, source, lifecycle stage, quality, and provenance, you cannot choose a privacy technique or a poisoning control. Most AI incidents that look like model failures are data failures: stale inputs, mislabeled training sets, over-broad retrieval, or a dataset with no license.
-
-Threats are best classified by what changed and when. Prompt injection changes the instructions the model sees; poisoning changes the data or artifact it learns from; evasion changes the input at inference; extraction and inversion query the model to recover what it should not reveal. The control follows the timing: provenance and integrity for training, authorization and isolation for runtime, and monitoring and rate limits for abuse.
-
-Controls divide into probabilistic and deterministic. Use filters and classifiers to reduce volume and improve quality; use authorization, schema validation, sandboxing, least agency, and human approval to bound the consequence. A control that depends on the model behaving correctly is not a boundary.
-
-Use cases set the risk tier. The same model can draft marketing copy or deny a loan. Population, consequence, regulation, and autonomy decide the oversight, documentation, and approval. When any of those changes, reassess rather than assume the old approval still holds.
 
 ## Practice questions (ISC2 style)
 

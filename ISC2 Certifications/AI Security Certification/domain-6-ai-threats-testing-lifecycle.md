@@ -299,13 +299,57 @@ Each item below is a belief that leads to a wrong answer on ISC2-style questions
 - ISC2 pilot domain 6 (AI Threats, Testing, and Lifecycle Management, 17%): per isc2.org insights, October 26, 2026.
 - STRIDE, PASTA, and red teaming methodology: general knowledge, not re-verified. MAESTRO layers were not verified in this revision; check the Cloud Security Alliance source directly before using it.
 
-## Deep analysis
-
-Domain 6 turns on the distinction between a vulnerability and a limitation, and the exam will test it repeatedly. The working test is whether an adversary can use the behavior to cause harm, such as data access, unauthorized action, or service compromise. A hallucination alone is a quality problem. A hallucination an attacker can weaponize is a security problem.
+**Deep analysis.** Domain 6 turns on the distinction between a vulnerability and a limitation, and the exam will test it repeatedly. The working test is whether an adversary can use the behavior to cause harm, such as data access, unauthorized action, or service compromise. A hallucination alone is a quality problem. A hallucination an attacker can weaponize is a security problem.
 
 Testing AI systems is a statistical exercise. The absence of an observed failure is weak evidence, because outputs vary. Strong reporting records the number of attempts, variants, and success rates, along with the model version and configuration. Candidates who answer testing questions with 'we did not find an issue' rather than a described method usually miss the ISC2 intent.
 
 Mitigations are trade-offs with residual risk. Adversarial training, filtering, rate limiting, and watermarking each change the system's behavior and cost. The defensible answer documents the choice, validates it against both attacks and legitimate use, and assigns an owner for the risk that remains.
+
+**Deep analysis.** Threat modeling methodologies adapted to AI include STRIDE (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege), PASTA (Process for Attack Simulation and Threat Analysis, a seven-stage risk-centric method connecting business objectives to attack simulation), and MAESTRO (Multi-Agent Environment, Security, Threat, Risk, and Outcome framework, designed for multi-agent systems and models threats across layers from foundation models through agent interactions). STRIDE is a good starting point for components; PASTA suits business-driven risk analysis; MAESTRO addresses agentic architectures that STRIDE does not cover well.
+
+AI threat actors, objectives, and insider threats (human, non-human): threat actors include external attackers, insiders, compromised agents, and malicious tools. Adversarial ML attacks (evasion, poisoning, model extraction, model inversion, backdoors): each targets a different stage and asset. Evasion alters inputs at inference time to cause misclassification. Poisoning alters training data. Model extraction queries a model to copy its function. Model inversion reconstructs training data or sensitive attributes from model outputs. Backdoors embed triggers during training. Each attack has a different signature and different defenses, and threat modeling should map each to the system's exposure.
+
+Threats specific to GenAI, RAG, agentic workflows, and multimodal systems: include direct and indirect prompt injection, hidden context exposure, insecure output handling, excessive agency, and cross-modal injection. The OWASP Top 10 for LLM Applications catalogs many of these. Availability attacks (compute, token exhaustion): attackers craft inputs that consume maximum compute or tokens, driving cost or outages. Unbounded consumption is a named category in current LLM risk lists.
+
+Threat intelligence for AI tracks attack techniques, vulnerabilities in AI tools and libraries, and emerging threat actor behavior. MITRE ATLAS provides a knowledge base of adversarial ML techniques organized into tactics, which supports intelligence sharing and mapping.
+
+Expect to choose the right methodology for a scenario. STRIDE for component-level analysis, PASTA for business-risk-driven analysis, MAESTRO for multi-agent systems. Know the adversarial ML categories and what each targets.
+
+**Deep analysis.** Third-party vendor risks include the provider's security posture, its handling of data, its own supply chain, and its model update practices. Certifications such as ISO/IEC 27001 and SOC 2 reports give evidence, but they must be read for scope: a certificate may cover the vendor's corporate systems and exclude the AI service in question.
+
+AI acquisition practices, data ownership, licensing, and legal/regulatory considerations: contracts should state output ownership, training-use rights, model license limits, and exit terms. Pedigree and provenance verification (cryptographic hashing, digital signatures): hashes detect modification; signatures prove origin. Both are needed for strong integrity. An AIBOM for hardware, software, and data dependencies: lists model components, datasets, frameworks, and accelerator dependencies for traceability. When a serialization library vulnerability is disclosed, the AIBOM shows which deployed models loaded through it. AI acquisition practices cover data ownership, licensing, and legal and regulatory considerations. Contracts should state who owns outputs, whether the vendor may use customer data for training, what license applies to models, and how exit and data return work. Licensing terms for models vary widely and may restrict commercial use, redistribution, or certain applications.
+
+Know that a SOC 2 report does not cover everything a vendor sells; new or excluded services need their own assurance. Know that an AIBOM supports rapid impact assessment when a component is found vulnerable or tainted.
+
+**Deep analysis.** Scope, objectives, and test scenarios define what an assessment covers and why. Scope should name the systems, data, and permissions in play, and set rules of engagement, including what is off-limits and how to stop safely. Objectives should be specific, such as testing whether a customer-facing assistant can be induced to reveal another customer's data.
+
+Adversarial testing targeting GenAI, RAG, and Agentic AI architectures: tests cover prompt injection and jailbreaks for GenAI, corpus poisoning and unauthorized retrieval for RAG, and excessive agency for agents. AI red teaming methodology: a typical flow is reconnaissance, threat modeling, attack execution with logged attempts, and reporting. Each attempt is logged with the prompt, configuration, and output, including failed attempts, so the results can be reproduced. AI-assisted security tools for evaluating AI controls and novel attack paths: automated tools generate variants and scale testing, but their output needs human review.
+
+AI red teaming structures the work: reconnaissance of the system and its components, threat modeling to choose attack paths, attack execution with documented attempts, and reporting. Red teams should record every attempt, including those that failed, so that results can be reproduced and defenses validated. Testing should be repeatable because model outputs are non-deterministic; a single failed attack does not prove the system is secure, so tests should be repeated across many trials and varied phrasing.
+
+AI-assisted security tools can evaluate AI controls and generate attack variants at scale, including automated prompt fuzzing. Their output needs human review, because automated tools can produce false positives and can miss context-dependent failures.
+
+Know that one failed attack does not prove security. Expect questions on repeatability and non-determinism in testing, and on what belongs in the rules of engagement.
+
+**Deep analysis.** Triage of assessment findings weighs severity, exploitability, reproducibility, and business impact. A finding that is severe but cannot be reproduced reliably needs different handling from one that reproduces every time. Exploitability asks how hard the attack is in practice, and business impact asks what the organization loses if it succeeds.
+
+Differentiation between security vulnerabilities and model limitations (e.g., hallucinations): a vulnerability lets an adversary cause harm; a limitation is an undesired behavior without adversary leverage. A hallucination becomes a security finding only if an attacker can exploit it, for example by getting the model to recommend a malicious package that the attacker then publishes. The distinction matters because the remedy differs: vulnerabilities need security fixes, while limitations need accuracy, testing, and user communication.
+
+Correlation of findings against frameworks (MITRE ATLAS, OWASP LLM Top 10): map findings to shared taxonomies for comparison and communication. Documentation of evidence and reproducibility steps: record inputs, versions, configuration, outputs, timestamps, attempts, and success rates. Because outputs vary, document the number of attempts and the observed success rate.
+
+Risk communication strategies for stakeholders (technical vs. non-technical): give engineers reproduction details and root cause; give executives impact, likelihood, and decisions required. The same finding may need two reports.
+
+The most likely question asks whether a described behavior is a vulnerability or a limitation. Know the test: can an attacker use it to cause harm? Expect questions on adapting a report to different audiences.
+
+**Deep analysis.** Targeted mitigations address specific threats. Adversarial training exposes a model to adversarial examples during training to improve robustness, though it does not cover all attacks and can reduce accuracy on clean inputs. Provenance tracking records origin for data and models so that tainted artifacts can be identified. Data validation rejects records that fail schema, range, or consistency checks, and detects outliers that may indicate poisoning.
+
+Filtering, sandboxing, rate limiting, and watermarking are layered controls: filters inspect content, sandboxes contain actions, rate limits slow abuse, and watermarks support attribution. Mitigation prioritization based on risk, feasibility, and business context: choose the mitigation that reduces the most risk with acceptable business cost. Document the reasons for the choice, including residual risk.
+
+Mitigation validation via regression testing: confirm the fix works and does not break earlier protections. Regression suites should include the original attack, variants of it, and legitimate use cases to detect over-blocking.
+
+Continuous monitoring for residual risks: residual risk must be accepted by an authorized owner and monitored, not forgotten.
+
+Expect questions on the trade-off of adversarial training, on regression testing after a fix, and on prioritizing mitigations under business constraints. Know that residual risk requires documented acceptance.
 
 ## Practice questions (ISC2 style)
 

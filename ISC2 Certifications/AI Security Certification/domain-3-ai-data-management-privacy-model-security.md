@@ -339,13 +339,75 @@ flowchart LR
 - MITRE ATLAS (atlas.mitre.org) for poisoning, extraction, and inversion techniques in the adversarial ML taxonomy; use the current version.
 - Confidential computing and trusted execution environments, BYOK, and cryptographic erasure: general security knowledge, not re-verified in this revision.
 
-## Deep analysis
-
-Domain 3 is where candidates lose points by treating privacy terms as synonyms. The exam tests whether you know what each technique guarantees. Tokenization is reversible by whoever holds the vault. Pseudonymization is reversible with a key and remains personal data. Anonymization must resist re-identification in practice. Differential privacy offers a bounded, mathematical guarantee on a query or training process. Choose the technique by the guarantee the scenario needs.
+**Deep analysis.** Domain 3 is where candidates lose points by treating privacy terms as synonyms. The exam tests whether you know what each technique guarantees. Tokenization is reversible by whoever holds the vault. Pseudonymization is reversible with a key and remains personal data. Anonymization must resist re-identification in practice. Differential privacy offers a bounded, mathematical guarantee on a query or training process. Choose the technique by the guarantee the scenario needs.
 
 Model-level data protection is the frontier that most study guides under-cover. A model can memorize training records, so deletion, extraction, and inversion are all model problems as well as storage problems. This is why unlearning, watermarking, and output restriction appear in the outline. Treat trained weights as a container for data, not as a neutral artifact.
 
 Supply chain integrity in Domain 3 connects directly to Domain 6. Provenance and signatures are the control, and the exam often pairs them with a scenario in which the artifact seemed trustworthy because it came from a popular source. Popularity is not provenance.
+
+**Deep analysis.** Privacy by Design builds privacy into systems from the start rather than adding it later. Its principles include consent, purpose limitation, lawful use, and data minimization. Purpose limitation means data collected for one reason should not be used for another without a new basis. Data minimization means collecting and retaining only what the purpose requires. These are the principles most often violated when AI teams reuse data for training.
+
+Privacy technique selection is a requirements exercise. Tokenization replaces a sensitive value with a non-sensitive token, and the mapping is held in a secure vault; it is reversible by whoever can access the vault, and the token preserves format or referential consistency depending on design. Masking hides parts of a value, such as showing only the last four digits; it is often reversible in part and is mainly for display or testing. Anonymization aims to make re-identification impossible in practice, a high bar that is hard to meet for rich data. Pseudonymization, a term from the GDPR, replaces identifiers but keeps re-identification possible through a key; pseudonymized data is still personal data under the GDPR. Differential privacy adds calibrated random noise to query results or training so that the presence or absence of any single individual has a bounded effect on the output, controlled by a privacy parameter often written as epsilon. Noise injection is a broader term for adding randomness to data or outputs and does not by itself give a formal guarantee.
+
+Regulatory frameworks shape which controls are required. The GDPR governs personal data in the EU, with rights such as access, rectification, and erasure. HIPAA governs protected health information in the US. PCI DSS governs payment card data and requires specific controls for storing and processing card numbers. An AI system touching any of these data types inherits their obligations.
+
+AI-specific privacy challenges include unintentional bias, where privacy-preserving techniques can disproportionately hurt minority-group accuracy, and the right to erasure, where a person's data may have influenced model weights in ways that cannot be simply removed. Machine unlearning research addresses this, with exact methods that retrain without the data and approximate methods that adjust weights with weaker guarantees. Neither is perfect, so organizations should document what they can and cannot delete and why.
+
+The most tested distinction is among tokenization, anonymization, pseudonymization, and differential privacy. Know that pseudonymized data is still personal data, and that differential privacy gives a mathematical bound while masking does not.
+
+**Deep analysis.** Training data integrity means the data is what it claims to be and has not been altered. Integrity controls include hashing datasets, signing manifests, restricting write access to training stores, and verifying checksums before each training run. Training data integrity is foundational: if the training data is compromised, everything downstream is suspect.
+
+Model extraction attacks query a deployed model repeatedly to train a surrogate that copies its function. Defenses include rate limiting, query monitoring, and restricting output detail. Model watermarking embeds a detectable signal; fingerprints identify a model by its characteristic behavior on probe inputs. Both help prove theft, but do not prevent it; they are deterrents and evidentiary tools. Model integrity ensures the model in production is the one that was approved. Model signing attaches a cryptographic signature from a trusted key to the artifact, so the deployment system can verify it before loading. Hashing records a fingerprint of the artifact that can be checked against the registry. Version control keeps the history of changes so that an unauthorized modification is visible. Signing and hashing together, with verification enforced at load time, are the strongest combination.
+
+Model availability controls protect against overload and degradation. Rate limiting caps requests per user or key. Quota enforcement caps total usage over a period, which also controls cost. Graceful degradation means the service reduces functionality under load, such as switching to a smaller model or disabling expensive tools, rather than failing entirely.
+
+Distinguish poisoning (changing training data) from evasion (changing inputs at inference) and from extraction (stealing information from a deployed model). Know that backdoors pass clean-input testing and need trigger-based testing to detect. Know that data poisoning inserts malicious records into training data; backdoors embed a trigger that activates malicious behavior at inference; and model extraction queries a model to train a surrogate that copies its function.
+
+Recursive training data security addresses models trained on outputs of other models, which can create feedback loops that amplify errors or biases and contribute to model collapse. Synthetic data trustworthiness means verifying that generated data is faithful to the intended distribution and free of memorized real records. Organizations should treat synthetic data as a new source requiring its own provenance record.
+
+**Deep analysis.** Data Security Posture Management (DSPM) discovers where sensitive data lives across cloud and on-premises stores, classifies it, and reports on exposure. In AI contexts it extends to training corpora, vector stores, and prompt logs, which are often overlooked. You cannot protect data you have not found.
+
+Data Loss Prevention (DLP) monitors and blocks sensitive data leaving controlled boundaries. Semantic filtering goes beyond pattern matching for card numbers or identifiers; it uses meaning to detect sensitive content, such as a description of a confidential project, which keyword rules would miss. Applied to AI, DLP must inspect both inputs (prompts and uploaded documents) and outputs (responses that may reveal training data or other users' data).
+
+Encryption protects data in three states. Encryption at rest protects stored data, including model weights, datasets, and vector indexes. Encryption in transit protects data moving between components, which for AI includes API calls to model endpoints and traffic between agents. Encryption in use protects data while it is being processed, which is the hardest state and is addressed by confidential computing and trusted execution environments. Homomorphic encryption allows computation on encrypted data but is currently costly for large models.
+
+Key management lifecycle covers generation, storage, distribution, use, rotation, and destruction of cryptographic keys. A Key Management Service centralizes this and enforces access policy. Bring Your Own Keys (BYOK) lets a customer supply and control the key used by a provider's service, so that revoking the key cuts off the provider's access to the customer's data. Secrets management handles API keys, tokens, and credentials used by AI pipelines, which are frequently hard-coded in notebooks or configuration files. Key rotation limits the damage from a compromised key.
+
+Purpose-based and restricted data access controls limit what data a user or agent may use for a given purpose, not only by identity. Agentic AI data catalogs apply this to agents, which need access tied to a task rather than broad standing permissions.
+
+Media sanitization on high-density AI storage addresses the difficulty of erasing data from modern storage such as SSDs with wear-leveling and flash translation layers. Cryptographic erasure destroys the encryption key so that encrypted data becomes unreadable. Micro-shredding physically destroys media into small fragments. Overwriting is unreliable on flash media, which is why cryptographic erasure is preferred for cloud and high-density storage.
+
+Expect questions about which encryption state a control addresses, and why BYOK changes the trust relationship with a provider. Know that cryptographic erasure is preferred for high-density and cloud storage.
+
+**Deep analysis.** Model governance defines who owns a model, how it is classified by risk, and what approvals it needs before release and before significant changes. Approval workflows should differ by tier: a low-risk internal model may need one reviewer, a high-risk model needs risk, security, and business sign-off. Model documentation records purpose, training data, evaluation, and limits; the registry lists which models may be deployed. A model not in the registry should not be deployed.
+
+Deployment pipeline security protects the path from trained model to production. Validation checks the model against defined tests before packaging. Packaging produces a versioned artifact. Serving runs the model behind an API or in an application. Credential management ensures pipelines and serving endpoints use scoped, rotated credentials rather than shared secrets. Each stage is a potential point of compromise, including the model registry itself.
+
+Input and output sanitization filters what goes into and comes out of the model. Updates and rollback procedures ensure that a model can be replaced quickly with a known-good version. Rollback is only safe if the previous version is preserved and verified, which connects to the evidence-preservation point in Domain 5.
+
+Security lifecycle monitoring tracks model drift, bias metrics, and anomalies in inputs and outputs over time. Monitoring is continuous because a model that passed approval can degrade or be attacked after deployment.
+
+Privacy-preserving audit trails record data events for accountability while limiting the personal data stored in the logs themselves. A log that records every prompt containing personal data becomes a privacy risk; logs should minimize, mask, or tokenize sensitive content while preserving enough detail for investigation.
+
+Know that the model registry is the control point for what may be deployed, and that rollback requires a verified prior version. Expect questions on privacy-preserving logging.
+
+**Deep analysis.** Model confidentiality protects weights, architecture, and proprietary algorithms. Weights are valuable intellectual property and can be stolen through direct access to storage or through model extraction. Protection combines access control, encryption at rest, and confidential computing for serving.
+
+Model extraction attacks query a deployed model repeatedly to train a surrogate that copies its function. Defenses include rate limiting, query monitoring for systematic probing, output perturbation, restricting output detail such as returning labels rather than full probability vectors, and watermarking. Model watermarking embeds a detectable signal in a model or its outputs so that ownership or derivation can be established later. Fingerprinting identifies a specific model through characteristic behavior on probe inputs. Both help prove theft, but neither prevents it; they are deterrents and evidentiary tools.
+
+Model integrity ensures the model in production is the one that was approved. Model signing attaches a cryptographic signature from a trusted key to the artifact, so the deployment system can verify it before loading. Hashing records a fingerprint of the artifact that can be checked against the registry. Version control keeps the history of changes so that an unauthorized modification is visible. Signing and hashing together, with verification enforced at load time, are the strongest combination.
+
+Model availability controls protect against overload and degradation. Rate limiting caps requests per user or key. Quota enforcement caps total usage over a period, which also controls cost. Graceful degradation means the service reduces functionality under load, such as switching to a smaller model or disabling expensive tools, rather than failing entirely.
+
+Distinguish extraction (stealing the function) from theft of weights (stealing the file). Know that watermarking deters and proves but does not prevent. Know that signing and hashing protect integrity, and rate limiting protects availability.
+
+**Deep analysis.** Supply chain risk assessment covers third-party, open, and public datasets. Public datasets may be poisoned, mislabeled, licensed in ways that prohibit commercial use, or hosted by parties who can change them after you validated them. Each dataset needs a risk review covering source, license, integrity, and fitness for purpose.
+
+Provenance and authenticity verification for third-party vendors confirms that the vendor is who it says and that the artifact came from it unmodified. This uses signatures, hashes, and trusted distribution channels. Downloading a model from an unverified mirror is a common compromise path.
+
+Foundation and pre-trained models carry risks that are hard to see. They may contain backdoors inserted during their own training, licensing restrictions that conflict with your use, undocumented training data, and dependencies on other models or services. Because you did not train them, verification is harder, and you rely on the provider's documentation and your own testing. Serialization formats for models can also execute code when loaded. Loading untrusted model files is equivalent to running untrusted code, so models should be loaded in isolated environments and from formats designed to avoid code execution.
+
+Expect a scenario in which an engineer downloads a pre-trained model from a public hub. The strongest answer verifies provenance and integrity, checks the license, tests for backdoors, and loads it in an isolated environment. Know that an AIBOM supports rapid impact assessment when a component is found vulnerable or tainted.
 
 ## Practice questions (ISC2 style)
 

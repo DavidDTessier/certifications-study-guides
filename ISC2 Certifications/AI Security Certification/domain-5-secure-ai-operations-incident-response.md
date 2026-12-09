@@ -339,13 +339,81 @@ flowchart TD
 - ISC2 pilot domain 5 (Secure AI Operations and Incident Response, 19%): per isc2.org insights coverage. ISC2 notes AI-specific containment, forensics, recovery, and post-incident review.
 - Incident handling sequencing, kill switches, and circuit breakers: general knowledge, not re-verified. Verify against NIST SP 800-61 for general incident response practice.
 
-## Deep analysis
-
-Domain 5 is an ordering domain. Many items present several reasonable actions, and the discriminator is sequence. In AI incidents the common error is to restore service first and investigate later. The correct habit is to contain while preserving the artifacts that show what happened, then recover from a verified state. Read every operational question as a sequence question.
+**Deep analysis.** Domain 5 is an ordering domain. Many items present several reasonable actions, and the discriminator is sequence. In AI incidents the common error is to restore service first and investigate later. The correct habit is to contain while preserving the artifacts that show what happened, then recover from a verified state. Read every operational question as a sequence question.
 
 Recovery must cover every component that carries state. The model, the retrieval index, the prompt configuration, the tool registry, and the agent's memory can each hold compromised state. A recovery that restores only the model leaves the attack surface in place. This is the most common reason the exam's correct answer differs from what a model-focused candidate would choose.
 
 Operational readiness is measurable. Reject rates, human override baselines, and telemetry coverage are the controls that let an organization detect when something is wrong. Candidates should be able to explain why a metric exists and what its abnormal values indicate, not only recite its name.
+
+**Deep analysis.** AI telemetry includes prompts, completions, embeddings, tool calls, and API traffic. Each has security value and privacy cost. Prompts and completions reveal intent and data exposure. Tool calls show what an agent did. Embeddings and API traffic show patterns such as systematic probing for extraction. Telemetry design must decide what to capture, how long to keep it, and who can read it.
+
+AI event correlation across SIEM, SOAR, and threat intelligence pipelines: correlate AI signals with identity and network signals. An unusual prompt, a new tool call, and a token spike from the same identity within ten minutes may correlate into one incident. Log integrity and evidence documentation: logs must be tamper-evident and their handling documented for investigation or legal use. Privacy-preserving telemetry masking: mask or tokenize personal data in logs while keeping the security signal. Real-time monitoring of AI behavior, performance drift, and agent actions: establish baselines during testing and alert on deviation.
+
+Event correlation turns separate signals into incidents. A suspicious prompt, an unusual tool call, and a spike in token use from the same identity within ten minutes may correlate into one incident. Correlation rules for AI should be designed around AI-specific signals, not only network and endpoint events.
+
+Log integrity and evidence documentation ensure that logs can be trusted in investigation and legal proceedings. Integrity controls include write-once storage, cryptographic chaining or signing of log entries, and time synchronization. Documentation records how logs were collected, handled, and preserved.
+
+Privacy-preserving telemetry masking removes or tokenizes personal data in logs while preserving the security signal. A log can record that a prompt contained a personal identifier without storing the identifier itself. This reduces the privacy risk of the logs themselves.
+
+Real-time monitoring of AI behavior watches for performance drift, unexpected outputs, and agent actions that differ from expected patterns. Monitoring needs baselines to detect deviation, which means baselines must be established during testing and updated through approved change.
+
+Know that telemetry must balance security value against privacy risk, and that prompts themselves can contain sensitive data. Expect questions on log integrity and on which telemetry signals reveal extraction attempts.
+
+**Deep analysis.** Runtime threat detection watches each stage of the AI request path. Input monitoring detects prompt injection, jailbreak attempts, and anomalous inputs. Prompt monitoring includes checking whether a user is trying to override the system prompt. Retrieval chain monitoring inspects which documents were retrieved and whether they were expected, since poisoned documents may surface through unusual queries. Output monitoring checks for sensitive data, policy violations, and signs of manipulation. Resource consumption monitoring detects denial-of-service patterns and cost abuse.
+
+AI access and agency misuse (unauthorized identities, over-privileged agents): detect use by unexpected identities and agents acting outside their role. Secret exposure and tool execution anomalies: detect credentials appearing in outputs and tools behaving outside their function. AI asset and lifecycle integrity (data, knowledge bases, models, deployment pipelines): detect changes to approved artifacts. AI-driven security operations (UEBA, automated alert triage, threat hunting): AI supports defenders through behavioral baselines, triage, and hunting. These tools need governance too, since they can be manipulated or can suppress real alerts.
+
+AI access and agency misuse includes unauthorized identities using AI services, and over-privileged agents taking actions beyond their task. Detection looks for an agent calling a tool it has never used, accessing data outside its role, or chaining calls in an unusual sequence. Secret exposure and tool execution anomalies cover credentials appearing in prompts, outputs, or logs, and tools executing commands that do not match their function. AI asset and lifecycle integrity monitors that data, knowledge bases, models, and pipelines remain as approved. A changed hash on a model file, an unexpected new document in a knowledge base, or an unapproved change to a deployment pipeline are all integrity events.
+
+AI-driven security operations uses AI to support defense. User and Entity Behavior Analytics (UEBA) builds baselines for users and entities and flags deviations. Automated alert triage uses models to prioritize alerts. Threat hunting uses AI to search for patterns humans might miss. These tools themselves need governance, because an AI triage system can be manipulated or can make errors that suppress real alerts.
+
+Expect scenarios where a tool suddenly makes unexpected network calls, or where an agent accesses data outside its role. Know that AI-driven security tools are themselves attack surfaces.
+
+**Deep analysis.** A model vulnerability and exposure register records known weaknesses in models, pipelines, and dependencies, with status and owner. Exposure refers to whether a vulnerability is reachable in your environment; a vulnerability in a feature you do not use has lower exposure.
+
+Context and consequence prioritization ranks vulnerabilities by business impact, not only severity score. A moderate flaw in a credit model outranks a critical flaw in an internal test environment. Patch management for AI pipelines, dependencies, and open-source components: AI stacks include OS, drivers, containers, libraries, and model dependencies; each must be tracked. Compensating controls and strict usage restrictions for legacy models: when patching is not possible, restrict use, add monitoring, or add filters, and document them. Continuous AI security reviews and posture assurance metrics: measure control effectiveness over time.
+
+Context and consequence prioritization ranks vulnerabilities by business impact, not only severity score. A moderate vulnerability in a model making credit decisions may outrank a critical one in an internal test model. Prioritization should consider data sensitivity, reachability, and whether the affected system is externally facing.
+
+Patch management for AI pipelines covers the operating systems, container images, libraries, drivers, and model dependencies that make up the stack. AI dependencies are numerous and fast-moving, so dependency tracking through SBOMs and AIBOMs is essential for knowing what to patch.
+
+Compensating controls and strict usage restrictions apply to legacy models that cannot be patched or replaced quickly. Controls might include restricting the model to low-risk use cases, adding monitoring, or putting it behind additional filters. Usage restrictions should be documented and enforced technically, not only as policy.
+
+Continuous AI security reviews and posture assurance metrics measure whether controls are working over time. Metrics might include percentage of models with current documentation, time to patch critical AI dependencies, and proportion of agents with scoped permissions.
+
+**Deep analysis.** An AI-specific triage taxonomy classifies incidents so that responders apply the right playbook. Prompt injection manipulates model behavior through input. Jailbreaking bypasses safety behavior, often through role-play or encoding tricks. Data poisoning corrupts training or retrieval data. Model theft or extraction copies a model's function or weights. Each category has different containment, evidence, and recovery steps, so triage must identify the category early.
+
+Multi-disciplinary escalation paths (SecOps, MLOps, data science, legal, compliance): specify who is notified and who decides. AI-specific containment actions (model rollback, endpoint isolation, rate limiting): choose the least disruptive action that stops harm. Pipeline suspension and agent termination: halt a compromised pipeline or stop an agent and revoke its credentials. Preservation of investigative artifacts (model states, weights, configurations, dataset snapshots): snapshot before rollback or retraining.
+
+Multi-disciplinary escalation paths bring the right people in. A model incident may involve SecOps, MLOps, data science, legal, compliance, communications, and business owners. Escalation paths should specify who is notified, in what order, and who has decision authority at each stage, including the authority to take the system offline.
+
+AI-specific containment actions limit damage quickly. Model rollback reverts to a previous approved version. Endpoint isolation cuts off a serving endpoint from users or from upstream systems. Rate limiting slows an attack or abuse. Pipeline suspension halts training or deployment that may be compromised. Agent termination stops a running agent and revokes its credentials. Containment should be chosen to stop harm while preserving evidence.
+
+Preservation of investigative artifacts keeps the material needed for analysis. This includes model states, weights, configurations, prompt and output logs, and dataset snapshots. Preservation must happen before rollback or retraining overwrites the evidence. Snapshot first, then contain, is the general sequence when evidence matters.
+
+Know that root cause may sit upstream of the visible symptom, such as in data or retrieval. Expect questions about what to verify before returning a model to service.
+
+**Deep analysis.** Attack kill chain reconstruction traces how an attacker moved from initial access to impact. For an AI incident, the chain might run from poisoning a public dataset, to training a model that absorbs the poison, to deploying it, to triggering the backdoor in production. Reconstruction needs the lineage and telemetry described earlier. Untrusted tool outputs are a common link: a tool returns content that alters an agent's later actions.
+
+Root cause analysis (RCA), forensics, and timeline tracking: RCA finds the underlying cause, not only the trigger; timelines require synchronized logs. Threat actor attribution: attribution may be uncertain and should be stated with the confidence the evidence supports. Threat eradication (data sanitization, model retraining, patching vulnerabilities): eradicate the cause and must be verified before return to service. Safety regression testing prior to production reintroduction: test that the incident behavior is gone and that legitimate behavior still works.
+
+Root cause analysis identifies the underlying control failure, not only the triggering event. A model that produced harmful output may have been triggered by a prompt, but the root cause may be a retrieval store that allowed unvetted documents. Forensics and timeline tracking place each event in order, which depends on synchronized, integral logs.
+
+Threat actor attribution identifies who or what is responsible. In AI incidents, attribution may be to an external attacker, an insider, a compromised agent, or a benign error. Attribution is often uncertain, and conclusions should be stated with the confidence the evidence supports.
+
+Threat eradication removes the attacker's presence and the cause of the incident. Eradication options include data sanitization to remove poisoned records, model retraining from a clean dataset, and patching the vulnerability that allowed the attack. Eradication must be verified before the system returns to service.
+
+Safety regression testing before reintroduction tests that the system no longer exhibits the incident behavior and that fixes did not break other safety properties. A fix for prompt injection might introduce over-refusal, so regression tests should cover both attacks and legitimate use.
+
+Know that root cause may sit upstream of the visible symptom, such as in data or retrieval. Expect questions about what to verify before returning a model to service.
+
+**Deep analysis.** Recovery strategies restore service safely. Trusted model rollback returns to a previously verified version. Clean checkpoint restoration resumes training or fine-tuning from a checkpoint created before the compromise. Vector-store recovery rebuilds or restores the retrieval index from a verified source, since a poisoned index can persist even after the model is fixed. Each recovery must confirm the restored artifact's integrity against its recorded hash or signature.
+
+AI circuit breakers and kill switches: a circuit breaker trips on metrics; a kill switch disables on command. Both must be independent of the system they stop. BC/DR plans and critical AI dependency mapping: map which processes depend on which models and providers, and define fallbacks. Post-incident reviews, lessons learned, and TTP register updates: reviews produce actions with owners; TTP updates record the technique and detection.
+
+Secure decommissioning, disposal, and remediation (machine unlearning, model termination): decommissioning covers credentials, endpoints, artifacts, derived copies, and backups. Model termination includes revoking credentials, removing endpoints, deleting or archiving artifacts according to retention policy, and documenting the closure. Decommissioning is incomplete if copies remain in backups, caches, or derived datasets.
+
+Expect questions on restoring a vector store as well as a model, since poisoned retrieval data can persist. Know that kill switches must be independent of the system they stop. Know that decommissioning covers derived artifacts.
 
 ## Practice questions (ISC2 style)
 
