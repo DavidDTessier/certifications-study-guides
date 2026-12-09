@@ -407,6 +407,55 @@ B. Wear-leveling and flash translation layers can leave data in locations overwr
 C. SSDs do not store data
 D. Overwriting is illegal in the EU
 
+**Q9 (Medium)** A hospital wants to train a model on patient records. Under the GDPR, which role determines the purposes and means of processing that data?
+
+A. The data controller
+B. The information steward
+C. The model owner
+D. The security architect
+
+**Q10 (Medium)** A German hospital stores EU patient embeddings in a US-hosted vector database while the model itself runs in the EU. Which issue does this MOST directly raise?
+
+A. Model drift
+B. Label poisoning
+C. Cross-border data transfer and residency
+D. Prompt injection
+
+**Q11 (Medium)** Customer support transcripts collected for quality assurance are proposed as training data for a sales recommendation model, with no new notice or legal basis. Which Privacy by Design principle is MOST directly implicated?
+
+A. Data minimization
+B. Availability
+C. Non-repudiation
+D. Purpose limitation
+
+**Q12 (Medium)** A model's accuracy regresses, but the team cannot identify which data changed between runs. Which control was MOST likely missing?
+
+A. Differential privacy
+B. Immutable dataset versioning linked to each training run
+C. Model watermarking
+D. Rate limiting
+
+**Q13 (Medium)** Which control should prevent an unapproved model from reaching production?
+
+A. A model registry that the deployment pipeline checks at release
+B. A model card stored in the code repository
+C. Input content filtering
+D. A canary deployment
+
+**Q14 (Hard)** An attacker queries a deployed model thousands of times and trains a surrogate that mimics it, without accessing the weights. Which threat is this, and which control BEST reduces it?
+
+A. Weight theft; encrypt the weights at rest
+B. Data poisoning; validate the training data
+C. Model extraction; rate limiting and restricting output detail
+D. Model inversion; add differential privacy
+
+**Q15 (Medium)** At load time, the serving system must verify that a model artifact is the approved one. Which combination is STRONGEST?
+
+A. A model card and a changelog
+B. A watermark plus a fingerprint
+C. Access logs and usage quotas
+D. A cryptographic signature plus a hash verified against the registry
+
 ## Answers and rationale
 
 **Q1 (Easy) answer: B.** Pseudonymization reduces risk but keeps data within scope because the key or mapping can re-identify individuals. Encryption at rest and training purpose do not remove personal-data status.
@@ -424,3 +473,17 @@ D. Overwriting is illegal in the EU
 **Q7 (Hard) answer: B.** Provenance, licensing, and backdoor testing come before loading, and loading untrusted model files should occur in isolation because some formats execute code.
 
 **Q8 (Medium) answer: B.** Flash media remaps writes, so overwrites may not touch every physical location. Cryptographic erasure removes access by destroying the key.
+
+**Q9 (Medium) answer: A.** The controller determines the purposes and means of processing personal data under the GDPR. The steward maintains quality and metadata, and the model owner is accountable for the model, not for the legal basis of processing.
+
+**Q10 (Medium) answer: C.** Moving EU personal data to a US vector store is a restricted transfer even if inference happens in the EU. Drift, poisoning, and prompt injection are unrelated to the storage location.
+
+**Q11 (Medium) answer: D.** Purpose limitation forbids using data for an unrelated purpose without a new basis and notice. Data minimization concerns how much is collected, not whether a new purpose is permitted.
+
+**Q12 (Medium) answer: B.** Immutable dataset versions linked to training runs make changes traceable and reproducible. Privacy, watermarking, and rate limiting do not provide that record.
+
+**Q13 (Medium) answer: A.** The registry is the authoritative list of approved models, and the pipeline enforces it at release. A model card documents a model but does not gate deployment, and a canary runs after deployment.
+
+**Q14 (Hard) answer: C.** Repeated queries that clone a model's function are extraction, and rate limiting plus reduced output detail raise the cost. Weight theft requires access to the artifact, poisoning alters training data, and inversion reconstructs training records.
+
+**Q15 (Medium) answer: D.** Signing proves origin and hashing detects modification, so verifying both before load protects integrity. Model cards, watermarks, and usage logs support governance but do not verify the artifact.

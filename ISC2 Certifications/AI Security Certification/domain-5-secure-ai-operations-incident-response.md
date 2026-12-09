@@ -407,6 +407,55 @@ B. Apply compensating controls, restrict its use case, monitor it, and document 
 C. Delete its training data
 D. Remove all logging to reduce load
 
+**Q9 (Medium)** A single identity shows a new prompt pattern, an unusual tool call, and a 40-fold token spike within ten minutes. Which capability turns these signals into one incident?
+
+A. Model watermarking
+B. Differential privacy
+C. Data minimization
+D. Event correlation across SIEM, SOAR, and identity telemetry
+
+**Q10 (Medium)** Why should AI logs be hash-chained or written to write-once storage?
+
+A. To reduce storage cost
+B. To improve model accuracy
+C. To make them tamper-evident for investigation and legal use
+D. To enforce rate limits
+
+**Q11 (Medium)** An agent with HR read access begins calling a finance tool it has never used. Which detection category does this BEST illustrate?
+
+A. AI access and agency misuse
+B. Data poisoning at training time
+C. Model extraction
+D. Prompt jailbreaking
+
+**Q12 (Medium)** A critical vulnerability affects an internal test model, while a moderate vulnerability affects the public credit-decision model. How should they be prioritized?
+
+A. The critical one first, by severity score alone
+B. The credit model first, based on business impact, data sensitivity, and reachability
+C. Both deferred until the next quarter
+D. The internal model first, because it is easier to patch
+
+**Q13 (Medium)** An attacker is extracting a model through one abusive API key. Which containment is LEAST disruptive while still stopping the harm?
+
+A. Shut down the entire model service
+B. Delete all logs
+C. Retrain the model
+D. Rate limit and revoke that key, preserving service for other users
+
+**Q14 (Hard)** A model produced harmful output after a user prompt, but the investigation finds that the retrieval index accepted unreviewed documents. What is the ROOT CAUSE?
+
+A. The user's prompt
+B. The model's temperature setting
+C. The ingestion control that allowed unvetted documents into the index
+D. The output filter's latency
+
+**Q15 (Hard)** Before returning a model to production after an injection fix, which test is MOST important?
+
+A. Confirm the attack now fails and legitimate requests still succeed
+B. Confirm the model card was updated
+C. Confirm the marketing site is unchanged
+D. Confirm the replacement model is larger
+
 ## Answers and rationale
 
 **Q1 (Easy) answer: B.** Containment limits harm, and preservation prevents loss of the artifacts needed for forensics. Rollback or retraining before snapshotting can destroy evidence.
@@ -424,3 +473,17 @@ D. Remove all logging to reduce load
 **Q7 (Medium) answer: B.** Automated updates are changes and must be governed like any other. Configuration drift tracking exists to detect changes that bypass approval.
 
 **Q8 (Hard) answer: B.** Compensating controls, usage restriction, and documented risk acceptance are the standard response when remediation is not immediately possible.
+
+**Q9 (Medium) answer: D.** Correlation combines separate AI, identity, and network signals into one incident. Watermarking, differential privacy, and minimization serve other purposes.
+
+**Q10 (Medium) answer: C.** Hash chaining and write-once storage make alteration detectable, which is required for evidence. Cost, accuracy, and rate limiting are unrelated to log integrity.
+
+**Q11 (Medium) answer: A.** An agent using a tool outside its role is agency misuse. Poisoning targets training data, extraction clones a model, and jailbreaking targets safety behavior.
+
+**Q12 (Medium) answer: B.** Prioritization weighs business impact, data sensitivity, and reachability, not only severity. A moderate flaw in a public credit model can outrank a critical flaw in an isolated test system.
+
+**Q13 (Medium) answer: D.** Revoking the abusive key and rate limiting stops the extraction with minimal impact on other users. Full shutdown is more disruptive, and deleting logs or retraining does not contain the attack.
+
+**Q14 (Hard) answer: C.** Root cause is the underlying condition that allowed the harm, here an ingestion control gap. The prompt is the trigger, and temperature or filter latency does not explain how unvetted documents entered the index.
+
+**Q15 (Hard) answer: A.** Safety regression testing confirms the attack is blocked and legitimate use still works, including checking for over-blocking. Documentation and unrelated changes do not validate the fix.

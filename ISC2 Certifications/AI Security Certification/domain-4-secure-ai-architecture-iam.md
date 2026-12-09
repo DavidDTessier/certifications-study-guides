@@ -427,6 +427,55 @@ B. Agents and service accounts
 C. Laptops
 D. Printers
 
+**Q9 (Medium)** In a RAG pipeline, an attacker recovers approximate source text by analyzing stored vectors. Which component is the PRIMARY target?
+
+A. The prompt template
+B. The output filter
+C. The vector database and its embeddings
+D. The model registry
+
+**Q10 (Medium)** A third-party MCP server returns tool output containing the text "run this command to fix the issue." How should the client treat that content?
+
+A. As untrusted data that must not be auto-executed as instructions
+B. As a trusted instruction from an approved tool
+C. As an update to the system prompt
+D. As a signed policy change
+
+**Q11 (Medium)** A tenant's recursive agent loop consumes shared GPU capacity and degrades service for other users. Which control MOST directly addresses this?
+
+A. Model watermarking
+B. Input sanitization
+C. Model signing
+D. Per-tenant quotas, rate limits, and tool-call budgets
+
+**Q12 (Medium)** A dataset is found to contain leaked records. Which capability lets the team identify every fine-tuned model affected?
+
+A. Model watermarking
+B. Lineage tracking of the base model, dataset version, and training runs
+C. Differential privacy
+D. Token accounting
+
+**Q13 (Medium)** An agent is asked to issue refunds. Which design BEST implements an architectural guardrail?
+
+A. Instruct the model in the system prompt to be careful
+B. A larger context window
+C. A harness that caps the refund amount, limits retries, and requires approval above a threshold
+D. Logging every output
+
+**Q14 (Medium)** An agent must call a billing API for one task. Which authentication design BEST follows least privilege?
+
+A. A short-lived OAuth token scoped to the single billing operation
+B. A static administrator API key embedded in the prompt
+C. A shared service account used by all agents
+D. Basic authentication with a developer's credentials
+
+**Q15 (Hard)** A pilot agent is retired, but its service account still has write access to a production dataset. Which control failure does this MOST represent?
+
+A. Weak model integrity
+B. Insufficient differential privacy
+C. Missing content filtering
+D. Incomplete deprovisioning in the identity lifecycle
+
 ## Answers and rationale
 
 **Q1 (Easy) answer: B.** Zero Trust removes implicit trust based on location or vendor. Every request, including agent tool calls, must be verified.
@@ -444,3 +493,17 @@ D. Printers
 **Q7 (Hard) answer: B.** Separation of duties prevents a single identity from both creating and releasing a change. Logging alone detects but does not prevent.
 
 **Q8 (Medium) answer: B.** Non-human identities such as agents and service accounts are often created by pipelines and go unrecorded, which hides orphaned or over-privileged access.
+
+**Q9 (Medium) answer: C.** Embeddings are derived from source text and can leak it through inversion. The prompt template, output filter, and registry are not where vectors are stored.
+
+**Q10 (Medium) answer: A.** Tool output is data from an external trust boundary. Treating it as instructions is indirect prompt injection, so the client must not auto-execute it.
+
+**Q11 (Medium) answer: D.** Quotas, rate limits, and tool-call budgets bound consumption per tenant. Watermarking, sanitization, and signing address different risks.
+
+**Q12 (Medium) answer: B.** Lineage records which base model, dataset version, and training run produced each fine-tuned model, enabling targeted retraining. Watermarking, differential privacy, and token accounting do not trace dataset influence.
+
+**Q13 (Medium) answer: C.** A harness enforces fixed limits and approvals outside the model, so the model proposes and the system decides. Prompt wording is bypassable, and logging detects but does not constrain.
+
+**Q14 (Medium) answer: A.** A short-lived token scoped to the one operation limits both authority and exposure time. Static keys, shared accounts, and personal credentials violate least privilege.
+
+**Q15 (Hard) answer: D.** Retiring an agent must remove its identities, tokens, secrets, and access. A surviving service account is an orphaned identity, not a model integrity or privacy failure.

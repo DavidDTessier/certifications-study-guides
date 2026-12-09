@@ -394,6 +394,55 @@ B. Discover the usage through monitoring and surveys, bring it into the inventor
 C. Ignore it because the tools are popular
 D. Delete the employees' accounts
 
+**Q9 (Medium)** An AI policy states "AI must be fair," a second document sets maximum subgroup error rates, and a third describes how to run the fairness test and who signs off. Which document is the standard?
+
+A. The first, because it states the principle
+B. The second, because it sets mandatory measurable requirements
+C. The third, because it defines the test procedure
+D. None, because fairness cannot be standardized
+
+**Q10 (Medium)** A lender tells applicants that an AI reviewed their application and provides the top three factors behind the decision. Which pairing is CORRECT?
+
+A. The disclosure is transparency; the factors are explainability
+B. Both the disclosure and the factors are transparency
+C. The disclosure is explainability; the factors are transparency
+D. Both the disclosure and the factors are explainability
+
+**Q11 (Medium)** An agent can issue refunds up to $50 without review. A configuration error removes the cap, and the agent can now refund any amount. Which assessment MOST directly captures the resulting risk?
+
+A. An algorithmic bias assessment
+B. A differential privacy impact assessment
+C. A blast-radius and reversibility analysis
+D. A copyright and licensing review
+
+**Q12 (Medium)** A retailer's model infers pregnancy likelihood from purchase patterns, a fact customers never provided. Which risk does this BEST illustrate?
+
+A. Model inversion of training records
+B. Data derivation creating sensitive inferences
+C. Training data poisoning
+D. Copyright contamination
+
+**Q13 (Medium)** A vulnerability is disclosed in a model serialization library. Which artifact MOST quickly shows which deployed models are affected?
+
+A. A software bill of materials limited to operating-system packages
+B. A model card describing intended use
+C. A data protection impact assessment
+D. An AIBOM linking models, datasets, training code, and dependencies
+
+**Q14 (Hard)** A system recommends drug dosages, and a pharmacist must approve each recommendation before it is dispensed. Which oversight model is this, and why?
+
+A. Human-in-the-loop, because approval precedes the action
+B. Human-on-the-loop, because a human monitors the system
+C. Human-on-the-loop, because the system acts first
+D. Fully autonomous, because the system generates the recommendation
+
+**Q15 (Medium)** After role-based AI security training, which metric BEST indicates that the program changed behavior?
+
+A. A 100% course completion rate
+B. Higher training satisfaction scores
+C. More staff reporting AI concerns early and fewer policy violations
+D. More training hours delivered per employee
+
 ## Answers and rationale
 
 **Q1 (Easy) answer: B.** The NIST AI RMF (NIST AI 100-1, January 2023) is voluntary and not sector-specific. The EU AI Act is binding law, and the GDPR governs personal data.
@@ -411,3 +460,17 @@ D. Delete the employees' accounts
 **Q7 (Hard) answer: B.** Under shared responsibility, the customer remains accountable for its data governance decisions, including whether to accept a vendor's data-use terms. Vendor anonymization claims must be verified.
 
 **Q8 (Medium) answer: B.** Discovery and inventory precede enforcement. A blanket ban often drives use underground, increasing risk.
+
+**Q9 (Medium) answer: B.** In the policy hierarchy, the policy states principles, the standard sets mandatory measurable requirements, and the procedure describes how to meet them. A principle alone is not testable, and a procedure does not set the threshold.
+
+**Q10 (Medium) answer: A.** Transparency discloses that AI is in use and its limits; explainability gives reasons a human can evaluate. The top factors are an explanation, not merely a disclosure.
+
+**Q11 (Medium) answer: C.** Blast radius asks how far an error can spread, and reversibility asks whether the action can be undone. Removing a refund cap increases both, which a bias or privacy assessment would not capture directly.
+
+**Q12 (Medium) answer: B.** Data derivation creates sensitive attributes that were never collected. Inversion reconstructs training records, poisoning corrupts training data, and copyright contamination concerns unlawful training material.
+
+**Q13 (Medium) answer: D.** An AIBOM records models, datasets, training code, frameworks, and dependencies, so a library disclosure can be traced to affected deployments. An OS-only SBOM, a model card, or a privacy assessment does not map the dependency.
+
+**Q14 (Hard) answer: A.** Human-in-the-loop means a person approves before the action takes effect. Monitoring after the fact is human-on-the-loop, and generating a recommendation is not the same as acting autonomously.
+
+**Q15 (Medium) answer: C.** Behavioral indicators such as earlier reporting and fewer violations show changed practice. Completion, satisfaction, and hours measure activity, not whether the training reduced risk.

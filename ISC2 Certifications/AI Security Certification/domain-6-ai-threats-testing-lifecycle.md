@@ -367,6 +367,55 @@ B. Send a small share of traffic to a new version and monitor it before wider ro
 C. Archive the previous model
 D. Remove the need for rollback
 
+**Q9 (Medium)** An architecture uses several agents that delegate tasks to one another. Which threat modeling method is MOST appropriate for the multi-agent interactions?
+
+A. MAESTRO
+B. STRIDE only
+C. PASTA only
+D. CVSS
+
+**Q10 (Medium)** An attacker sends prompts designed to generate maximum output length on every request, driving up cost and latency. Which threat category is this?
+
+A. Model inversion
+B. Data poisoning
+C. Model extraction
+D. Availability attack and unbounded consumption
+
+**Q11 (Medium)** A team adds new policy documents to the retrieval index, and answers change. Which practice was MOST likely missed?
+
+A. Differential privacy
+B. Adversarial training
+C. AI-specific change management with index versioning
+D. Token accounting
+
+**Q12 (Medium)** A model file's hash matches the publisher's published hash. What does a valid digital signature add?
+
+A. Confidentiality of the file
+B. Proof of origin and signer identity
+C. Availability under load
+D. Anonymity of the publisher
+
+**Q13 (Medium)** Before an AI red team begins, which item belongs in the rules of engagement?
+
+A. Systems in scope, permitted techniques, off-limits data, and stop conditions
+B. The final report template
+C. The model's complete training dataset
+D. The marketing plan
+
+**Q14 (Medium)** A finding is rated critical but reproduces in only 1 of 100 attempts; another is high severity and reproduces every time. Which triage approach is BEST?
+
+A. Fix the critical finding first by severity alone
+B. Ignore the low-reproduction finding
+C. Report only the high-severity finding
+D. Weigh severity, exploitability, reproducibility, and business impact together
+
+**Q15 (Hard)** After a mitigation, a rare sensitive-output behavior remains. What is the BEST handling?
+
+A. Declare the risk eliminated
+B. Remove the finding from the report
+C. Document the residual risk, assign an owner, and monitor it
+D. Disable all logging
+
 ## Answers and rationale
 
 **Q1 (Easy) answer: C.** Evasion targets deployed models by changing inputs at inference. Poisoning targets training data.
@@ -384,3 +433,17 @@ D. Remove the need for rollback
 **Q7 (Hard) answer: B.** Mitigation selection is a documented risk decision with validation and residual risk acceptance, not a single technical preference.
 
 **Q8 (Medium) answer: B.** Canary releases limit blast radius while monitoring for unexpected behavior. Rollback capability is still required.
+
+**Q9 (Medium) answer: A.** MAESTRO is designed for multi-agent systems and models threats across layers from foundation models to agent interactions. STRIDE is component-focused and PASTA is business-risk-driven; CVSS scores severity.
+
+**Q10 (Medium) answer: D.** Crafted inputs that maximize tokens or compute are availability attacks and unbounded consumption. Inversion, poisoning, and extraction target data or model function instead.
+
+**Q11 (Medium) answer: C.** A retrieval index change alters behavior and needs a versioned change record, like a model or dataset change. Privacy, adversarial training, and token accounting do not address the change.
+
+**Q12 (Medium) answer: B.** A hash detects modification, while a signature proves which key signed the artifact, establishing origin. Neither provides confidentiality, availability, or anonymity.
+
+**Q13 (Medium) answer: A.** Rules of engagement define scope, allowed techniques, off-limits resources, and stop conditions. The report template and unrelated business documents do not govern the test.
+
+**Q14 (Medium) answer: D.** Triage weighs severity, exploitability, reproducibility, and business impact. Severity alone can over-rank a finding that rarely reproduces, and ignoring either finding loses information.
+
+**Q15 (Hard) answer: C.** Residual risk after mitigation must be documented, owned, and monitored. Declaring elimination is inaccurate, removing the finding hides risk, and disabling logging removes detection.

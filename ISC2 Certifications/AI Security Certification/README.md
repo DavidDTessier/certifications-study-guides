@@ -46,7 +46,7 @@ The overview suggests a seven-week sequence. Readiness targets in this guide are
 | Domains | 6 |
 | Objectives covered | 41 of 41 |
 | Outline topics covered | 197 of 197 |
-| Practice questions | 53 (Domain 1 has 13; Domains 2–6 have 8 each) |
+| Practice questions | 88 (Domain 1 has 13; Domains 2–6 have 15 each) |
 | Diagrams | 20 Mermaid diagrams and 9 images |
 | Key terms | 149 (Domains 1–5 have 22–32 each; Domain 6 has 11) |
 | Common misconceptions | 62 (10–12 per domain) |
