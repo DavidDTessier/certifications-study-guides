@@ -4,7 +4,7 @@ Built from the ISC2 AI Security Pilot Exam Outline (effective October 26, 2026).
 
 ## How to use this guide
 
-Each domain is broken into the outline's objective groups (for example, 1.1, 1.2). For every group you will find three things: what you need to know, the angles the exam is likely to take, and the grounding sources to check. Work through the domains in order, since later domains assume the vocabulary of Domain 1.
+Each domain is broken into the outline's objective groups (for example, 1.1, 1.2). For every group you will find three things: what you need to know, the angles the exam is likely to take, and the grounding sources to check. Work through the domains in order, since later domains assume the vocabulary of Domain 1. [COVERAGE.md](COVERAGE.md) maps every official objective and topic to the section that teaches it.
 
 Exam format: the official pilot outline specifies a 3-hour exam of 160 multiple-choice items, delivered in English at Pearson Professional Centers. The exam is linear, not adaptive. Confirm current logistics at isc2.org/new-ai-certification before you schedule.
 

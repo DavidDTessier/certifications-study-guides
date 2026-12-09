@@ -48,10 +48,11 @@ The overview suggests a seven-week sequence. Readiness targets in this guide are
 | Diagrams | 20 Mermaid diagrams and 9 images |
 | Key terms | 149 (Domains 1–5 have 22–32 each; Domain 6 has 11) |
 | Common misconceptions | 62 (10–12 per domain) |
+| Coverage matrix | 41 objectives and 197 topics mapped in [COVERAGE.md](COVERAGE.md) |
 
 ## Coverage status
 
-This guide is a living document. All 41 objectives and 197 topics in the official outline are represented. Items marked *verify* in the domain files should be checked against primary sources before you rely on them.
+This guide is a living document. All 41 objectives and 197 topics in the official outline are represented; [COVERAGE.md](COVERAGE.md) maps every objective and topic to the section that teaches it. Items marked *verify* in the domain files should be checked against primary sources before you rely on them.
 
 ## Sources and further reading
 
