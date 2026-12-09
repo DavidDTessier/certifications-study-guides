@@ -340,4 +340,5 @@ One-sentence definitions for the terms used across the guide. Each entry links t
 - [Outline coverage matrix](COVERAGE.md)
 - [Revision sheets](REVISION.md)
 - [Case study](CASE-STUDY.md)
+- [Exam blueprint](EXAM-BLUEPRINT.md)
 - [Study plan and verification status](00-overview.md)

@@ -60,7 +60,7 @@ flowchart TD
 
 ## Suggested study sequence
 
-A workable seven-week plan follows the domain order. Spend week one on the two ISC2 codes and Domain 1, week two on Domain 2, week three on Domain 3, week four on Domain 4, week five on Domain 5, and week six on Domain 6. Use week seven for mixed practice and for revisiting the objectives you find hardest. Domains 3, 4, and 5 carry the most weight, so give them an extra session each if time is tight. In the final week, use [REVISION.md](REVISION.md) for the per-domain remember-and-trap sheets and [CASE-STUDY.md](CASE-STUDY.md) for the integrative cases.
+A workable seven-week plan follows the domain order. Spend week one on the two ISC2 codes and Domain 1, week two on Domain 2, week three on Domain 3, week four on Domain 4, week five on Domain 5, and week six on Domain 6. Use week seven for mixed practice and for revisiting the objectives you find hardest. Domains 3, 4, and 5 carry the most weight, so give them an extra session each if time is tight. In the final week, use [REVISION.md](REVISION.md) for the per-domain remember-and-trap sheets, [CASE-STUDY.md](CASE-STUDY.md) for the integrative cases, and the [timed 160-item blueprint](EXAM-BLUEPRINT.md) to rehearse pacing under exam conditions.
 
 For each objective group, a useful loop is to read the relevant chapter, write a one-paragraph explanation without notes, and then answer the exam angles for that group in writing. Explanations written from memory expose gaps faster than rereading does. For an alphabetical term lookup across all domains, use [GLOSSARY.md](GLOSSARY.md).
 
@@ -87,7 +87,7 @@ What has been checked against primary or recent sources, and what has not:
 
 ## How to read the practice questions
 
-Each domain ends with ISC2-style scenario questions. ISC2 items usually ask for the BEST answer, and more than one option may be partly correct. Questions are tagged Easy, Medium, or Hard so you can practice in increasing difficulty. The tags are a study aid; they are not an exam feature. Answers and rationales sit at the end of each domain file so you can attempt the questions first.
+Each domain ends with ISC2-style scenario questions. ISC2 items usually ask for the BEST answer, and more than one option may be partly correct. Questions are tagged Easy, Medium, or Hard so you can practice in increasing difficulty. The tags are a study aid; they are not an exam feature. Answers and rationales sit at the end of each domain file so you can attempt the questions first. When you are ready for a full simulation, use [EXAM-BLUEPRINT.md](EXAM-BLUEPRINT.md) to assemble a mixed 160-item mock from the existing items and the reserve-item plan.
 
 ## How the domains connect
 

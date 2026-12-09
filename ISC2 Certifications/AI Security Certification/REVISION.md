@@ -122,4 +122,5 @@ Suggested order: Domains 3 and 5 first (19% each), then Domain 4 (18%), then Dom
 - [Glossary](GLOSSARY.md)
 - [Outline coverage matrix](COVERAGE.md)
 - [Case study](CASE-STUDY.md)
+- [Exam blueprint](EXAM-BLUEPRINT.md)
 - [Study plan and verification status](00-overview.md)

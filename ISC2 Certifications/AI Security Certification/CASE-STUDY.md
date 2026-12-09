@@ -214,4 +214,5 @@ D. Negotiate a service credit
 - [Revision sheets](REVISION.md)
 - [Glossary](GLOSSARY.md)
 - [Outline coverage matrix](COVERAGE.md)
+- [Exam blueprint](EXAM-BLUEPRINT.md)
 - [Study plan and verification status](00-overview.md)

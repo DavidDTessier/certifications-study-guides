@@ -1,3 +1,5 @@
+![ISC2 AI Security Pilot Study Guide](images/isc2-ai-security.png)
+
 # ISC2 Artificial Intelligence (AI) Security — Pilot Study Guide
 
 > Unofficial study notes for the ISC2 AI Security pilot exam.
@@ -36,6 +38,7 @@
 4. Re-read the weakest domain and the rationales for every question you missed or guessed.
 5. In the final week, use [REVISION.md](REVISION.md) for the per-domain "remember / typical trap" sheets, then retake the questions you missed.
 6. Finish with [CASE-STUDY.md](CASE-STUDY.md): four linked cases that require you to combine domains under incident conditions.
+7. Run the [timed 160-item blueprint](EXAM-BLUEPRINT.md) to rehearse pacing, mixed-domain switching, scoring, and review under exam conditions.
 
 The overview suggests a seven-week sequence. Readiness targets in this guide are study guidance, not ISC2 passing standards.
 
@@ -47,12 +50,13 @@ The overview suggests a seven-week sequence. Readiness targets in this guide are
 | Objectives covered | 41 of 41 |
 | Outline topics covered | 197 of 197 |
 | Practice questions | 88 (Domain 1 has 13; Domains 2–6 have 15 each) |
-| Diagrams | 20 Mermaid diagrams and 9 images |
+| Diagrams | 20 Mermaid diagrams and 10 images |
 | Key terms | 149 (Domains 1–5 have 22–32 each; Domain 6 has 11) |
 | Common misconceptions | 62 (10–12 per domain) |
 | Glossary | 141 unique terms in [GLOSSARY.md](GLOSSARY.md) |
 | Revision sheets | 80 rows across 6 domains in [REVISION.md](REVISION.md) |
 | Case study | 4 linked cases and 16 questions in [CASE-STUDY.md](CASE-STUDY.md) |
+| Exam blueprint | 160-item timed plan in [EXAM-BLUEPRINT.md](EXAM-BLUEPRINT.md) |
 | Coverage matrix | 41 objectives and 197 topics mapped in [COVERAGE.md](COVERAGE.md) |
 
 ## Coverage status
