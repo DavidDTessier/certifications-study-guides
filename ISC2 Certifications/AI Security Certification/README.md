@@ -31,7 +31,7 @@
 ## How to use this guide
 
 1. Read [00-overview.md](00-overview.md) for the study plan, the per-objective study loop, the self-check prompts, and the verification status.
-2. Work through one domain at a time. Each domain file contains exam requirements, study notes, diagrams, grounding sources, and eight practice questions with rationales. Domains 1 and 6 also include key terms and common misconceptions.
+2. Work through one domain at a time. Each domain file contains exam requirements, study notes, diagrams, key terms, common misconceptions, grounding sources, and practice questions with rationales.
 3. Attempt the questions before reading the answers.
 4. Re-read the weakest domain and the rationales for every question you missed or guessed.
 
@@ -46,8 +46,8 @@ The overview suggests a seven-week sequence. Readiness targets in this guide are
 | Outline topics covered | 197 of 197 |
 | Practice questions | 53 (Domain 1 has 13; Domains 2–6 have 8 each) |
 | Diagrams | 20 Mermaid diagrams and 9 images |
-| Key terms | 33 (Domain 1 has 22; Domain 6 has 11) |
-| Common misconceptions | 18 (Domain 1 has 12; Domain 6 has 6) |
+| Key terms | 149 (Domains 1–5 have 22–32 each; Domain 6 has 11) |
+| Common misconceptions | 62 (10–12 per domain) |
 
 ## Coverage status
 

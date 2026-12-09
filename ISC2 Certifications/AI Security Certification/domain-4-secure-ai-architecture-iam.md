@@ -303,6 +303,54 @@ flowchart TD
 
 *Non-human identities often outnumber human ones and are the ones most often missing from inventories.*
 
+## Key terms
+
+- **Zero Trust.** No implicit trust based on network location. Every request is authenticated, authorized, and inspected.
+- **Defense in depth.** Layering independent controls so that one failure does not expose the system.
+- **Secure defaults.** Starting from the most protective configuration so users must actively choose to reduce it.
+- **Trust boundary.** A point where data, instructions, or actions cross between trust levels, where a control belongs.
+- **Threat modeling.** Structured identification of threats per component and data flow before a system is built or changed.
+- **RAG (retrieval-augmented generation).** An architecture that retrieves external content and adds it to the model's context. Retrieval is a trust boundary.
+- **MCP (Model Context Protocol).** A standard for connecting models to tools and data sources. Each server extends capability and attack surface.
+- **A2A (Agent-to-Agent).** A protocol for communication between agents. It introduces delegation and identity risks.
+- **Sandboxing.** Running model-generated code or tool actions in an isolated environment with limited filesystem, network, and credential access.
+- **Container isolation.** Process-level isolation that shares the host kernel. It is weaker than a virtual machine for hostile tenants.
+- **Rate limiting.** Capping requests per identity or key to protect availability and cost.
+- **Compute throttling.** Limiting GPU or CPU time per request or tenant to prevent resource exhaustion.
+- **Isolated accelerator capacity.** Dedicated GPU or TPU resources that reduce side-channel and noisy-neighbor risk.
+- **Pipeline gate.** A checkpoint that blocks promotion of a model until defined security, safety, and quality tests pass.
+- **Exact unlearning.** Retraining without the data to guarantee its influence is removed. Approximate unlearning is cheaper but weaker.
+- **Guardrail.** A control around the model that constrains inputs, outputs, or actions. It layers with, and does not replace, authorization.
+- **Harness.** Fixed surrounding logic that enforces budgets, loop limits, and approvals for an agent's actions.
+- **Fail-safe.** A design in which a failing control denies or degrades safely instead of allowing the action.
+- **Fail-open.** A design in which a failing control allows the action. It is risky for high-consequence controls.
+- **Non-human identity (NHI).** An identity for a workload, service, agent, or tool. Each needs an owner, scope, and lifecycle.
+- **Workload identity.** A credential bound to a workload rather than a person, used for pipelines and services.
+- **M2M authentication.** Authentication between services, often using OAuth client credentials, mutual TLS, or signed tokens.
+- **RBAC.** Role-based access control: permissions granted through roles. It is simple and auditable but coarse.
+- **ABAC.** Attribute-based access control: decisions based on subject, resource, action, and environment attributes.
+- **PBAC.** Policy-based access control: rules evaluated by a policy engine at decision time.
+- **JIT access.** Temporary elevated permission granted for a task or incident and revoked automatically.
+- **Least privilege.** Granting only the access a task requires, for only as long as it requires it.
+- **Separation of duties.** Splitting a sensitive process so no single identity can complete it alone.
+- **Excessive agency.** An agent having more tools, permissions, or autonomy than the task requires.
+- **Over-delegation.** Passing authority to another agent or tool beyond what was intended.
+- **ISPM (identity security posture management).** Continuous assessment of identity configuration for risky combinations, such as data access plus unrestricted egress.
+- **Token accounting.** Measuring token consumption per identity for cost control and abuse detection.
+
+## Common misconceptions
+
+- **Misconception:** Containers isolate hostile tenants as well as virtual machines. **Correction:** Containers share the host kernel. Use a VM or dedicated environment when the tenant or code is untrusted.
+- **Misconception:** Prompt sanitization prevents prompt injection. **Correction:** Natural language has unlimited phrasings. Sanitization reduces risk; authorization, isolation, and approval bound the consequence.
+- **Misconception:** Guardrails should always fail open to preserve availability. **Correction:** High-consequence controls should fail safe. Choose the failure mode in advance based on impact.
+- **Misconception:** Agents can share a service account if their actions are logged. **Correction:** Shared identities destroy attribution and least privilege. Each agent needs its own identity.
+- **Misconception:** Agents do not need identities because they act for a user. **Correction:** The agent is a principal. Logs must show the agent, the user, and the authorization used.
+- **Misconception:** RBAC is always sufficient for agents. **Correction:** Agent permissions often depend on task context. ABAC or PBAC usually fits better than static roles.
+- **Misconception:** Tool output is trusted because the tool is approved. **Correction:** Tool output is untrusted data. A compromised or malicious server can return instructions.
+- **Misconception:** Zero Trust is only network segmentation. **Correction:** Zero Trust authenticates and authorizes every request, including service-to-service and agent-to-tool calls.
+- **Misconception:** A signed model is a safe model. **Correction:** A signature proves integrity and origin, not safety or fitness.
+- **Misconception:** JIT access is only for humans. **Correction:** Agents benefit most from short-lived, task-scoped tokens that expire when the task ends.
+- **Misconception:** An agent with read-only access cannot exfiltrate data. **Correction:** Read access plus an outbound channel is enough to exfiltrate. Constrain egress and tools as well as data access.
 
 ## Grounding sources
 

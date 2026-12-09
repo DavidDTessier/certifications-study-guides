@@ -285,6 +285,51 @@ flowchart TD
 
 *Pick the least disruptive action that stops the harm. Each action is reversible only if its artifacts were preserved first.*
 
+## Key terms
+
+- **AI SecOps.** Security operations applied to AI systems, covering readiness, monitoring, detection, response, and recovery.
+- **Model owner.** The role accountable for a model's behavior and for approving changes to it.
+- **Data owner.** The role accountable for the data a model uses and for approving changes to it.
+- **Human override baseline.** A release requirement stating which outputs must be reviewed by a person.
+- **Reject-rate threshold.** The expected proportion of outputs a filter or reviewer rejects. An extreme low or high rate signals a problem.
+- **Runbook.** Step-by-step operational instructions for a specific task or incident.
+- **Playbook.** A broader guide to roles, decisions, and coordination for a class of scenarios.
+- **Tabletop exercise.** A discussion-based rehearsal of decisions and communication for a scenario such as poisoning or model tampering.
+- **Configuration drift.** A running system differing from its approved baseline, which may indicate tampering or an unapproved change.
+- **Telemetry.** Security-relevant data from AI systems, including prompts, completions, embeddings activity, tool calls, and API traffic.
+- **SIEM.** A platform that aggregates and correlates security events. SOAR automates response, and UEBA baselines user and entity behavior.
+- **Log integrity.** Tamper-evidence for logs, through write-once storage, hash chaining, signing, and time synchronization.
+- **Privacy-preserving telemetry masking.** Redacting or tokenizing personal data in logs while retaining the security signal.
+- **Exposure register.** A record of whether a known vulnerability is reachable in the environment, alongside status and owner.
+- **Compensating control.** An alternative control used when a vulnerability cannot be patched, such as restricting use, adding monitoring, or filtering.
+- **Triage taxonomy.** A classification of AI incidents, such as prompt injection, jailbreaking, poisoning, or model theft, that selects the response playbook.
+- **Containment.** Actions that stop harm at the narrowest scope that works: rate limiting, endpoint isolation, pipeline suspension, agent termination, or rollback.
+- **Preservation.** Snapshotting model states, weights, configurations, logs, and dataset versions before recovery actions overwrite them.
+- **Kill chain reconstruction.** Rebuilding the sequence from initial access to impact using lineage and telemetry.
+- **Root cause analysis (RCA).** Finding the underlying control failure, not only the triggering event.
+- **Attribution.** Identifying who or what caused an incident, stated with the confidence the evidence supports.
+- **Eradication.** Removing the cause, such as sanitizing data, retraining, and patching, verified before return to service.
+- **Safety regression testing.** Confirming the incident behavior is gone and legitimate behavior still works before reintroduction.
+- **Circuit breaker.** An automatic control that halts or degrades a system when a metric crosses a threshold.
+- **Kill switch.** A manual or automated control that disables a model or agent entirely. It must be independent of the system it stops.
+- **BC/DR plan.** Business continuity and disaster recovery arrangements, including mapped AI dependencies and fallback processes.
+- **TTP register.** A record of observed attack techniques and the detections that cover them, updated after incidents.
+- **Secure decommissioning.** Retiring a model or data store by revoking credentials, removing endpoints, deleting artifacts, and covering backups and derived copies.
+
+## Common misconceptions
+
+- **Misconception:** Restore service first and investigate later. **Correction:** Restoring first can destroy the evidence. Preserve the artifacts while you contain, then recover from a verified state.
+- **Misconception:** A model rollback restores the whole system. **Correction:** Vector indexes, prompts, tool permissions, and agent memory can remain poisoned. Every stateful component needs verification.
+- **Misconception:** A kill switch can run on the same platform it disables. **Correction:** It must be independent and tested, or it fails with the system it is meant to stop.
+- **Misconception:** The root cause is the trigger. **Correction:** The prompt or alert is the trigger. The root cause is the control that failed, such as missing authorization or unreviewed retrieval.
+- **Misconception:** Attribution should be stated definitively even with thin evidence. **Correction:** State attribution with the confidence the evidence supports and note alternatives.
+- **Misconception:** Containment before preservation is always acceptable. **Correction:** Rollback and retraining overwrite evidence. Snapshot first whenever evidence matters.
+- **Misconception:** Deleting the model deletes the data's influence. **Correction:** Backups, embeddings, caches, and derived datasets can retain it. Decommissioning must cover all copies.
+- **Misconception:** Automated provider updates are not changes and need no review. **Correction:** They change behavior. Treat them as configuration changes with drift tracking and approval.
+- **Misconception:** AI triage tools can be trusted to suppress alerts without review. **Correction:** They are attack surfaces and can downgrade real incidents. Review suppressions and measure recall.
+- **Misconception:** Full prompt logging is harmless because the logs are internal. **Correction:** Prompts contain personal and secret data. Mask or tokenize at collection while preserving the security signal.
+- **Misconception:** Patching the model fixes a compromised pipeline. **Correction:** The pipeline may still be able to redeploy the compromise. Suspend it, review its identities, and verify the build path.
+- **Misconception:** The most recent backup is clean after a long-running poisoning campaign. **Correction:** Poison can predate the backup window. Restore from a verified source or a known-clean checkpoint.
 
 ## Grounding sources
 

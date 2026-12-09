@@ -276,6 +276,47 @@ flowchart LR
 
 *Events that should send a deployed system back through risk assessment. Each trigger changes risk or impact, not only the code.*
 
+## Key terms
+
+- **AI governance.** The policies, roles, and decision rights an organization uses to direct and control AI systems across their lifecycle. It differs from IT governance because models are probabilistic, change without code changes, and create fairness and societal risks.
+- **AI use-case inventory.** A central register of every AI system with its owner, purpose, data, risk tier, and status. It is the primary way to find shadow AI and scope governance.
+- **Shadow AI.** Any AI use that is not in the approved inventory, including unsanctioned SaaS tools, browser extensions, and locally run models.
+- **EU AI Act.** Binding EU law that classifies AI systems by risk: unacceptable (prohibited), high (conformity and oversight duties), limited (transparency duties), and minimal (few requirements), with separate duties for general-purpose models.
+- **NIST AI Risk Management Framework (AI RMF).** A voluntary framework organized into Govern, Map, Measure, and Manage. Govern is cross-cutting and sets the conditions the other three rely on.
+- **ISO/IEC 42001.** A certifiable management-system standard for AI covering policy, roles, risk treatment, and continual improvement. Certification does not by itself prove compliance with the EU AI Act.
+- **GDPR.** EU law governing personal data, including lawful basis, purpose limitation, data subject rights, and automated decision-making. It can apply to organizations outside the EU.
+- **Policy, standard, and procedure.** A three-level hierarchy: policy states principles and scope, standards set mandatory requirements, and procedures describe the steps used to meet them.
+- **Responsible AI.** Principles such as fairness, reliability and safety, privacy and security, inclusiveness, transparency, and accountability, each operationalized with an owner, a metric, and a test.
+- **Algorithmic bias.** Systematic error that produces unfair outcomes for a group, entering through historical data, representation gaps, measurement proxies, or aggregation.
+- **Fairness metric.** A measurable criterion for comparable outcomes across groups. Metrics often conflict, so choosing one is a documented, approved value decision.
+- **Transparency.** Disclosing that AI is in use, what it does, and its limits. It is not the same as explainability.
+- **Explainability.** Providing reasons for an output that a human can evaluate. Post-hoc explanations approximate the model's reasoning and can mislead.
+- **Risk tier.** A classification based on human impact, reversibility, autonomy, regulation, and technical complexity that sets the required controls and approval level.
+- **Blast radius.** How far an error or compromise can spread, including through connected systems and downstream decisions.
+- **Risk treatment.** Avoid, reduce, transfer, or accept. For AI these become concrete controls, contractual terms, or a signed exception.
+- **Reassessment trigger.** A change that requires a fresh risk review, such as a model update, drift, a new population, a new data source, a vulnerability disclosure, or an incident.
+- **Human-in-the-loop (HITL).** A person approves each consequential decision before it takes effect.
+- **Human-on-the-loop (HOTL).** The system acts while a person monitors and can override. It suits high-volume, reversible actions.
+- **Model card.** Standard documentation of a model's purpose, data, evaluation, limits, and intended and prohibited uses.
+- **Exception record.** Documented approval of a deviation from policy, with an owner, an expiry date, and compensating controls.
+- **AIBOM.** An AI bill of materials listing models, datasets, adapters, prompts, software, and hardware dependencies, extending the SBOM idea to AI artifacts.
+- **Shared responsibility model.** The division of security duties between a provider and a customer. Controls the provider does not cover remain the customer's.
+- **Trusted execution environment (TEE).** A hardware-protected enclave that isolates code and data during processing, supporting confidential computing.
+- **Regulatory contamination.** Obligations inherited by every model trained on data that was collected or used unlawfully.
+- **AI interaction labeling.** Disclosing that a user is interacting with AI or that content is synthetic, including deepfake disclosure.
+
+## Common misconceptions
+
+- **Misconception:** ISO/IEC 42001 certification proves EU AI Act compliance. **Correction:** 42001 certifies an AI management system, not conformity with the Act. The Act's obligations are separate and use-specific.
+- **Misconception:** The NIST AI RMF is mandatory. **Correction:** It is voluntary guidance. The EU AI Act and GDPR create legal obligations.
+- **Misconception:** The GDPR only applies to organizations based in the EU. **Correction:** It can apply to any organization that processes EU residents' personal data or is otherwise subject to EU law.
+- **Misconception:** Publicly available data can be used for training without restriction. **Correction:** Public availability is not a lawful basis or a license. Consent, contract, law, or another basis is still required, and licenses may forbid training.
+- **Misconception:** Consent for one purpose covers later training. **Correction:** Consent is purpose-specific. Training needs its own basis and notice.
+- **Misconception:** Deleting the source records removes the person's data from the model. **Correction:** Trained weights, embeddings, logs, and backups can retain it. Deletion may require unlearning or retraining.
+- **Misconception:** Overall accuracy proves the model is fair. **Correction:** Aggregate accuracy can hide group-level error. Fairness is measured per group against a documented metric.
+- **Misconception:** Human-in-the-loop means a person glances at the output. **Correction:** It means real authority, time, and information to stop or change the decision, with the intervention logged.
+- **Misconception:** Banning shadow AI solves it. **Correction:** Bans drive use underground. The durable fix is an approved alternative plus discovery, policy, and governance.
+- **Misconception:** A model approved once stays approved. **Correction:** Approval is tied to a context. Updates, drift, new populations, new data, and vulnerabilities require reassessment.
 
 ## Grounding sources
 

@@ -285,6 +285,52 @@ flowchart LR
 
 *Attack points mapped to lifecycle stages. This is a teaching synthesis, not an official MITRE ATLAS mapping. Check ATLAS for official technique IDs.*
 
+## Key terms
+
+- **Information owner.** The role accountable for a dataset's business value, classification, and approved uses.
+- **Data steward.** The role responsible for data quality, metadata, and day-to-day handling.
+- **Controller.** Under the GDPR, the party that determines the purposes and means of processing personal data.
+- **Processor.** A party that processes personal data on behalf of, and under the instructions of, a controller.
+- **Data sovereignty.** The principle that data is subject to the laws of the jurisdiction where it is collected or stored.
+- **Data residency.** A requirement that data be stored or processed in a specified location.
+- **Provenance.** The record of where data came from, who produced it, and under what license or consent.
+- **Lineage.** The history of transformations, joins, and derivations between a source dataset and a model or output.
+- **Chain of custody.** Tamper-evident records of who handled data and when, used for legal and forensic purposes.
+- **Synthetic data.** Data generated to resemble a real dataset. It can leak, memorize, or amplify bias from its source and needs its own provenance record.
+- **Privacy by design.** Building privacy controls into a system from the start, including consent, purpose limitation, lawful use, and data minimization.
+- **Purpose limitation.** The principle that data collected for one purpose is not reused for another without a new lawful basis.
+- **Data minimization.** Collecting and retaining only the data the stated purpose requires.
+- **Tokenization.** Replacing a sensitive value with a token whose mapping is held in a protected vault. It is reversible by anyone with vault access and remains personal data.
+- **Pseudonymization.** Replacing direct identifiers while keeping re-identification possible with a key. Pseudonymized data is still personal data under the GDPR.
+- **Anonymization.** Irreversibly removing identifiability so the data is no longer personal data. It is a high bar for rich datasets.
+- **Differential privacy.** A formal technique that adds calibrated noise so any single record has a bounded influence on the output, controlled by epsilon.
+- **Noise injection.** Adding randomness to data or outputs. It does not by itself provide a formal privacy guarantee.
+- **Data Security Posture Management (DSPM).** Discovery and classification of sensitive data across stores, including vector indexes, prompt logs, and training corpora.
+- **Data Loss Prevention (DLP).** Controls that detect and block sensitive data crossing a boundary, applied to AI inputs and outputs.
+- **Semantic filtering.** Detection of sensitive content by meaning rather than keyword or pattern, used where literal rules miss context.
+- **BYOK (bring your own key).** A model in which the customer supplies and controls the encryption key, so revoking it cuts off the provider's access.
+- **Cryptographic erasure.** Destroying the encryption key so the data becomes unreadable. It is preferred on flash and cloud storage where overwriting is unreliable.
+- **Micro-shredding.** Physically destroying storage media into small fragments as a sanitization method.
+- **Model extraction.** Repeatedly querying a deployed model to train a surrogate that copies its function.
+- **Watermarking.** Embedding a detectable signal in a model or its outputs to support ownership or derivation claims. It deters and proves, but does not prevent theft.
+- **Fingerprinting.** Identifying a model by its characteristic behavior on probe inputs.
+- **Model registry.** The authoritative list of approved models and versions that may be deployed.
+- **Machine unlearning.** Removing the influence of specific training data from a trained model. Exact methods retrain; approximate methods adjust weights with weaker guarantees.
+- **Model collapse.** Degradation that occurs when models are trained recursively on their own or other models' synthetic outputs, amplifying errors across generations.
+
+## Common misconceptions
+
+- **Misconception:** Tokenization anonymizes data. **Correction:** Tokenization is reversible by anyone with vault access, so the data remains personal data.
+- **Misconception:** Pseudonymized data is anonymous. **Correction:** Pseudonymization keeps re-identification possible with a key, and the GDPR still treats it as personal data.
+- **Misconception:** Synthetic data is automatically safe. **Correction:** Synthetic data can memorize and leak real records, carry its generator's biases, and needs provenance and validation.
+- **Misconception:** Deleting the source records deletes the data from the model. **Correction:** Weights, embeddings, logs, and backups can retain it. Removal may require unlearning or retraining.
+- **Misconception:** Hashing is anonymization. **Correction:** Hashing is a form of pseudonymization. It is vulnerable to dictionary and brute-force attacks and remains personal data.
+- **Misconception:** Encryption at rest protects data while it is processed. **Correction:** In-use protection needs confidential computing or a TEE. At-rest encryption does not cover data in memory.
+- **Misconception:** Overwriting a file reliably erases it on SSD or cloud storage. **Correction:** Wear leveling and replication leave copies. Use cryptographic erasure or media destruction.
+- **Misconception:** Watermarking prevents model theft. **Correction:** Watermarking and fingerprinting support detection and proof, but they do not stop extraction.
+- **Misconception:** A signed model is a validated model. **Correction:** A signature proves origin and integrity. It says nothing about accuracy, fairness, or fitness for a use.
+- **Misconception:** Data poisoning only matters at training time. **Correction:** Retrieval indexes, agent memory, and feedback loops can be poisoned at runtime without changing weights.
+- **Misconception:** Model extraction requires access to the weights. **Correction:** Repeated queries can train a surrogate that copies the model's function without the original weights.
 
 ## Grounding sources
 

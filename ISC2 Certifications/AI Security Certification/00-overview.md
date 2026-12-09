@@ -101,7 +101,7 @@ Five ideas recur across all six domains. Recognizing them is often the fastest w
 
 ## Scope of this guide
 
-Every domain has objective-level study notes, examples for every objective bullet, scenario practice questions with rationales, and diagrams. Domains 1 and 6 also include a key-terms glossary and a common-misconceptions section. Depth varies: the most exam-relevant concepts have the most detail, and sections marked *verify* should be checked against primary sources before exam day.
+Every domain has objective-level study notes, examples for every objective bullet, a key-terms glossary, a common-misconceptions section, scenario practice questions with rationales, and diagrams. Depth varies: the most exam-relevant concepts have the most detail, and sections marked *verify* should be checked against primary sources before exam day.
 
 ## Source note: Columbia AI Primer (Module 2)
 
