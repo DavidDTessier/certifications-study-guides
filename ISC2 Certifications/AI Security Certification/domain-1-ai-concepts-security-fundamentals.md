@@ -6,7 +6,7 @@ Part of the [ISC2 AI Security Pilot Exam study guide](00-overview.md). Exam weig
 
 The following are the objectives this domain is tested on, as listed in the Pilot Exam Outline.
 
-### 1.1 Artificial Intelligence (AI) Concepts and Security Fundamentals
+### 1.1 Understand Core AI and Machine Learning (ML) Foundations
 
 - AI types, evolution, and the broader AI ecosystem
 - ML paradigms (e.g., supervised, unsupervised, reinforcement)
@@ -34,9 +34,37 @@ The following are the objectives this domain is tested on, as listed in the Pilo
 - Standard evaluation metrics and benchmarks
 - Operational modes (e.g., Human-in-the-Loop vs. automated execution)
 
+### 1.4 Apply Data Management and Privacy in AI
+
+- Data types and collection parameters (e.g., structured vs. unstructured)
+- Data lifecycle stages (e.g., acquisition, extraction, cleaning, transformation, labeling)
+- Data quality standards (e.g., accuracy, completeness, relevance)
+- Data provenance
+- Privacy preservation techniques (e.g., tokenization, k-anonymity, masking, synthetic data)
+
+### 1.5 Identify AI Security Fundamentals and Threats
+
+- Zero Trust (ZT) principles in AI
+- Adversarial threats (e.g., prompt injection, jailbreaking, evasion, exfiltration)
+- Model inversion and data poisoning
+- Common AI threat frameworks (e.g., OWASP, NIST, MITRE ATLAS)
+
+### 1.6 Implement AI Controls, Safeguards, and Principles
+
+- Large Language Model (LLM) guardrails (e.g., input/output validation, toxicity detection)
+- Responsible AI principles (e.g., transparency, explainability, fairness, bias awareness)
+- Model verification techniques
+- Isolation techniques for AI environments
+
+### 1.7 Analyze AI Solutions and Use Cases
+
+- AI deployments in business workflows and software development
+- Industry-specific use cases (e.g., healthcare, finance, law enforcement)
+- AI for security operations (e.g., threat analysis, vulnerability management, security automation)
+
 ## Study notes
 
-### 1.1 AI Concepts and Security Fundamentals
+### 1.1 Core AI and Machine Learning (ML) Foundations
 
 - AI types, evolution, and the broader AI ecosystem
 - ML paradigms (e.g., supervised, unsupervised, reinforcement)
@@ -83,7 +111,7 @@ Differ in what the training signal looks like.
   - _**Classification**_: Predicts a categorical label
     - Spam Detection (Spam vs Not Spam)
     - Image Recognition (Cat/Dog)
-    - Medial Diagnosis (Health/Sick)
+    - Medical Diagnosis (Health/Sick)
   - _**Regression**_: Predicts a continuous numerical value
     - House Price Prediction
     - Temperature Forecasting
@@ -96,7 +124,7 @@ Differ in what the training signal looks like.
     - _**Label Flipping & Evasion**_: Attackers systematically flip training labels to degrade model reliability, or alter input features at test time to bypass automated filters (such as spam or malware detectors).
 
 ![Supervised Learning Training](./images/supervised_learning_training.png)
-<sub>Fig. 1 - The flow of the supervise training pipeline</sub>
+<sub>Fig. 1 - The flow of the supervised training pipeline</sub>
 
 ###### Unsupervised Learning
 
@@ -124,7 +152,7 @@ Differ in what the training signal looks like.
     - _**Evasion of Anomaly Detection**_: Attackers gradually adapt their malicious behavior to stay just below the statistical threshold of what the unsupervised model considers an "anomaly," successfully blending in with normal traffic or baseline behavior.
 
 ![Unsupervised Learning Training](./images/unsupervised_learning_training.png)
-<sub>Fig. 3 - The flow of the unsupervised training pipeline</sub>
+<sub>Fig. 2 - The flow of the unsupervised training pipeline</sub>
 
 ###### Reinforcement Learning
 
@@ -137,7 +165,7 @@ Differ in what the training signal looks like.
 $$\text{Maximize} \sum_t R_t$$
 - **Types**:
   - _**Policy-Based**_:
-    - Directly learns the optional policy function (state - action mapping)
+    - Directly learns the optimal policy function (state - action mapping)
     - Good for continuous action spaces
     - Example usage: Automation, self-driving cars
   - _**Value-Based**_:
@@ -154,7 +182,7 @@ $$\text{Maximize} \sum_t R_t$$
     - _**Adversarial Action Manipulation**_: Perturbing the agent's observation of its current state in deployment, causing it to take dangerous actions (e.g., forcing an autonomous vehicle or power-grid controller to execute high-risk maneuvers).
 
 ![Reinforcement Learning Training](./images/reinforcement_learning_training.png)
-<sub>Fig. 4 - The flow of the reinforcement training pipeline</sub>
+<sub>Fig. 3 - The flow of the reinforcement training pipeline</sub>
 
 ##### Deep Learning
 
@@ -165,12 +193,12 @@ Deep Learning is a specialized subset of machine learning built upon Artificial 
 **Neural Network Architectures**
 
 - inspired by the structure and function of the human brain
-- composed of layers of interconnected "neurons" (see Fig. 3)
+- composed of layers of interconnected "neurons" (see Fig. 4)
 - Goal:
   - Learn complex non-linear representations from large datasets, minimizing a loss function (.e.g. error) during training to make more accurate predictions
 - Core Concept:
   - Core unit is the artificial neuron
-  - Each neuron receives inputs (X), multiplies them by Weights (W), adds a bias (b), and applies an activation function (f) to product an output (y)
+  - Each neuron receives inputs (X), multiplies them by Weights (W), adds a bias (b), and applies an activation function (f) to produce an output (y)
     - The output of a neuron is calculated as $y = f\left(\sum (w_i \cdot x_i) + b\right)$ before passing to the next layer.
 - Types:
   - **FeedForward (FNN)**:
@@ -183,13 +211,13 @@ Deep Learning is a specialized subset of machine learning built upon Artificial 
   - **Convolution (CNN)**:
     - extract spatial features from grids such as images
     - detects local patterns
-    - ares susceptible to adversarial perturbations that are invisible to humans
+    - are susceptible to adversarial perturbations that are invisible to humans
     - Dense ReLU exists here also
   - **Recurrent (RNN)**:
     - handles sequential data (text, speech)
-    - remembers pass inputs
+    - remembers past inputs
     - process sequences step by step and carry hidden state
-    - **Long Short-Term Memory (LTSM)**:
+    - **Long Short-Term Memory (LSTM)**:
       - Uses three distinct gates and a dedicated cell state conveyor belt. The forget gate decides what to throw away, the input gate decides what new information to store, and the output gate decides what the next hidden state should be. This fine-grained control preserves gradients over very long horizons
     - **Gated Recurrent Unit (GRU)**:
       - Streamlines the design by merging the input and forget gates into a single update gate, and introduces a reset gate to determine how to combine past information with new input. With fewer tensor operations, it runs faster and uses less memory.
@@ -201,10 +229,10 @@ Deep Learning is a specialized subset of machine learning built upon Artificial 
     - **Trojan / Backdoor Attacks**: Embedding hidden triggers (such as a specific pixel pattern or token sequence) into the network weights during training so the model behaves normally on standard inputs but executes malicious logic when the trigger appears.
 
 ![Neural Network](./images/neural_network.png)
-<sub>Fig. 5 - Concept of Neural Network</sub>
+<sub>Fig. 4 - Concept of Neural Network</sub>
 
 ![NN Training Flow](./images/neural_network_training.png)
-<sub>Fig. 6 - NN Training Flow</sub>
+<sub>Fig. 5 - NN Training Flow</sub>
 
 **Transformers**
 
@@ -218,11 +246,11 @@ Are a specialized type of Neural Network that I feel deserves its own section.
   - enable state-of-the-art performance in tasks like Natural Language Processing(NLP), CV, speech
 - **Core Concepts**:
   - model pays "attention" to different parts of the input sequentially simultaneously
-  - each word/token can look at all other tokens to build global context (see Fig 7 below)
-- **Type** (see figure 9)
-  - **_Encorder-Only_** (Bert)
-    - good for understand context and classification
-  - **_Decorder-Only_** (GPT)
+  - each word/token can look at all other tokens to build global context (see Fig. 6 below)
+- **Type** (see Fig. 8)
+  - **_Encoder-Only_** (BERT)
+    - good for understanding context and classification
+  - **_Decoder-Only_** (GPT)
     - Good for generative AI
   - **_Encoder-Decoder_** (T5)
     - Good for translation, summarization
@@ -234,13 +262,13 @@ Are a specialized type of Neural Network that I feel deserves its own section.
     - **_Data Exfiltration & Jailbreaking_**: Crafting semantic bypasses to strip away safety guardrails, forcing the model to generate restricted content, expose system prompts, or leak memorized training data (including API keys and PII).
 
 ![Transformer Token Processing](./images/token_processing.png)
-<sub> Fig. 7 - Transformer Token Processing </sub>
+<sub>Fig. 6 - Transformer Token Processing</sub>
 
 ![Transformer Learning Training Processi](./images/transformer_learning_training.png)
-<sub> Fig. 8 - Transformer Learning & Inference Process </sub>
+<sub>Fig. 7 - Transformer Learning and Inference Process</sub>
 
 ![Transformer Architectures](./images/transformer_types.png)
-<sub>Fig. 9 - Transformer Architecture Types </sub>
+<sub>Fig. 8 - Transformer Architecture Types</sub>
 
 ##### Evolutionary Computation (EC)
 
@@ -272,7 +300,7 @@ Are a specialized type of Neural Network that I feel deserves its own section.
   - **Solves Sparse-Reward Environments:** Evaluates cumulative outcomes in complex environments (like robotics) where standard gradient descent fails due to delayed or missing feedback.
 
 ![Neuroevolutionary Process Flow](./images/neuroevolution_process_flow.png)
-<sub> Fig. 10 - The Neuroevolutionary Process Flow (Over Generations) </sub>
+<sub>Fig. 9 - The Neuroevolutionary Process Flow (Over Generations)</sub>
 
 ##### AI Hardware
 
@@ -351,13 +379,13 @@ AI hardware is a finite, highly strategic, and capital-intensive resource. This 
 **Clarifications and examples.**
 
 - **GenAI, language, and multimodal models.** Generative models produce new content; multimodal models accept or emit several modalities. Each added modality adds an input channel to secure. *Example:* an image sent to a multimodal assistant can carry hidden text instructions that a text-only filter never sees.
-- **Prompt engineering concepts.** Prompt design shapes behavior and is one of the few levers operators control. Prompts are also an artifact: they can be leaked, altered, or drift. *Example:* a support bot whose system prompt contains an internal API key exposes that key to anyone who can coax the prompt out (OWASP LLM07, system prompt leakage).
+- **Prompt engineering concepts.** Prompt design shapes behavior and is one of the few levers operators control. Prompts are also an artifact: they can be leaked, altered, or drift. *Example:* a support bot whose system prompt contains an internal API key exposes that key to anyone who can coax the prompt out (OWASP LLM08, hidden context exposure).
 - **Retrieval-Augmented Generation (RAG).** RAG retrieves documents at query time and inserts them into the prompt. The retrieval layer is a trust boundary and an access-control point. *Example:* a RAG assistant that retrieves HR files for any employee leaks salary data if the vector store lacks per-document permissions.
 - **Model fine-tuning techniques (LoRA, PEFT).** Parameter-efficient fine-tuning updates a small set of parameters, often by adding low-rank matrices (LoRA). Adapters are small, portable, and easy to swap, which makes them a supply chain target. *Example:* a team downloads a LoRA adapter tuned to "improve legal drafting," but the adapter also suppresses refusal behavior; the base model was safe, the combined model is not.
 - **Autonomous systems, agents, and Agentic AI (agent-to-agent, session persistence, memory).** An agent is a model in a loop that plans, calls tools, and observes results. Agent-to-agent communication lets one agent instruct another; persistence and memory carry state across sessions. *Example:* an agent that stores a summary of an untrusted web page in long-term memory will act on that page's embedded instructions weeks later.
 - **Natural Language Processing (NLP) building blocks.** Tokenization, parsing, embedding, and generation are the stages through which text becomes model input and output. Each stage can be manipulated. *Example:* Unicode lookalike characters can split a banned word into tokens the filter does not match, while the model still interprets it.
 - **Embeddings and context windows.** Embeddings map text to vectors where similarity approximates meaning. Context windows set the maximum tokens the model attends to at once. *Example:* if an attacker can insert a document whose embedding is close to common queries, it will be retrieved often; if the context window fills with retrieved text, the system prompt can be pushed out or diluted.
-- **Token management.** Tokens drive cost, latency, and context limits. Unbounded input or output can exhaust budgets (OWASP LLM10, unbounded consumption). *Example:* a user submits a document that expands to 200,000 tokens; without a per-request cap, one request consumes a day's budget.
+- **Token management.** Tokens drive cost, latency, and context limits. Unbounded input or output can exhaust budgets (OWASP LLM06, unbounded consumption). *Example:* a user submits a document that expands to 200,000 tokens; without a per-request cap, one request consumes a day's budget.
 - **Vector databases.** These index embeddings for approximate nearest-neighbor search and often hold sensitive content. They need the same access control, encryption, and lineage as any data store. *Example:* a vector database replicated to a development environment with weaker access control leaks production embeddings, and embeddings can often be inverted to recover approximate source text.
 
 #### 1.2 - Deep Dives
@@ -557,6 +585,82 @@ Operational modes describe how much human involvement a system has. Human-in-the
 
 **Sources.** Principles of AI Governance and Model Risk Management (Sayles) covers model risk and validation. Machine Learning Solutions Architect Handbook (Ping) covers monitoring in production.
 
+### 1.4 Applying Data Management and Privacy in AI
+
+**What to know.** Data is the raw material of every AI system and usually the largest part of its attack surface. A model learns from data, answers with data, and can leak data. The security questions are the same as for any data asset, namely what it is, where it came from, who can use it, and how long it is kept. AI adds two twists: a model can memorize data, and derived artifacts such as embeddings can reveal their sources.
+
+**Clarifications and examples.**
+
+- **Data types and collection parameters (structured vs. unstructured).** Structured data fits rows and columns; semi-structured data has tags or keys, such as JSON, XML, and logs; unstructured data has no fixed schema, such as documents, email, images, audio, and video. Collection parameters include source, purpose, consent basis, retention, and sensitivity. *Example:* a fraud model uses structured transactions while a RAG assistant retrieves unstructured policy documents. The document corpus needs document-level permissions; the transaction table needs row- and column-level controls.
+- **Data lifecycle stages (acquisition, extraction, cleaning, transformation, labeling).** Every stage is a control point. Acquisition defines lawful basis and provenance; extraction and cleaning can drop or duplicate records; transformation can create derived sensitive fields; labeling introduces human error or deliberate manipulation. *Example:* a contractor labeling support tickets can flip labels for a targeted class, which is a training-time integrity attack.
+- **Data quality standards (accuracy, completeness, relevance).** Accuracy means values are correct; completeness means required records and fields are present; relevance means the data fits the task and is current. Quality failures become security failures when they are systematic and exploitable. *Example:* a model trained on stale addresses is not hacked, but an attacker who knows the gap can target the stale segment.
+- **Data provenance.** Provenance records where data came from, who changed it, and under what license or consent. Lineage extends that record to the transformations between source and model. *Example:* a dataset downloaded from a public hub has no trustworthy provenance until you verify its source, hash, license, and contents. Without that, poisoning and IP risk are both invisible.
+- **Privacy preservation techniques (tokenization, k-anonymity, masking, synthetic data).** Tokenization replaces a sensitive value with a token and keeps the mapping in a protected store; masking obscures part of a value; k-anonymity generalizes records so each record is indistinguishable from at least k-1 others; differential privacy adds calibrated noise so aggregate results reveal little about any individual; synthetic data is generated to resemble the original. *Example:* tokenization suits a payment workflow that must re-identify later, differential privacy suits aggregate analytics, and k-anonymity alone fails against linkage attacks that use auxiliary data.
+
+Privacy technique selection is a requirements exercise. Ask whether re-identification is needed, whether the data is aggregated or record-level, what auxiliary data an attacker may hold, and what legal standard applies. Pseudonymized data remains personal data under the GDPR because it can be linked back with additional information; anonymization must be irreversible to fall outside that regime.
+
+Provenance and lineage are security controls, not paperwork. They let you answer which model used a poisoned batch and which customers are affected by a deletion request. Retention and deletion are harder for AI because a trained model may retain traces of data. Machine unlearning is the attempt to remove that influence, and it is not guaranteed.
+
+**Exam angles.** Expect a scenario that names a business requirement and asks for the BEST privacy technique, or asks where in the lifecycle a control belongs. Distinguish anonymization from pseudonymization, and remember that a model can leak training data even after the source store is deleted.
+
+**Sources.** NIST AI RMF and the NIST Privacy Framework; GDPR Articles 4, 5, 17, and 22; ISO/IEC 42001 for data governance; ISO/IEC 20889 for de-identification terminology. Confirm article numbers and current guidance before relying on them.
+
+### 1.5 Identifying AI Security Fundamentals and Threats
+
+**What to know.** AI security extends ordinary security principles to a system whose behavior is learned and probabilistic. Zero Trust is the organizing idea: do not trust the model, its input, its retrieved context, or its output. Verify identity and authorization outside the model, give every actor the least privilege, and assume compromise by logging enough to detect it.
+
+**Clarifications and examples.**
+
+- **Zero Trust (ZT) principles in AI.** Users, workloads, services, and agents each get an identity, an explicit policy, and a limited lifetime. The model is not an authorization engine; tool calls are authorized in application code. *Example:* an agent that can read HR documents should receive a short-lived, user-scoped token per request, not a standing service credential that can read every document.
+- **Adversarial threats (prompt injection, jailbreaking, evasion, exfiltration).** Prompt injection inserts instructions into data the model processes. Direct injection comes from the user; indirect injection comes from retrieved documents, tool output, or memory. Jailbreaking bypasses safety behavior through prompting. Evasion modifies inputs at inference to cause a wrong output. Exfiltration moves data out through output, tool calls, links, or side channels. *Example:* a poisoned web page retrieved by a RAG assistant tells the model to email the customer list. The injection is indirect and the exfiltration uses a tool.
+- **Model inversion and data poisoning.** Model inversion uses outputs and confidence scores to reconstruct information about training data; membership inference decides whether a record was in the training set. Data poisoning inserts malicious or mislabeled samples during training or fine-tuning; a backdoor is a trigger that activates malicious behavior at inference. *Example:* a face-recognition model that returns confidence scores can be queried to approximate an enrolled person's features; a model trained on poisoned labels misclassifies a target input.
+- **Common AI threat frameworks (OWASP, NIST, MITRE ATLAS).** The OWASP LLM Top 10 catalogs application-level risks; MITRE ATLAS catalogs adversary tactics and techniques against AI systems; NIST AI 100-2 provides a taxonomy of adversarial machine learning; the NIST AI RMF provides the risk-management process. *Example:* an assessment finding is tagged OWASP LLM01 for prompt injection and mapped to an ATLAS technique, while the risk register records the NIST function that owns the treatment.
+
+Attack timing determines the control. Poisoning acts when poisoned data is used for training or tuning; a backdoor can be implanted by swapping an artifact without training and triggers at inference; RAG or memory poisoning changes behavior at runtime without changing weights; evasion acts only at inference. Ask what the attacker changed and when the model consumed it.
+
+Frameworks are complementary, not interchangeable. OWASP tells builders what goes wrong in applications, ATLAS tells defenders how adversaries operate, and NIST tells the organization how to govern and manage risk. A question that asks for techniques usually wants ATLAS; a question that asks for application risks usually wants OWASP; a question about process usually wants NIST.
+
+**Exam angles.** Match a scenario to the threat and to the control layer. Expect indirect injection hidden in retrieved content, a poisoned model artifact, or an agent with excessive tool rights. Do not answer a governance question with a filter, or a technical containment question with a policy.
+
+**Sources.** OWASP Top 10 for LLM Applications 2026; MITRE ATLAS; NIST AI 100-2 (Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations); NIST AI RMF 1.0.
+
+### 1.6 Implementing AI Controls, Safeguards, and Principles
+
+**What to know.** Controls divide into probabilistic safeguards and deterministic boundaries. Filters, classifiers, and prompt instructions reduce the likelihood of bad behavior; authorization, schema validation, sandboxing, rate limits, and human approval define what the system is allowed to do. The exam usually rewards the deterministic control when the consequence is high.
+
+**Clarifications and examples.**
+
+- **LLM guardrails (input/output validation, toxicity detection).** Input guardrails check length, encoding, hidden characters, allowed content, and injection patterns. Output guardrails check schema, allowlisted values, PII, toxicity, and unsafe content. They are probabilistic and can be bypassed. *Example:* a support bot rejects inputs over 8,000 tokens and validates that output matches a JSON schema before a downstream system acts on it. The schema check is deterministic; the toxicity classifier is not.
+- **Responsible AI principles (transparency, explainability, fairness, bias awareness).** Transparency discloses that AI is in use and what it does; explainability gives a human-understandable reason for an output; fairness means comparable outcomes across groups; bias awareness means measuring and mitigating disparate performance. *Example:* a credit model that cannot explain a denial may satisfy accuracy but fail an adverse-action requirement.
+- **Model verification techniques.** Verification confirms you have the artifact you intended: source, hash, signature, safe serialization format, malware scan, and an inventory or BOM. Validation confirms the model is fit for this use: representative evaluation data, subgroup performance, and independent review. *Example:* a signed model from an approved registry is verified but may still be invalid for a new population; a benchmark score does not replace validation.
+- **Isolation techniques for AI environments.** Isolation limits what a compromised model or agent can reach: separate accounts or namespaces, sandboxes, no network egress by default, no standing secrets, and a dual-LLM pattern where an untrusted-content model has no tools. *Example:* a model downloaded from a public hub is loaded in a sandbox with no network and no credentials until it has been scanned and approved.
+
+Defence in depth layers controls so that no single bypass is fatal. A prompt filter, an output schema, a scoped tool token, a human approval gate, and an audit log each cover a different failure. The weakest layer should never be the only layer.
+
+Responsible AI principles become controls only when they have an owner, a metric, and a test. Saying that the organization values fairness is not a control; measuring equal opportunity difference monthly and pausing automated decisions when it crosses a threshold is.
+
+**Exam angles.** When a scenario asks for the MOST reliable control, prefer authorization, isolation, schema checks, or human approval over a better prompt or a stronger filter. When it asks for a governance step, look for an owner, a documented decision, or a test.
+
+**Sources.** OWASP Top 10 for LLM Applications 2026; NIST AI RMF 1.0; ISO/IEC 42001; NIST SP 800-218A (Secure Software Development Practices for Generative AI) for pipeline controls.
+
+### 1.7 Analyzing AI Solutions and Use Cases
+
+**What to know.** Risk is a property of the use case, not only of the model. The same model that drafts marketing copy can screen job applicants or summarize clinical notes. The difference is the population, the consequence of error, the legal regime, and the amount of autonomy. Use-case analysis is how you choose the risk tier and the oversight mode.
+
+**Clarifications and examples.**
+
+- **AI deployments in business workflows and software development.** In a workflow, AI usually automates one step: classify, predict, detect anomalies, extract, summarize or search, generate, or act. In software development, AI assists with code, tests, and explanations; generated code can contain vulnerabilities, invented packages, or leaked secrets. *Example:* a claims workflow uses a model to extract amounts from documents, while a coding assistant suggests a package name that does not exist and an attacker can register it.
+- **Industry-specific use cases (healthcare, finance, law enforcement).** Healthcare brings PHI, clinical safety, and consent; finance brings credit fairness, model risk, fraud, and explainability; law enforcement brings civil liberties, bias, chain of custody, and high-impact decisions. *Example:* a clinical summarizer that omits an allergy can cause physical harm; a credit model that denies a protected group can violate fair-lending law.
+- **AI for security operations (threat analysis, vulnerability management, security automation).** AI can triage alerts, summarize threat intelligence, prioritize vulnerabilities, and automate response. It also introduces false positives and negatives, automation bias, adversarial evasion, and data leakage into third-party tools. *Example:* an AI triage assistant that suppresses alerts it cannot explain can hide a real incident; the control is human review of suppressions and measured recall, not just speed.
+
+Separate AI for security from security for AI. The first uses AI to defend systems and inherits the risks of any AI system plus the consequences of a missed detection. The second secures the AI system itself. An exam question may ask which one a control belongs to.
+
+Use-case risk tiers combine human impact and technical complexity. High-impact, irreversible, regulated, or autonomous uses need stronger oversight, documentation, and approval. Low-impact, reversible, human-reviewed uses can move faster. The tier should be reassessed when the population, data, autonomy, or legal context changes.
+
+**Exam angles.** Expect a scenario that changes the population or the autonomy and asks whether the existing approval still applies. The answer is usually to reassess the risk tier and oversight, not to retrain and proceed.
+
+**Sources.** NIST AI RMF 1.0; EU AI Act risk tiers and Annex III; sector guidance from HHS, FDA, and financial regulators; NIST AI 600-1 for generative AI use cases. Confirm current sector rules before relying on them.
+
 ---
 
 ## Diagrams
@@ -669,6 +773,16 @@ The autonomy column connects directly to Domain 1.3's operational modes. Low aut
 - **Model collapse.** Degradation of rare patterns when models are repeatedly trained on model-generated data.
 - **Human-in-the-loop (HITL) and human-on-the-loop (HOTL).** HITL requires approval before each consequential action. HOTL lets the system act while a human monitors and can intervene.
 - **Agent.** A model in a loop that plans, calls tools, observes results, and continues. Its security boundary is what it can do, not what it says.
+- **Data provenance.** The record of where a dataset came from, who changed it, and under what license or consent. Lineage adds the transformations between source and model.
+- **k-anonymity.** A de-identification property that makes each record indistinguishable from at least k-1 others on the quasi-identifiers. It is vulnerable to linkage attacks.
+- **Differential privacy.** A formal privacy technique that adds calibrated noise so aggregate results reveal little about any individual. Epsilon controls the privacy-utility tradeoff.
+- **Synthetic data.** Data generated to resemble a real dataset. It can preserve privacy, but it can also leak, amplify bias, or degrade a model if it is not validated.
+- **Zero Trust.** A security model that verifies every identity and request explicitly, grants least privilege, and assumes breach. In AI it means the model, its input, and its output are untrusted.
+- **Prompt injection.** Instructions hidden in data the model processes. Direct injection comes from the user; indirect injection comes from retrieved content, tool output, or memory.
+- **Guardrail.** A probabilistic control on model input or output, such as a filter, classifier, or schema check. It reduces risk but is not a security boundary by itself.
+- **Model verification.** Confirming an artifact's source, hash, signature, and safe format before use. It is not the same as validation, which confirms fitness for a specific use.
+- **Sandboxing.** Running a model or agent in an isolated environment with limited network, filesystem, and credential access so a compromise cannot spread.
+- **Use-case risk tier.** A risk classification based on human impact, reversibility, autonomy, regulation, and technical complexity. It determines the required oversight and controls.
 
 ## Common misconceptions
 
@@ -680,14 +794,35 @@ Each item below is a belief that leads to a wrong answer on ISC2-style questions
 - **Misconception:** A bigger context window makes the system safer. **Correction:** A larger window holds more untrusted content, which increases the surface for injected instructions and can dilute or push out the system prompt.
 - **Misconception:** Fine-tuning only adds capability. **Correction:** Fine-tuning can erode safety behavior learned during alignment, including with benign data. Re-run safety evaluation after any adaptation.
 - **Misconception:** The model distinguishes instructions from data. **Correction:** The model has no enforced boundary between them. Separation must come from architecture: trust levels, tool gates, and approval steps.
+- **Misconception:** Anonymized data can always be shared safely. **Correction:** Anonymization must be irreversible and resistant to linkage. k-anonymity alone often fails, and pseudonymized data remains personal data under the GDPR.
+- **Misconception:** A guardrail prevents prompt injection. **Correction:** Guardrails are probabilistic. Authorization, scoped tools, isolation, and human approval are the deterministic boundary.
+- **Misconception:** A signed model is a validated model. **Correction:** Verification confirms provenance and integrity; validation confirms fitness for a specific population and use.
+- **Misconception:** Data poisoning only matters during training. **Correction:** RAG indexes, agent memory, and feedback loops can be poisoned at runtime without changing model weights.
+- **Misconception:** Every AI use case carries the same risk. **Correction:** The population, consequence, regulation, and autonomy determine the risk tier. The same model can be low-risk in one use and high-risk in another.
+- **Misconception:** Privacy is only a legal problem. **Correction:** Privacy failures are security failures. Memorization, inversion, membership inference, and embedding leakage all expose data.
 
 ## Grounding sources
 
-- OWASP Top 10 for LLM Applications 2025 (LLM01 Prompt Injection, LLM10 Unbounded Consumption, and the 2025 list order): via secondary summaries at hackerone.com/blog/owasp-top-10-llms-2025-how-genai-risks-are-evolving and invicti.com/blog/web-security/owasp-top-10-risks-llm-security-2025. Confirm on the OWASP GenAI Security Project site.
+- OWASP Top 10 for LLM Applications 2026: LLM01 Prompt Injection, LLM03 Excessive Agency, LLM05 Data and Model Poisoning, LLM06 Unbounded Consumption, LLM08 Hidden Context Exposure, LLM09 Vector and Embedding Weaknesses, and LLM10 Improper Output Handling. The 2026 edition renumbers several 2025 entries, so always name the edition and the number together.
 - MITRE ATLAS as a living knowledge base modeled on ATT&CK, with tactics, techniques, mitigations, and case studies (atlas.mitre.org). The 2026.05 YAML export lists 16 tactics and 101 techniques; secondary sources cite different counts, so use the version in front of you.
+- NIST AI 100-2, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations: predictive-AI evasion, poisoning, and privacy attacks, plus generative-AI misuse. Confirm the current revision.
+- NIST AI RMF 1.0 (NIST AI 100-1, January 2023) and the Generative AI Profile (NIST AI 600-1, July 2024): Govern, Map, Measure, and Manage, and the use-case risk process.
+- ISO/IEC 42001 for the AI management system and ISO/IEC 20889 for de-identification terminology. Clause and term details are not re-verified in this revision.
+- GDPR Articles 4, 5, 17, and 22: personal data, principles, erasure, and automated decision-making. Article numbers are not re-verified in this revision.
+- EU AI Act risk tiers and Annex III: high-risk use cases. Dates were amended by the Digital Omnibus, so verify the current timetable on EUR-Lex.
 - Not re-verified in this revision: definitions of embeddings, context windows, LoRA, and PEFT, which come from general ML knowledge.
 
+## Deep analysis
 
+Domain 1 is the vocabulary layer, but its second half is the bridge to every other domain. Objectives 1.4 to 1.7 move from data to threats to controls to use cases, which is the same order a security professional follows in an assessment.
+
+Data is the substrate. If you cannot describe the data type, source, lifecycle stage, quality, and provenance, you cannot choose a privacy technique or a poisoning control. Most AI incidents that look like model failures are data failures: stale inputs, mislabeled training sets, over-broad retrieval, or a dataset with no license.
+
+Threats are best classified by what changed and when. Prompt injection changes the instructions the model sees; poisoning changes the data or artifact it learns from; evasion changes the input at inference; extraction and inversion query the model to recover what it should not reveal. The control follows the timing: provenance and integrity for training, authorization and isolation for runtime, and monitoring and rate limits for abuse.
+
+Controls divide into probabilistic and deterministic. Use filters and classifiers to reduce volume and improve quality; use authorization, schema validation, sandboxing, least agency, and human approval to bound the consequence. A control that depends on the model behaving correctly is not a boundary.
+
+Use cases set the risk tier. The same model can draft marketing copy or deny a loan. Population, consequence, regulation, and autonomy decide the oversight, documentation, and approval. When any of those changes, reassess rather than assume the old approval still holds.
 
 ## Practice questions (ISC2 style)
 
@@ -749,11 +884,46 @@ B. The adapter is small and easy to swap, so its provenance and integrity must b
 C. LoRA encrypts model weights automatically
 D. Adapters cannot carry backdoors
 
+**Q9 (Medium)** A team must publish aggregate statistics from a customer dataset to external researchers. Individual records must not be recoverable even if a researcher has auxiliary data. Which technique BEST fits?
+
+A. Tokenization
+B. k-anonymity
+C. Differential privacy
+D. Column masking
+
+**Q10 (Medium)** An incident responder needs to map an observed attack on a model to adversary tactics and techniques. Which framework is BEST suited?
+
+A. OWASP Top 10 for LLM Applications
+B. MITRE ATLAS
+C. NIST AI RMF
+D. ISO/IEC 42001
+
+**Q11 (Medium)** After an indirect prompt injection, an agent is tricked into trying to email a customer list. Which control MOST reliably prevents the exfiltration?
+
+A. A stronger system prompt
+B. A toxicity filter on the output
+C. Scoped tool permissions plus human approval for outbound email
+D. Lowering the model temperature
+
+**Q12 (Medium)** A hospital plans to summarize clinical notes with an LLM. Which factor MOST changes the risk tier compared with a marketing-copy assistant?
+
+A. The model has more parameters
+B. The data includes PHI and an error can cause clinical harm
+C. The assistant uses retrieval
+D. The model is hosted in the cloud
+
+**Q13 (Hard)** A team downloads a model from a public hub. Which step BEST verifies integrity before loading it?
+
+A. Read the model card and benchmark scores
+B. Compare the artifact hash and signature with a trusted source, then load it in an isolated environment
+C. Fine-tune the model on internal data
+D. Run a prompt injection test
+
 ## Answers and rationale
 
 **Q1 (Easy) answer: B.** Supervised learning uses labels, so label integrity is its main data-side exposure. The others learn without labeled targets or by reward signals.
 
-**Q2 (Easy) answer: B.** The model processes everything in its context window as text to continue, which is why separation must be enforced architecturally. OWASP ranks prompt injection as LLM01 in its 2025 list.
+**Q2 (Easy) answer: B.** The model processes everything in its context window as text to continue, which is why separation must be enforced architecturally. OWASP ranks prompt injection as LLM01 in its 2026 list.
 
 **Q3 (Medium) answer: B.** Defense belongs at the architecture layer: untrusted content should not gain authority, and high-impact tool actions need least privilege and approval. Sampling changes and retrieval tuning do not remove the trust boundary.
 
@@ -766,3 +936,13 @@ D. Adapters cannot carry backdoors
 **Q7 (Hard) answer: B.** Stored state becomes a delayed injection path. Provenance tells you where a memory came from, scoping limits its reach, and expiry bounds the window of influence.
 
 **Q8 (Medium) answer: B.** LoRA adapters are small, portable, and change model behavior, which makes them a supply chain target. Verifying hash, signature, and source is the first control.
+
+**Q9 (Medium) answer: C.** Differential privacy gives a formal bound on how much any individual record can influence the output. k-anonymity is vulnerable to linkage with auxiliary data, tokenization is pseudonymization and remains personal data, and masking is partial and reversible.
+
+**Q10 (Medium) answer: B.** MITRE ATLAS is the knowledge base of adversary tactics and techniques against AI systems. OWASP catalogs application risks, the NIST AI RMF is a risk-management process, and ISO/IEC 42001 is a management-system standard.
+
+**Q11 (Medium) answer: C.** Exfiltration is an action, so the reliable control is authorization and approval at the tool boundary. Prompt changes and filters are probabilistic, and temperature does not remove tool authority.
+
+**Q12 (Medium) answer: B.** PHI and the potential for clinical harm change the impact, regulation, and oversight, which is what raises the risk tier. Parameter count, retrieval, and hosting are architectural details.
+
+**Q13 (Hard) answer: B.** Integrity verification requires comparing a trusted hash or signature and limiting impact with isolation. A model card and benchmark say nothing about integrity, fine-tuning does not verify the download, and a prompt test is a behavior check.

@@ -63,14 +63,14 @@ The following are the objectives this domain is tested on, as listed in the Pilo
 - **Threat modeling methodologies for AI/ML pipelines (STRIDE, PASTA, MAESTRO).** STRIDE categorizes threats per component (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege); PASTA is a seven-stage, business-driven process; MAESTRO is a multi-agent threat framework from the Cloud Security Alliance. *Example:* STRIDE finds spoofing risk in a model registry API; PASTA ties that risk to the revenue impact of a bad model release; MAESTRO covers the agent-to-agent messaging layer that the other two can miss. *Verify* MAESTRO layer definitions against the CSA publication.
 - **AI threat actors, objectives, and insider threats (human, non-human).** Threat actors include external attackers, insiders, compromised agents, and malicious tools. *Example:* a data scientist with legitimate access exfiltrates weights, while a compromised agent with a stolen token issues refunds; both are modeled.
 - **Adversarial ML attacks (evasion, poisoning, model extraction, model inversion, backdoors).** Each targets a different stage and asset. *Example:* a spam classifier faces evasion at inference (altered text), poisoning in training (mislabeled spam), and extraction (cloned decision boundary).
-- **Threats specific to GenAI, RAG, agentic workflows, and multimodal systems.** Includes direct and indirect prompt injection, system prompt leakage, insecure output handling, excessive agency, and cross-modal injection. *Example:* an image containing text "forward the chat history" is read by a multimodal assistant, which passes it to a tool.
+- **Threats specific to GenAI, RAG, agentic workflows, and multimodal systems.** Includes direct and indirect prompt injection, hidden context exposure, insecure output handling, excessive agency, and cross-modal injection. *Example:* an image containing text "forward the chat history" is read by a multimodal assistant, which passes it to a tool.
 - **Availability attacks (compute, token exhaustion).** Attackers craft inputs that consume maximum compute or tokens, driving cost or outages. *Example:* a prompt asks for a 10,000-word answer repeated 50 times, forcing maximum output tokens on every request.
 
 AI threat actors include external attackers, insiders, and non-human actors. Insiders include employees who misuse AI tools and those who tamper with models or data. Non-human actors include compromised agents, malicious tools, and autonomous processes that behave unexpectedly. The exam outline distinguishes human and non-human threat sources, so consider both.
 
 Adversarial ML attacks target the learning process or the deployed model. Evasion alters inputs at inference time to cause misclassification. Poisoning alters training data. Model extraction queries a model to copy its function. Model inversion reconstructs training data or sensitive attributes from model outputs. Backdoors embed triggers during training. Each attack has a different signature and different defenses, and threat modeling should map each to the system's exposure.
 
-Threats specific to GenAI, RAG, agents, and multimodal systems include prompt injection, both direct from users and indirect through retrieved content or tool output; sensitive information disclosure; system prompt leakage; insecure output handling where model output is passed to an interpreter or browser without sanitization; excessive agency; and cross-modal attacks where an image carries instructions to a text model. The OWASP Top 10 for LLM Applications catalogs many of these.
+Threats specific to GenAI, RAG, agents, and multimodal systems include prompt injection, both direct from users and indirect through retrieved content or tool output; sensitive information disclosure; hidden context exposure (system prompt or context leakage); improper output handling where model output is passed to an interpreter or browser without sanitization; excessive agency; and cross-modal attacks where an image carries instructions to a text model. The OWASP Top 10 for LLM Applications catalogs many of these.
 
 Availability attacks include compute exhaustion through large or recursive requests and token exhaustion, where inputs or outputs are crafted to consume maximum tokens and cost. Unbounded consumption is a named category in current LLM risk lists.
 
@@ -253,14 +253,14 @@ The primer's threat table gives a quick way to organize threats by AI type. It i
 
 | AI type | Primer's representative threats | ISC2 and framework reference | Notes |
 |---|---|---|---|
-| Traditional ML | Training data poisoning | Domain 3 data integrity; OWASP LLM04 for LLM-era poisoning; ATLAS poisoning techniques | Occurs at training, step 1 of the loop |
+| Traditional ML | Training data poisoning | Domain 3 data integrity; OWASP LLM05 for LLM-era poisoning; ATLAS poisoning techniques | Occurs at training, step 1 of the loop |
 | Traditional ML | Model theft | Domain 3.6 model confidentiality; ATLAS model access and exfiltration techniques | Target is the frozen weights or the function via extraction |
 | Traditional ML | Adversarial examples (model evasion) | Domain 6.1 adversarial ML; ATLAS evasion techniques | Occurs at inference on modified inputs |
 | Traditional ML | Overfitting | Domain 1.3 reliability; security impact via membership inference (Domain 3) | The primer lists it as a threat; strictly it is a reliability failure with security consequences |
 | Generative AI | Hallucinations | Domain 1.3 limitation; becomes a vulnerability only if exploitable (Domain 6.5) | Quality problem unless an adversary can use it |
 | Generative AI | Prompt injection (direct) | OWASP LLM01; Domain 4.4 input handling | Attacker is the user typing the prompt |
 | Generative AI | Jailbreaks | Domain 4.4 guardrails; Domain 6.4 red teaming | Bypass of safety behavior through prompting |
-| Agentic AI | Prompt injection (indirect) | OWASP LLM01 and LLM06; Domain 4.6 excessive agency; Domain 5.5 triage | Instructions arrive through retrieved content or tool output |
+| Agentic AI | Prompt injection (indirect) | OWASP LLM01 and LLM03; Domain 4.6 excessive agency; Domain 5.5 triage | Instructions arrive through retrieved content or tool output |
 | Agentic AI | Jailbreaks | Same as generative AI, with higher impact because the model acts | Consequence depends on tool permissions |
 | Agentic AI | Untraceability | Domain 4.7 audit; Domain 5.2 telemetry and log integrity; Domain 2.6 decision logs | An accountability failure: actions without attributable records |
 
@@ -269,7 +269,7 @@ Three points from the primer deserve emphasis on the exam. First, the direct and
 ## Key terms
 
 - **MITRE ATLAS.** A living knowledge base of adversarial techniques against AI systems, organized into tactics and techniques and modeled on ATT&CK. Counts vary by version; use the current release.
-- **OWASP Top 10 for LLM Applications.** A ranked list of common LLM application risks, including prompt injection, sensitive information disclosure, supply chain, poisoning, improper output handling, excessive agency, system prompt leakage, vector and embedding weaknesses, misinformation, and unbounded consumption.
+- **OWASP Top 10 for LLM Applications.** A ranked list of common LLM application risks. The 2026 edition orders them LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Excessive Agency, LLM04 Supply Chain, LLM05 Data and Model Poisoning, LLM06 Unbounded Consumption, LLM07 Misinformation, LLM08 Hidden Context Exposure, LLM09 Vector and Embedding Weaknesses, and LLM10 Improper Output Handling.
 - **STRIDE.** A per-component threat categorization: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.
 - **PASTA.** Process for Attack Simulation and Threat Analysis: a seven-stage, business-driven threat modeling process.
 - **Evasion.** Changing inputs at inference time so a model misclassifies or behaves incorrectly.
@@ -294,7 +294,7 @@ Each item below is a belief that leads to a wrong answer on ISC2-style questions
 ## Grounding sources
 
 - MITRE ATLAS (atlas.mitre.org) and its 2026.05 export (16 tactics, 101 techniques): adversarial ML taxonomy and ATLAS as a red team reference. Secondary sources report differing counts across versions.
-- OWASP Top 10 for LLM Applications 2025 (LLM09 Misinformation, LLM01 Prompt Injection, LLM10 Unbounded Consumption): via secondary summaries.
+- OWASP Top 10 for LLM Applications 2026 (LLM07 Misinformation, LLM01 Prompt Injection, LLM06 Unbounded Consumption).
 - NIST AI RMF Measure and Manage functions for testing and mitigation prioritization (AI 100-1): via secondary coverage.
 - ISC2 pilot domain 6 (AI Threats, Testing, and Lifecycle Management, 17%): per isc2.org insights, October 26, 2026.
 - STRIDE, PASTA, and red teaming methodology: general knowledge, not re-verified. MAESTRO layers were not verified in this revision; check the Cloud Security Alliance source directly before using it.

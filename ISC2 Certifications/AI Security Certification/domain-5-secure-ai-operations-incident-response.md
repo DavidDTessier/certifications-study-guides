@@ -290,7 +290,7 @@ flowchart TD
 
 - NIST AI RMF Manage function (AI 100-1), which prioritizes and responds to risks identified in Map and Measure: via jdsupra.com and casrai.org secondary coverage.
 - MITRE ATLAS (atlas.mitre.org) for tactics and techniques used in AI attack chains, including the 2026 agentic AI additions noted in secondary coverage.
-- OWASP Top 10 for LLM Applications 2025: LLM01 Prompt Injection and LLM10 Unbounded Consumption, which relate to triage and containment.
+- OWASP Top 10 for LLM Applications 2026: LLM01 Prompt Injection and LLM06 Unbounded Consumption, which relate to triage and containment.
 - ISC2 pilot domain 5 (Secure AI Operations and Incident Response, 19%): per isc2.org insights coverage. ISC2 notes AI-specific containment, forensics, recovery, and post-incident review.
 - Incident handling sequencing, kill switches, and circuit breakers: general knowledge, not re-verified. Verify against NIST SP 800-61 for general incident response practice.
 

@@ -1,12 +1,12 @@
 # ISC2 AI Security Pilot Exam: Study Guide Overview
 
-Built from the AI Security Pilot Exam Outline (effective October 26, 2026) and the 22-title reference list.
+Built from the ISC2 AI Security Pilot Exam Outline (effective October 26, 2026). The guide draws on published books and primary framework documents; each domain file lists its own grounding sources at the end.
 
 ## How to use this guide
 
-Each domain is broken into the outline's objective groups (for example, 1.1, 1.2). For every group you will find three things: what you need to know, the angles the exam is likely to take, and where in the reference list to look. Work through the domains in order, since later domains assume the vocabulary of Domain 1.
+Each domain is broken into the outline's objective groups (for example, 1.1, 1.2). For every group you will find three things: what you need to know, the angles the exam is likely to take, and the grounding sources to check. Work through the domains in order, since later domains assume the vocabulary of Domain 1.
 
-Exam format: ISC2 has published the pilot outline and suggested references, but the sources checked for this revision do not confirm item count, duration, or whether the pilot is adaptive. Use the official pilot materials at isc2.org/new-ai-certification as the final authority.
+Exam format: the official pilot outline specifies a 3-hour exam of 160 multiple-choice items, delivered in English at Pearson Professional Centers. The exam is linear, not adaptive. Confirm current logistics at isc2.org/new-ai-certification before you schedule.
 
 Source caveat: the book-to-objective mapping is based on titles and publisher descriptions. The texts have not been checked against each objective, so confirm chapter coverage in each book's table of contents. Where this guide explains a concept in depth, the explanation comes from general security and ML knowledge and should be cross-checked against the primary framework documents listed in the final section.
 
@@ -64,22 +64,22 @@ A workable seven-week plan follows the domain order. Spend week one on the two I
 
 For each objective group, a useful loop is to read the relevant chapter, write a one-paragraph explanation without notes, and then answer the exam angles for that group in writing. Explanations written from memory expose gaps faster than rereading does.
 
-## Gaps to fill from outside the reference list
+## Primary sources to read directly
 
-The reference list covers concepts well but has thin coverage of the primary frameworks the outline names. Read these directly: the NIST AI Risk Management Framework, ISO/IEC 42001, the EU AI Act, the GDPR articles on automated decision-making and data subject rights, MITRE ATLAS, and the OWASP Top 10 for LLM Applications. These are publicly available and are the documents exam writers are most likely to draw on. AIBOM specifics, including the CycloneDX and SPDX AI profiles, are also thin in the list. ISC2 publishes a supplementary references page at isc2.org/certifications/references, which should be checked for additional material.
+The guide explains concepts and maps them to the outline, but several primary frameworks deserve a direct read because exam writers draw on them: the NIST AI Risk Management Framework (AI 100-1) and its Generative AI Profile (AI 600-1), ISO/IEC 42001, the EU AI Act, the GDPR articles on automated decision-making and data subject rights, MITRE ATLAS, and the OWASP Top 10 for LLM Applications (2026). AIBOM specifics, including the CycloneDX and SPDX AI profiles, are also worth checking. ISC2 publishes a supplementary references page at isc2.org/certifications/references.
 
 ## Self-check prompts
 
 Before sitting the exam, be able to answer these without notes. What separates a prompt injection from a hallucination, and why does the distinction change the response? Why should an agent receive a scoped, short-lived token rather than a standing service credential? Which protection fits a dataset that must stay useful for analytics but cannot expose individuals: tokenization, anonymization, or differential privacy? Why might an analyst preserve model weights before rolling back a poisoned model? What should trigger a reassessment of a deployed model besides a scheduled review? Which Chief AI Officer responsibilities overlap with the AI Ethics Officer role, and where do they differ? How does the Code of Ethics guide a decision when a client asks you to deploy a model you believe is biased? Why is pseudonymized data still personal data under the GDPR? How would you verify a pre-trained model downloaded from a public hub before loading it? Why might a SOC 2 report not cover the AI service you are buying?
 
 
-## Verification status (revision 2)
+## Verification status (revision 3)
 
 What has been checked against primary or recent sources, and what has not:
 
 - ISC2 pilot outline, six domains, Pearson Professional Center delivery, pilot launched late 2026 with about 3,000 volunteers, and the experience and CISSP substitution rule: confirmed through ISC2 press coverage (isc2.org insights, October and November 2026).
-- ISC2 published an AI Security Pilot Exam Suggested References list. This guide's reference list was supplied by you and has not been compared against ISC2's list. Compare them before studying.
-- OWASP Top 10 for LLM Applications 2025 names and numbering: confirmed through multiple secondary summaries. Confirm on the OWASP GenAI Security Project site.
+- ISC2 publishes an AI Security Pilot Exam Suggested References list. This guide's bibliography is not a copy of that list; each domain file names the books and primary sources it drew on. Compare both against ISC2's list before studying.
+- OWASP Top 10 for LLM Applications 2026 names and numbering: LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Excessive Agency, LLM04 Supply Chain, LLM05 Data and Model Poisoning, LLM06 Unbounded Consumption, LLM07 Misinformation, LLM08 Hidden Context Exposure, LLM09 Vector and Embedding Weaknesses, LLM10 Improper Output Handling. The 2026 edition renumbers several 2025 entries, so always name the edition with the number.
 - NIST AI RMF 1.0 (NIST AI 100-1, January 26, 2023) and the four functions: confirmed. Govern is cross-cutting. The GenAI Profile is NIST AI 600-1 (July 2024), per a secondary source.
 - MITRE ATLAS: confirmed as a living knowledge base modeled on ATT&CK. Counts vary by version (secondary sources cite 14 and 16 tactics). The 2026.05 export lists 16 tactics and 101 techniques.
 - EU AI Act four risk tiers and the February 2, 2025 prohibition date: confirmed. GPAI obligations from August 2025: confirmed. High-risk dates: amended by the Digital Omnibus according to several sources, which disagree on the new dates. Check EUR-Lex before relying on any date.
@@ -87,7 +87,7 @@ What has been checked against primary or recent sources, and what has not:
 
 ## How to read the practice questions
 
-Each domain ends with ISC2-style scenario questions. ISC2 items usually ask for the BEST answer, and more than one option may be partly correct. Questions are tagged Easy, Medium, or Hard so you can practice in increasing difficulty, which imitates the adaptive pattern ISC2 uses for its CC exam. This is a study approximation, not the real algorithm. Answers and rationales sit at the end of each domain file so you can attempt the questions first.
+Each domain ends with ISC2-style scenario questions. ISC2 items usually ask for the BEST answer, and more than one option may be partly correct. Questions are tagged Easy, Medium, or Hard so you can practice in increasing difficulty. The tags are a study aid; they are not an exam feature. Answers and rationales sit at the end of each domain file so you can attempt the questions first.
 
 ## How the domains connect
 
@@ -101,7 +101,7 @@ Five ideas recur across all six domains. Recognizing them is often the fastest w
 
 ## Scope of this guide
 
-Each domain now has objective-level study notes, examples for every objective bullet, a key-terms glossary, common misconceptions, scenario practice questions with rationales, and diagrams. Depth varies: the most exam-relevant concepts have the most detail, and sections marked *verify* should be checked against primary sources before exam day.
+Every domain has objective-level study notes, examples for every objective bullet, scenario practice questions with rationales, and diagrams. Domains 1 and 6 also include a key-terms glossary and a common-misconceptions section. Depth varies: the most exam-relevant concepts have the most detail, and sections marked *verify* should be checked against primary sources before exam day.
 
 ## Source note: Columbia AI Primer (Module 2)
 

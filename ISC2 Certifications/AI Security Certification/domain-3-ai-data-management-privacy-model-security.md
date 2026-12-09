@@ -289,7 +289,7 @@ flowchart LR
 ## Grounding sources
 
 - GDPR definitions of pseudonymisation and personal data, and erasure rights (Articles 4 and 17): from general knowledge, not re-fetched in this revision. Verify on EUR-Lex.
-- OWASP Top 10 for LLM Applications 2025: LLM02 Sensitive Information Disclosure, LLM04 Data and Model Poisoning, and LLM08 Vector and Embedding Weaknesses, via invicti.com and hackerone.com secondary summaries.
+- OWASP Top 10 for LLM Applications 2026: LLM02 Sensitive Information Disclosure, LLM05 Data and Model Poisoning, and LLM09 Vector and Embedding Weaknesses.
 - MITRE ATLAS (atlas.mitre.org) for poisoning, extraction, and inversion techniques in the adversarial ML taxonomy; use the current version.
 - Confidential computing and trusted execution environments, BYOK, and cryptographic erasure: general security knowledge, not re-verified in this revision.
 

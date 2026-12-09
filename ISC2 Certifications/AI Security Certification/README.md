@@ -20,7 +20,7 @@
 
 | # | Domain | Weight | Objectives | Guide |
 |---|---|---|---|---|
-| 1 | AI Concepts and Security Fundamentals | 10% | 1.1–1.7 (1.4–1.7 pending) | [Domain 1](domain-1-ai-concepts-security-fundamentals.md) |
+| 1 | AI Concepts and Security Fundamentals | 10% | 1.1–1.7 | [Domain 1](domain-1-ai-concepts-security-fundamentals.md) |
 | 2 | AI Governance, Ethics, Risk, and Compliance | 17% | 2.1–2.7 | [Domain 2](domain-2-ai-governance-ethics-risk-compliance.md) |
 | 3 | AI Data Management, Privacy, and Model Security | 19% | 3.1–3.7 | [Domain 3](domain-3-ai-data-management-privacy-model-security.md) |
 | 4 | Secure AI Architecture, Engineering, and IAM | 18% | 4.1–4.7 | [Domain 4](domain-4-secure-ai-architecture-iam.md) |
@@ -42,16 +42,16 @@ The overview suggests a seven-week sequence. Readiness targets in this guide are
 | Item | Count |
 |---|---|
 | Domains | 6 |
-| Objectives covered | 37 of 41 (Domain 1.4–1.7 in progress) |
-| Outline topics covered | 181 of 197 |
-| Practice questions | 48 (8 per domain) |
+| Objectives covered | 41 of 41 |
+| Outline topics covered | 197 of 197 |
+| Practice questions | 53 (Domain 1 has 13; Domains 2–6 have 8 each) |
 | Diagrams | 20 Mermaid diagrams and 9 images |
-| Key terms | 23 (Domains 1 and 6) |
-| Common misconceptions | 12 (Domains 1 and 6) |
+| Key terms | 33 (Domain 1 has 22; Domain 6 has 11) |
+| Common misconceptions | 18 (Domain 1 has 12; Domain 6 has 6) |
 
 ## Coverage status
 
-This guide is a living document. The official outline contains 41 objectives and 197 topics. The current known gap is Domain 1, objectives 1.4 through 1.7. Items marked *verify* in the domain files should be checked against primary sources before you rely on them.
+This guide is a living document. All 41 objectives and 197 topics in the official outline are represented. Items marked *verify* in the domain files should be checked against primary sources before you rely on them.
 
 ## Sources and further reading
 

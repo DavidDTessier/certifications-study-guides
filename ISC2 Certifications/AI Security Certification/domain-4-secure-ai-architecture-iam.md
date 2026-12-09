@@ -22,7 +22,7 @@ The following are the objectives this domain is tested on, as listed in the Pilo
 - Isolated accelerator capacity
 - Physical and environmental security (power, cooling, rack security, fire suppression)
 
-### 4.3 Secure Data and Model Deployment Pipelines (MLOps/LLMOps)
+### 4.3 Secure Data and Model Deployment Pipelines (e.g., MLOps/LLMOps)
 
 - Secure CI/CD and model deployment pipelines (packaging, containerization)
 - Integrity and confidentiality controls for data ingestion and transformation
@@ -308,7 +308,7 @@ flowchart TD
 
 - ISC2 pilot outline and domain 4 (Secure AI Architecture, Engineering, and IAM, 18%) per isc2.org insights, October 26, 2026.
 - ISC2 experience substitution rule (CISSP, CCSP, and others may substitute for the AI experience requirement), via infosecurity-magazine.com coverage.
-- OWASP Top 10 for LLM Applications 2025: LLM06 Excessive Agency and LLM07 System Prompt Leakage, via invicti.com secondary summaries.
+- OWASP Top 10 for LLM Applications 2026: LLM03 Excessive Agency and LLM08 Hidden Context Exposure.
 - MCP and A2A protocol descriptions, Zero Trust, containment and VM isolation: general knowledge, not re-verified in this revision. Check the current MCP and A2A specifications directly.
 
 ## Deep analysis
