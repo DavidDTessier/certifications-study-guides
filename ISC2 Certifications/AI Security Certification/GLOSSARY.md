@@ -339,4 +339,5 @@ One-sentence definitions for the terms used across the guide. Each entry links t
 - [Study guide README](README.md)
 - [Outline coverage matrix](COVERAGE.md)
 - [Revision sheets](REVISION.md)
+- [Case study](CASE-STUDY.md)
 - [Study plan and verification status](00-overview.md)

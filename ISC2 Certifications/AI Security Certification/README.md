@@ -35,6 +35,7 @@
 3. Attempt the questions before reading the answers. Use [GLOSSARY.md](GLOSSARY.md) to look up a term across domains.
 4. Re-read the weakest domain and the rationales for every question you missed or guessed.
 5. In the final week, use [REVISION.md](REVISION.md) for the per-domain "remember / typical trap" sheets, then retake the questions you missed.
+6. Finish with [CASE-STUDY.md](CASE-STUDY.md): four linked cases that require you to combine domains under incident conditions.
 
 The overview suggests a seven-week sequence. Readiness targets in this guide are study guidance, not ISC2 passing standards.
 
@@ -51,6 +52,7 @@ The overview suggests a seven-week sequence. Readiness targets in this guide are
 | Common misconceptions | 62 (10–12 per domain) |
 | Glossary | 141 unique terms in [GLOSSARY.md](GLOSSARY.md) |
 | Revision sheets | 80 rows across 6 domains in [REVISION.md](REVISION.md) |
+| Case study | 4 linked cases and 16 questions in [CASE-STUDY.md](CASE-STUDY.md) |
 | Coverage matrix | 41 objectives and 197 topics mapped in [COVERAGE.md](COVERAGE.md) |
 
 ## Coverage status
