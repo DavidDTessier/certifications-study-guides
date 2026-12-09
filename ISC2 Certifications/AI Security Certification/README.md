@@ -1,0 +1,71 @@
+# ISC2 Artificial Intelligence (AI) Security — Pilot Study Guide
+
+> Unofficial study notes for the ISC2 AI Security pilot exam.
+> Not affiliated with, approved by, or endorsed by ISC2.
+
+## Exam at a glance
+
+| Item | Detail |
+|---|---|
+| Exam | ISC2 Artificial Intelligence Security (pilot) |
+| Length | 3 hours |
+| Items | 160, multiple choice |
+| Delivery | Pearson Professional Center; English |
+| Pilot window | Mid-December 2026 to late January 2027 (reported; verify with ISC2) |
+| Experience | 4 years total; 2 in cybersecurity; 1 across two or more domains |
+| Substitution | CISSP, ISSAP, ISSEP, ISSMP, CCSP, or CSSLP |
+| Outline | [ISC2 AI Security Pilot Exam Outline](https://www.isc2.org/new-ai-certification) (effective 26 October 2026) |
+
+## Domains and weights
+
+| # | Domain | Weight | Objectives | Guide |
+|---|---|---|---|---|
+| 1 | AI Concepts and Security Fundamentals | 10% | 1.1–1.7 (1.4–1.7 pending) | [Domain 1](domain-1-ai-concepts-security-fundamentals.md) |
+| 2 | AI Governance, Ethics, Risk, and Compliance | 17% | 2.1–2.7 | [Domain 2](domain-2-ai-governance-ethics-risk-compliance.md) |
+| 3 | AI Data Management, Privacy, and Model Security | 19% | 3.1–3.7 | [Domain 3](domain-3-ai-data-management-privacy-model-security.md) |
+| 4 | Secure AI Architecture, Engineering, and IAM | 18% | 4.1–4.7 | [Domain 4](domain-4-secure-ai-architecture-iam.md) |
+| 5 | Secure AI Operations and Incident Response | 19% | 5.1–5.7 | [Domain 5](domain-5-secure-ai-operations-incident-response.md) |
+| 6 | AI Threats, Testing, and Lifecycle Management | 17% | 6.1–6.6 | [Domain 6](domain-6-ai-threats-testing-lifecycle.md) |
+| | **Total** | **100%** | **41** | |
+
+## How to use this guide
+
+1. Read [00-overview.md](00-overview.md) for the study plan, the per-objective study loop, the self-check prompts, and the verification status.
+2. Work through one domain at a time. Each domain file contains exam requirements, study notes, diagrams, grounding sources, and eight practice questions with rationales. Domains 1 and 6 also include key terms and common misconceptions.
+3. Attempt the questions before reading the answers.
+4. Re-read the weakest domain and the rationales for every question you missed or guessed.
+
+The overview suggests a seven-week sequence. Readiness targets in this guide are study guidance, not ISC2 passing standards.
+
+## What is inside
+
+| Item | Count |
+|---|---|
+| Domains | 6 |
+| Objectives covered | 37 of 41 (Domain 1.4–1.7 in progress) |
+| Outline topics covered | 181 of 197 |
+| Practice questions | 48 (8 per domain) |
+| Diagrams | 20 Mermaid diagrams and 9 images |
+| Key terms | 23 (Domains 1 and 6) |
+| Common misconceptions | 12 (Domains 1 and 6) |
+
+## Coverage status
+
+This guide is a living document. The official outline contains 41 objectives and 197 topics. The current known gap is Domain 1, objectives 1.4 through 1.7. Items marked *verify* in the domain files should be checked against primary sources before you rely on them.
+
+## Sources and further reading
+
+- [ISC2 AI Security Pilot Exam Outline](https://www.isc2.org/new-ai-certification)
+- NIST AI Risk Management Framework 1.0 (NIST AI 100-1) and the Generative AI Profile (NIST AI 600-1)
+- ISO/IEC 42001; EU AI Act; GDPR
+- MITRE ATLAS
+- OWASP Top 10 for LLM Applications (2026 edition)
+- Community guides reviewed for cross-checking:
+  - *AI Security Study Guide (Unofficial)*, Christopher Mosby / Movaci, Edition 1.2.4, December 2026
+  - *AI Security Study Guide — Complete edition*, Thameem Ansari, Version V1, November 2026
+
+Per-domain grounding sources are listed at the bottom of each domain file.
+
+## Corrections
+
+Open an issue with the file and section. Include the edition or date of any framework or legal claim you are correcting.

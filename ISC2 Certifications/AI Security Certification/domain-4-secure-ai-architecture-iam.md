@@ -1,0 +1,398 @@
+# Domain 4: Secure AI Architecture, Engineering, and IAM (18%)
+
+Part of the [ISC2 AI Security Pilot Exam study guide](00-overview.md). Exam weight: 18%.
+
+## Exam requirements
+
+The following are the objectives this domain is tested on, as listed in the Pilot Exam Outline.
+
+### 4.1 Apply AI Architecture and Secure Design Principles
+
+- AI-specific security strategies (Zero Trust, Defense-in-Depth, Privacy-by-Design, Secure Defaults)
+- AI threat modeling across architectural components (e.g., RAG, vector databases, inference)
+- Architectural trade-offs (latency vs. explainability vs. cost)
+- Build vs. buy evaluations (hosted vs. self-managed)
+- Secure integration for tools, APIs, and plugins (e.g., MCP, A2A)
+
+### 4.2 Architect Secure AI Infrastructure and Platforms
+
+- Hardening of cloud, on-premises, and hybrid AI deployments
+- Isolation and sandboxing for AI training and inference workloads
+- Availability controls against resource exhaustion (rate limiting, compute throttling)
+- Isolated accelerator capacity
+- Physical and environmental security (power, cooling, rack security, fire suppression)
+
+### 4.3 Secure Data and Model Deployment Pipelines (MLOps/LLMOps)
+
+- Secure CI/CD and model deployment pipelines (packaging, containerization)
+- Integrity and confidentiality controls for data ingestion and transformation
+- Lineage tracking for fine-tuning
+- Validation checkpoints and pipeline gating patterns
+- Data unlearning capabilities for trained artifacts
+
+### 4.4 Design and Implement AI Guardrails and Controls
+
+- AI input/output handling (prompt sanitization, content filtering, context boundary validation)
+- Architectural guardrails for autonomous AI behavior (harness, orchestration)
+- Functional, performance, and load testing
+- Stress testing and exception handling validation
+
+### 4.5 Implement AI Identification and Authentication Strategies
+
+- Classification of human vs. non-human identities (workloads, agents, services, tools)
+- Identity architectures for non-repudiation and verified accountability
+- Machine-to-Machine (M2M) authentication protocols and API tokens
+- Federated identities, MFA, and SSO
+- Secrets and key management for AI platforms
+
+### 4.6 Design and Enforce AI Authorization and Access Controls
+
+- Principle of Least Privilege (PoLP) and Separation of Duties (SoD) across AI models and agentic workflows
+- Authorization methodologies and Just-in-Time (JIT) access (RBAC, ABAC, PBAC)
+- Execution boundaries and API scope limitations
+- Prevention of excessive agency, over-delegation, and lateral movement by autonomous agents
+
+### 4.7 Manage Identity Lifecycle and Auditing
+
+- AI identity inventories (human, non-human)
+- Provisioning and deprovisioning transitions
+- Periodic access reviews and Identity Security Posture Management (ISPM)
+- Audit of AI resource utilization (token accounting, rate limits, session time-outs)
+
+## Study notes
+
+### 4.1 Applying AI Architecture and Secure Design Principles
+
+
+**What to know.** Zero Trust means no implicit trust based on network location. Every request is authenticated, authorized, and inspected, including requests from inside the network and from other services. For AI, Zero Trust applies between the model, the retrieval store, the tools, and the agents, none of which should trust the others by default.
+
+**Clarifications and examples.**
+
+- **AI-specific security strategies (Zero Trust, Defense-in-Depth, Privacy-by-Design, Secure Defaults).** Zero Trust removes implicit trust by location; defense-in-depth layers controls; privacy-by-design builds privacy in; secure defaults make the protective setting the starting point. *Example:* a RAG service denies retrieval by default and grants per-document access, rather than indexing everything and filtering later.
+- **AI threat modeling across architectural components (RAG, vector databases, inference).** Model threats per component and per data flow. *Example:* in a RAG pipeline, threats include poisoned documents at ingestion, cross-tenant retrieval at the vector store, embedding inversion, and prompt injection at generation.
+- **Architectural trade-offs (latency vs. explainability vs. cost).** Each design choice moves the balance. *Example:* adding a second LLM as an output judge improves safety checks but doubles latency and cost; the design record documents the trade.
+- **Build vs. buy evaluations (hosted vs. self-managed).** Hosted services reduce operations but shift control; self-managed gives control but needs security capability. *Example:* a hospital with strict data residency self-hosts an open-weight model, accepting higher operations burden to keep patient data in its own environment.
+- **Secure integration for tools, APIs, and plugins (MCP, A2A).** MCP standardizes model access to tools and data; A2A standardizes agent-to-agent communication. Each integration extends capability and attack surface. *Example:* a third-party MCP server returns instructions in its tool output; the client treats the output as untrusted data and does not auto-execute the instructions. *Verify* current protocol specifications.
+
+Defense in depth layers controls so that the failure of one does not expose everything. For a RAG application, layers might include input filtering, access control on the retrieval store, output filtering, and monitoring. Privacy by design and secure defaults mean the most protective configuration is the starting point, and users must actively choose to reduce it.
+
+AI threat modeling examines each architectural component. In a RAG system, threats include poisoned documents in the corpus, unauthorized retrieval of documents a user should not see, embedding inversion that recovers source text from vectors, and prompt injection through retrieved content. In an agentic system, threats include tool misuse, privilege escalation through delegation, and manipulation of the planning loop.
+
+Architectural trade-offs balance latency, explainability, and cost. A larger model may be more capable but slower and more expensive; a simpler, interpretable model may be easier to justify to regulators but less accurate. Security adds its own cost: an extra filter adds latency, and an isolated deployment costs more. Documenting trade-offs makes the decision reviewable.
+
+Build versus buy compares hosted and self-managed options. Hosted services reduce operational burden but shift control to the provider and create dependency. Self-managed deployments give control over data flow and configuration but require security capability to operate. The choice depends on data sensitivity, regulatory constraints, and internal skills.
+
+Secure integration for tools, APIs, and plugins matters because each integration extends what the model can do. The Model Context Protocol (MCP) standardizes how models connect to external tools and data sources. Agent-to-Agent (A2A) protocols standardize communication between agents. Both expand capability and attack surface: a tool server may return malicious instructions, and an agent may trust another agent that has been compromised. Integrations should authenticate both ends, limit scope, validate inputs and outputs, and log calls.
+
+**Exam angles.** Know that Zero Trust applies to agents and tools as well as users. Expect questions on which architectural component a threat targets, such as embedding inversion targeting the vector store. Know that every tool integration is a trust boundary.
+
+**Sources.** Security Architecture for Hybrid Cloud (Buckwell, Van daele, Horst) covers architecture principles. The Developer's Playbook for Large Language Model Security (Wilson) covers application-layer architecture.
+
+### 4.2 Architecting Secure AI Infrastructure and Platforms
+
+
+**What to know.** Hardening applies to cloud, on-premises, and hybrid AI deployments. It includes minimal services, patched operating systems and drivers, restricted management access, and secure configuration baselines. GPU drivers and firmware are part of the attack surface and are often overlooked.
+
+**Clarifications and examples.**
+
+- **Hardening of cloud, on-premises, and hybrid AI deployments.** Minimal services, patched drivers and firmware, restricted management access, and secure baselines. *Example:* GPU driver versions are pinned and included in patch management, not left to the image default.
+- **Isolation and sandboxing for AI training and inference workloads.** Separate workloads from each other and from the rest of the environment; sandbox generated code and tool execution. *Example:* code written by a model to analyze a spreadsheet runs in a container with no network and read-only access to a single input file.
+- **Availability controls against resource exhaustion (rate limiting, compute throttling).** Inference is expensive, so per-tenant quotas and GPU-time limits are availability controls. *Example:* a single tenant's recursive agent loop is capped at 50 tool calls per task and a GPU-time budget per hour.
+- **Isolated accelerator capacity.** Dedicated accelerators reduce side-channel and noisy-neighbor risk. *Example:* a regulated workload runs on dedicated GPUs rather than a shared pool where another tenant's jobs run on the same device. *Verify* vendor isolation features.
+- **Physical and environmental security (power, cooling, rack security, fire suppression).** AI hardware draws high power and heat, and fire suppression must suit electrical equipment. *Example:* a dense GPU rack without adequate cooling triggers thermal shutdowns, taking down a model endpoint with no cyber cause.
+
+Isolation and sandboxing separate training and inference workloads from each other and from the rest of the environment. Containers provide lightweight isolation but share a kernel, so they are weaker than virtual machines for hostile tenants. Sandboxes for agent tool execution should restrict file system, network, and process access. Code generated by a model should run in a sandbox, not on production hosts.
+
+Availability controls against resource exhaustion include rate limiting, compute throttling, and per-tenant quotas. Model inference is expensive, so an attacker who sends large or recursive requests can exhaust capacity. Compute throttling limits how much GPU time a single request or tenant can consume.
+
+Isolated accelerator capacity dedicates GPU or TPU resources to a tenant or workload, reducing side-channel and noisy-neighbor risks. Shared accelerators can leak information through timing or memory residue, and dedicated capacity is a control where sensitivity warrants it.
+
+Physical and environmental security covers data center power, cooling, rack security, and fire suppression. AI hardware draws high power and generates heat, so failures in power or cooling can take down capacity quickly. Fire suppression must be appropriate for electrical equipment. Physical access controls protect hardware containing model weights and sensitive data.
+
+**Exam angles.** Expect questions about containers versus virtual machines for untrusted workloads, and about which control prevents resource exhaustion. Know that isolated accelerators address side-channel risk in shared hardware.
+
+**Sources.** Security Architecture for Hybrid Cloud (Buckwell, Van daele, Horst) covers hardening and isolation. Defensive Security Handbook (Brotherston, Berlin, Reyor) covers hardening and system security basics.
+
+### 4.3 Securing Data and Model Deployment Pipelines (MLOps and LLMOps)
+
+
+**What to know.** CI/CD pipelines for models automate build, test, and deployment. Security requires that pipeline code and configuration be version-controlled, that build environments be isolated, that dependencies be pinned and verified, and that deployment permissions be separated from development permissions. A compromised pipeline can push a backdoored model to production without anyone touching the model directly.
+
+**Clarifications and examples.**
+
+- **Secure CI/CD and model deployment pipelines (packaging, containerization).** Pipeline code is version-controlled; builds run in isolated environments; dependencies are pinned and verified; deployment permissions are separated. *Example:* a container base image is signed and scanned before the pipeline builds the model image from it.
+- **Integrity and confidentiality controls for data ingestion and transformation.** Validate schema and content on ingestion; log transformations for lineage. *Example:* an ingestion step quarantines a file whose schema changed without a ticket.
+- **Lineage tracking for fine-tuning.** Record base model, dataset version, hyperparameters, and code for each fine-tuned model. *Example:* when a dataset is found to contain leaked records, lineage identifies the three fine-tuned models that must be retrained.
+- **Validation checkpoints and pipeline gating patterns.** Gates stop promotion until checks pass, and high-risk models need independent approval. *Example:* a gate requires a safety evaluation and a second engineer's approval before a model reaches production.
+- **Data unlearning capabilities for trained artifacts.** Exact unlearning retrains without the data; approximate unlearning adjusts weights more cheaply with weaker guarantees. *Example:* a court orders deletion of a person's data; the team retrains without it, and documents that the approximate method was not used because it could not prove removal.
+
+Packaging and containerization produce deployable artifacts. Container images should be scanned, signed, and built from trusted base images. Model artifacts should be packaged in formats that do not execute code on load.
+
+Integrity and confidentiality controls for data ingestion and transformation protect data as it moves through the pipeline. Ingestion should validate schema and content, and transformation steps should log their inputs and outputs for lineage.
+
+Lineage tracking for fine-tuning records which base model, dataset version, hyperparameters, and code produced each fine-tuned model. Without lineage, a discovered problem in one dataset cannot be traced to the models it affected.
+
+Validation checkpoints and pipeline gating patterns stop promotion of an artifact until it passes defined checks. Gates may test accuracy, safety behavior, bias metrics, and security scans. A gate that can be bypassed by a single person without review is weak; gates should require independent approval for high-risk models.
+
+Data unlearning capabilities let an organization remove the influence of specific data from trained artifacts when required by law or policy. Exact unlearning retrains without the data, which is expensive. Approximate methods adjust the model more cheaply but offer weaker guarantees. The organization should know which approach it uses and what it can prove.
+
+**Exam angles.** Know that a pipeline is itself a target, and that separation of duties between developers and deployers is a control. Expect questions on lineage and on gates that prevent promotion of unvalidated models.
+
+**Sources.** Machine Learning Solutions Architect Handbook (Ping) covers MLOps pipeline design. Software Supply Chain Security (Crossley) covers build integrity, signing, and dependency control.
+
+### 4.4 Designing and Implementing AI Guardrails and Controls
+
+
+**What to know.** Guardrails are controls around the model that constrain its inputs, outputs, and behavior. They do not replace model alignment or access control; they add layers. Input handling includes prompt sanitization, which removes or neutralizes content that could alter instructions, such as embedded commands in retrieved documents. Sanitization is imperfect, because natural language offers unlimited ways to phrase an instruction, so it should be combined with structural separation of instructions and data where possible.
+
+**Clarifications and examples.**
+
+- **AI input and output handling (prompt sanitization, content filtering, context boundary validation).** Sanitization neutralizes instructions in inputs; filtering inspects outputs; boundary validation keeps trust levels separate. *Example:* retrieved documents are wrapped in a labeled data block and the system prompt instructs the model to treat them as data, with output filtering as a second layer.
+- **Architectural guardrails for autonomous AI behavior (harness, orchestration).** A harness wraps the model with fixed logic for budgets, approvals, and loop limits; orchestration controls the order of tool calls. *Example:* the harness refuses a third consecutive identical tool call and requires approval before any payment tool runs.
+- **Functional, performance, and load testing.** Test that controls work, hold up under load, and fail safe. *Example:* load testing shows that the content filter adds 900 ms at peak and begins timing out; the team sets a fail-safe fallback and an alert.
+- **Stress testing and exception handling validation.** Test edge cases and error paths. *Example:* a malformed document that crashes the parser causes the filter to fail open; stress testing finds it before release.
+
+Content filtering inspects outputs for disallowed content, sensitive data, or policy violations. Filters can be rule-based, classifier-based, or model-based, each with different accuracy and latency trade-offs. Filters should be tested for false negatives and false positives.
+
+Context boundary validation ensures that content from different trust levels is not mixed improperly. A system prompt, a user message, and retrieved documents have different trust levels, and the architecture should keep them distinct, marking untrusted content as data rather than instructions.
+
+Architectural guardrails for autonomous behavior include a harness that wraps the model with fixed logic around its actions, and orchestration that controls the sequence of tool calls. A harness can enforce budgets, require approval for certain actions, and stop loops. The principle is that the model proposes and the surrounding system decides, especially for consequential actions.
+
+Testing for guardrails includes functional testing that the controls work as designed, performance and load testing that they hold under pressure, stress testing for edge cases, and validation of exception handling. Exception handling is often overlooked: when a filter errors or times out, the system must fail safe, not fail open.
+
+**Exam angles.** Know that guardrails are layered and that prompt sanitization alone is insufficient. Expect questions about fail-safe versus fail-open behavior and about why the model should propose actions that a separate system approves.
+
+**Sources.** The Developer's Playbook for Large Language Model Security (Wilson) covers guardrails and input/output controls. AI-Native LLM Security (Malik, Huang, Dawson) covers agentic guardrails.
+
+### 4.5 Implementing AI Identification and Authentication Strategies
+
+
+**What to know.** AI systems have human and non-human identities. Non-human identities include workloads, services, agents, and tools, and in agentic systems they can outnumber human identities. Each needs its own identity, not a shared account. Shared identities destroy accountability.
+
+**Clarifications and examples.**
+
+- **Classification of human vs. non-human identities (workloads, agents, services, tools).** Non-human identities need their own credentials, owners, and lifecycle. *Example:* a nightly retraining job has a dedicated workload identity, not a developer's personal token.
+- **Identity architectures for non-repudiation and verified accountability.** Actions must be attributable to an identity that cannot later deny them. *Example:* an agent's log entry records the agent identity, the user on whose behalf it acted, and the authorization it used.
+- **Machine-to-Machine (M2M) authentication protocols and API tokens.** OAuth 2.0 client credentials, mutual TLS, and signed tokens authenticate services; tokens should be scoped and short-lived. *Example:* an agent obtains a token valid for 10 minutes with read-only access to one API, instead of a static key with full access.
+- **Federated identities, MFA, and SSO.** Federation lets users sign in through a central provider; MFA adds a second factor; SSO reduces credential sprawl. *Example:* engineers reach the model console through SSO with hardware-key MFA, and the identity provider is a critical control to monitor.
+- **Secrets and key management for AI platforms.** Keys and credentials belong in a secrets manager and must not appear in prompts, notebooks, or logs. *Example:* an API key printed in a prompt log is visible to everyone with log access, so it must be rotated and the logging rule fixed.
+
+Identity architectures for non-repudiation and verified accountability ensure that an action can be attributed to a specific identity that cannot later deny it. For agents, this means the action log should show which agent, acting on whose behalf, and under which authorization.
+
+Machine-to-machine authentication uses protocols such as OAuth 2.0 client credentials, mutual TLS, or signed tokens. API tokens should be scoped, short-lived, and rotated. Long-lived static API keys are a frequent cause of compromise.
+
+Federated identities let users sign in through a central identity provider. Multi-factor authentication adds a second factor. Single sign-on reduces credential sprawl. For AI platforms these apply to users reaching consoles and APIs, and the identity provider becomes a critical control point.
+
+Secrets and key management for AI platforms cover model API keys, database credentials, and signing keys. These should live in a secrets manager, be injected at runtime, and never be embedded in notebooks, prompts, or code. A secret that appears in a prompt log is exposed to everyone who can read the log.
+
+**Exam angles.** Know the distinction between human and non-human identity and that agents need their own identity. Expect questions on short-lived scoped tokens versus long-lived keys, and on where secrets must not appear.
+
+**Sources.** Defensive Security Handbook (Brotherston, Berlin, Reyor) covers authentication and identity basics. Security Policies and Implementation Issues (Johnson, Easttom) covers authentication policy.
+
+### 4.6 Designing and Enforcing AI Authorization and Access Controls
+
+
+**What to know.** Principle of Least Privilege means each identity has only the access needed for its task. Separation of Duties means no single identity can complete a sensitive process alone; for example, the person who can deploy a model should not be the only person who can approve it. For agentic workflows, least privilege means an agent receives permissions scoped to the current task, not a standing administrator role.
+
+**Clarifications and examples.**
+
+- **Principle of Least Privilege (PoLP) and Separation of Duties (SoD).** PoLP grants minimum access; SoD prevents one identity from completing a sensitive process alone. *Example:* the engineer who can deploy a model cannot also approve its safety evaluation.
+- **Authorization methodologies and Just-in-Time (JIT) access (RBAC, ABAC, PBAC).** RBAC grants by role; ABAC by attributes; PBAC by policy evaluated at decision time; JIT grants temporary elevated access. *Example:* an agent reads customer records only when the task's attributes match an approved case, and an admin role is granted for 30 minutes during an incident.
+- **Execution boundaries and API scope limitations.** Limit which tools an agent can call and with which parameters. *Example:* a file tool permits read in one directory and blocks delete entirely, enforced on every call.
+- **Prevention of excessive agency, over-delegation, and lateral movement by autonomous agents.** Agents should not hold more authority than the task needs, and should not reach systems outside their scope. *Example:* an agent that can read a ticket and also update billing has excessive agency; the fix is separate, narrower tools and an approval step for billing.
+
+Authorization models differ. Role-Based Access Control grants permissions through roles assigned to identities. It is simple and auditable but coarse. Attribute-Based Access Control decides based on attributes of the subject, resource, action, and environment, such as data classification, time, or location. Policy-Based Access Control expresses rules as policies evaluated by a policy engine, which can combine attributes and roles. For agents whose needs change with context, ABAC or PBAC fits better than static RBAC, because the agent's permission can depend on the task and the data's sensitivity.
+
+Just-in-Time access grants elevated permissions for a limited period, when needed, and revokes them automatically. For agents, JIT means a token is minted for a specific task and expires when the task ends.
+
+Execution boundaries and API scope limitations define what an agent can call and what parameters it can use. A tool may allow reading a file but not deleting it, or may accept a particular account only. Scopes should be narrow and checked on every call, not only at session start.
+
+Excessive agency is the risk that an agent does more than it should, because it has more tools or permissions than the task requires, or because it acts without sufficient oversight. Over-delegation occurs when an agent passes its authority to another agent or tool beyond what was intended. Lateral movement by autonomous agents is the risk that an agent uses its access to reach systems outside its intended scope, similar to an attacker moving through a network. Controls include scope limits, approval gates for consequential actions, isolation between agent environments, and monitoring for unexpected tool use.
+
+**Exam angles.** Expect scenarios where an agent is over-privileged or has delegated authority that was never intended. The correct response usually narrows scope, adds JIT credentials, and inserts an approval gate. Know the difference between RBAC, ABAC, and PBAC.
+
+**Sources.** Security Policies and Implementation Issues (Johnson, Easttom) covers access control models and policy. The Developer's Playbook for Large Language Model Security (Wilson) covers excessive agency.
+
+### 4.7 Managing Identity Lifecycle and Auditing
+
+
+**What to know.** An AI identity inventory lists all human and non-human identities with their owners, purposes, permissions, and status. Agents and service accounts are often missing from inventories, which is where orphaned or over-privileged identities hide.
+
+**Clarifications and examples.**
+
+- **AI identity inventories (human, non-human).** A complete inventory includes agents and service accounts with owner, purpose, and permissions. *Example:* a discovery scan finds a forgotten service account from a finished pilot still holding write access to a dataset.
+- **Provisioning and deprovisioning transitions.** Access is granted when needed and removed when not. *Example:* when an agent is retired, its tokens, secrets, and scheduled jobs are removed as part of the decommission checklist.
+- **Periodic access reviews and Identity Security Posture Management (ISPM).** Reviews confirm continued need; ISPM continuously checks identity configurations for risky combinations. *Example:* ISPM flags an agent that has both data read access and unrestricted outbound network access, a combination that enables exfiltration.
+- **Audit of AI resource utilization (token accounting, rate limits, session time-outs).** Token accounting shows consumption per identity; time-outs bound sessions. *Example:* one service account's token use spikes by 40 times on a weekend, suggesting data exfiltration through large outputs or a misconfigured loop.
+
+Provisioning and deprovisioning transitions ensure that access is granted when needed and removed when no longer needed. Deprovisioning is often weaker than provisioning. When an agent is retired or a project ends, its identities, tokens, and secrets must be removed too.
+
+Periodic access reviews confirm that each identity still needs its access. Identity Security Posture Management (ISPM) continuously assesses identity configuration against policy, identifying risky combinations such as an agent with both data access and external network access.
+
+Audit of AI resource utilization tracks how identities use resources. Token accounting records how many tokens each identity consumes, which supports cost control and detects abuse such as data exfiltration through large outputs. Rate limits and session time-outs bound the damage from a compromised session. Logs must be tamper-resistant and retained according to policy.
+
+**Exam angles.** Know that orphaned agent identities are a common risk and that deprovisioning must cover tokens and secrets. Expect questions on what token accounting reveals.
+
+**Sources.** Defensive Security Handbook (Brotherston, Berlin, Reyor) covers identity review and logging. Security Policies and Implementation Issues (Johnson, Easttom) covers access review policy.
+
+---
+
+## Diagrams
+
+### Figure 4.1: Trust boundaries in a RAG agent
+
+```mermaid
+flowchart LR
+  subgraph Untrusted
+    W["Web pages and uploaded documents"]
+    UI["User prompts"]
+  end
+  subgraph Controlled
+    VS["Vector store with access control"]
+    AG["Agent runtime in sandbox"]
+  end
+  subgraph External
+    API["External APIs and tools"]
+  end
+  W --> VS
+  UI --> AG
+  VS --> AG
+  AG -->|scoped, logged calls| API
+```
+
+*Untrusted content enters through retrieval and user input. Controls sit on the boundaries: vector store access control, sandboxed execution, and egress filtering.*
+
+### Figure 4.2: Authorized agent tool call
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant A as Agent
+  participant P as Policy engine
+  participant T as Tool
+  participant H as Human approver
+  U->>A: Task request
+  A->>P: Request tool call with task scope
+  P->>P: Evaluate data class, time, and scope
+  alt Within policy
+    P-->>A: Short-lived scoped token
+    A->>T: Call with scoped token
+    T-->>A: Result (treat as untrusted)
+  else Outside policy
+    P-->>A: Deny and log
+  end
+  A->>H: Approval needed for external action
+  H-->>A: Approve or reject
+```
+
+*Each tool call is checked against policy at decision time. External actions need a human approval step. Denials are logged.*
+
+### Figure 4.3: Identity types in an AI platform
+
+```mermaid
+flowchart TD
+  ID["AI platform identities"] --> HU["Human identities: users, admins"]
+  ID --> NH["Non-human identities"]
+  NH --> WL["Workloads and pipelines"]
+  NH --> SV["Service accounts"]
+  NH --> AGT["Agents"]
+  NH --> TL["Tools and integrations"]
+  AGT --> INV["Must appear in the identity inventory with owner and scope"]
+  style NH fill:#fed
+```
+
+*Non-human identities often outnumber human ones and are the ones most often missing from inventories.*
+
+
+## Grounding sources
+
+- ISC2 pilot outline and domain 4 (Secure AI Architecture, Engineering, and IAM, 18%) per isc2.org insights, October 26, 2026.
+- ISC2 experience substitution rule (CISSP, CCSP, and others may substitute for the AI experience requirement), via infosecurity-magazine.com coverage.
+- OWASP Top 10 for LLM Applications 2025: LLM06 Excessive Agency and LLM07 System Prompt Leakage, via invicti.com secondary summaries.
+- MCP and A2A protocol descriptions, Zero Trust, containment and VM isolation: general knowledge, not re-verified in this revision. Check the current MCP and A2A specifications directly.
+
+## Deep analysis
+
+Domain 4 is the domain where the agent becomes the identity. Most exam items in this area can be answered by asking one question: what is the smallest, shortest-lived, most specific authority this action needs, and who approved it? Candidates who think of agents as features rather than principals will choose answers that rely on prompt wording, which is the wrong layer.
+
+Architecture questions reward explicit trust boundaries. Retrieval stores, tools, other agents, and the model itself should each be treated as parties with their own authorization, not as parts of one trusted process. The exam often gives a diagram or description; sketch the trust boundaries first, then select the control that sits on the boundary.
+
+Pipeline security is an architecture problem with an identity dimension. A poisoned model can enter production through a legitimate pipeline if the pipeline's identities are over-privileged. Separation of duties and gating checkpoints are the controls that matter, and they connect to Domain 5 through the evidence and rollback steps.
+
+## Practice questions (ISC2 style)
+
+Choose the BEST answer. Difficulty tags are for pacing practice.
+
+**Q1 (Easy)** Applying Zero Trust to an AI agent means which of the following?
+
+A. The agent trusts any request originating inside the corporate network
+B. Every tool call is authenticated, authorized, and inspected, regardless of origin
+C. The agent receives administrator rights to avoid failures
+D. Tools from the same vendor are trusted automatically
+
+**Q2 (Easy)** Which credential design BEST follows least privilege for an autonomous agent performing one task?
+
+A. A standing administrator token
+B. A short-lived token scoped to the specific task
+C. A shared service account used by all agents
+D. The developer's own personal token
+
+**Q3 (Medium)** Which authorization model BEST handles agent permissions that must change with context, such as data sensitivity, time, or task?
+
+A. Static RBAC alone
+B. Attribute-based or policy-based access control
+C. No authorization, since agents are internal
+D. A single shared password
+
+**Q4 (Medium)** A content filter times out during a request. What is the BEST design behavior?
+
+A. Pass the traffic through to avoid latency
+B. Fail safe by blocking or falling back to a restricted mode, and raise an alert
+C. Skip logging to speed recovery
+D. Disable authentication until the filter returns
+
+**Q5 (Medium)** Which isolation approach is STRONGER for running untrusted, hostile tenant workloads?
+
+A. Containers sharing a host kernel
+B. Virtual machines with separate kernels
+C. Shared processes with different user IDs
+D. A shared Python virtual environment
+
+**Q6 (Hard)** An agent reading a tool output is instructed to send internal files to an external address. Which control is the MOST effective?
+
+A. Improve the system prompt wording
+B. Constrain tool scope, enforce egress controls, and require approval for external transfers
+C. Increase the model's output token limit
+D. Lower the temperature
+
+**Q7 (Hard)** Developers can push to the model registry and also approve their own deployments. What is the BEST fix?
+
+A. Add more logging only
+B. Separate duties between build, approval, and deployment, so no single identity completes a sensitive change alone
+C. Rename the roles
+D. Give approval rights to the registry instead
+
+**Q8 (Medium)** Which identity category is MOST often missing from AI identity inventories?
+
+A. Human employees
+B. Agents and service accounts
+C. Laptops
+D. Printers
+
+## Answers and rationale
+
+**Q1 (Easy) answer: B.** Zero Trust removes implicit trust based on location or vendor. Every request, including agent tool calls, must be verified.
+
+**Q2 (Easy) answer: B.** Scoped, short-lived credentials limit what an agent can do and how long a compromise remains useful.
+
+**Q3 (Medium) answer: B.** ABAC and PBAC evaluate attributes and policies at decision time, which suits context-dependent agent permissions. Static roles cannot express that context well.
+
+**Q4 (Medium) answer: B.** Fail-safe behavior prevents an error from opening a control gap. Fail-open designs are a common exam distractor.
+
+**Q5 (Medium) answer: B.** Containers share a kernel, so a kernel escape affects all containers on that host. VM isolation adds a hypervisor boundary.
+
+**Q6 (Hard) answer: B.** Prompt wording is probabilistic and can be bypassed. Architectural controls on scope, network egress, and approval are what prevent the action.
+
+**Q7 (Hard) answer: B.** Separation of duties prevents a single identity from both creating and releasing a change. Logging alone detects but does not prevent.
+
+**Q8 (Medium) answer: B.** Non-human identities such as agents and service accounts are often created by pipelines and go unrecorded, which hides orphaned or over-privileged access.

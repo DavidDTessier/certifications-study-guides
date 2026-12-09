@@ -4,10 +4,11 @@ This repository contains study materials and preparation guides for multiple IT 
 
 ## Table of contents
 
-- [ISC2 Certifications](ISC2%20Certifications/README.md) — Landing page for ISC2 guides with links to Certified in Cybersecurity (CC), CCSP, and CISSP study guides.
+- [ISC2 Certifications](ISC2%20Certifications/README.md) — Landing page for ISC2 guides with links to Certified in Cybersecurity (CC), CCSP, CISSP, and AI Security study guides.
   - [CISSP — Certified Information Systems Security Professional](ISC2%20Certifications/Certified%20Information%20Systems%20Security%20Professional/README.md) — Overview of the CISSP, the eight CBK domains, and exam weighting by domain.
-  - [CC — Certified in Cybersecurity](ISC2%20Certifications/Certified%20In%20Cybersecurity%20(CC)/README.md) — Entry-level ISC2 certification guide covering five domains and exam weights.
+  - [CC — Certified in Cybersecurity](ISC2%20Certifications/Certified%20In%20Cybersecurity%20%28CC%29/README.md) — Entry-level ISC2 certification guide covering five domains and exam weights.
   - [CCSP — Certified Cloud Security Professional](ISC2%20Certifications/Certified%20Cloud%20Security%20Professional/README.md) — CCSP overview with the six domains of cloud security and exam weighting.
+  - [AI Security — ISC2 Artificial Intelligence Security](ISC2%20Certifications/AI%20Security%20Certification/README.md) — Pilot guide covering AI concepts, governance, data and model security, architecture and IAM, operations and incident response, and threats and testing.
 
 - [Google Cloud Platform Certifications](GCP%20Certifications/README.md) — Landing page for GCP certification guides (Cloud Architect, Security Engineer, Network Engineer).
   - [Professional Cloud Architect](GCP%20Certifications/Cloud%20Architect%20Certification/README.md) — Comprehensive Architect guide: designing & planning cloud solution architectures, cost optimization, compliance, HA, case studies and many reference links.
