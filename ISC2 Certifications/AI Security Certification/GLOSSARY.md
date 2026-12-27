@@ -182,7 +182,7 @@ One-sentence definitions for the terms used across the guide. Each entry links t
 
 **Model collapse.** Degradation that occurs when models are trained recursively on their own or other models' synthetic outputs, amplifying errors and losing rare patterns across generations. ([Domain 1](domain-1-ai-concepts-security-fundamentals.md), [Domain 3](domain-3-ai-data-management-privacy-model-security.md))
 
-**Model, data, and behavioral drift.** Model drift: the model's behavior changes. Data drift: the input distribution changes. Behavioral drift: how users or agents interact with the system changes. ([Domain 1](domain-1-ai-concepts-security-fundamentals.md))
+**Model, data, concept, and behavioral drift.** Model drift: observable decay in predictive accuracy, often downstream of data or concept drift. Data drift: the input distribution changes. Concept drift: the relationship between inputs and correct answers, or the ground truth, changes. Behavioral drift: unintended changes in system execution without a deliberate internal update. ([Domain 1](domain-1-ai-concepts-security-fundamentals.md))
 
 **Model extraction.** Repeatedly querying a deployed model to train a surrogate that copies or imitates its function without access to the weights. ([Domain 3](domain-3-ai-data-management-privacy-model-security.md), [Domain 6](domain-6-ai-threats-testing-lifecycle.md))
 

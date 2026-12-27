@@ -1,6 +1,6 @@
 # Timed 160-Question Mixed-Practice Blueprint
 
-This is a construction and pacing plan for a full mock that mirrors the pilot exam: 3 hours, 160 multiple-choice items, six domains at the official weights. It is not another question bank. It tells you how to assemble the mock from the 104 items already in this guide, how to write the 56 reserve items needed to reach 160, how to interleave domains, and how to score and review the result.
+This is a construction and pacing plan for a full mock that mirrors the pilot exam: 3 hours, 160 multiple-choice items, six domains at the official weights. It is not another question bank. It tells you how to assemble the mock from the 148 items already in this guide, how to write the 45 reserve items needed to reach 160, how to interleave domains, and how to score and review the result.
 
 The blueprint is study guidance, not an ISC2 product. The pilot passing standard is not public, so the readiness gates below are self-set targets, not official pass marks.
 
@@ -47,11 +47,12 @@ The difficulty tags in this guide are study aids. The real exam does not publish
 
 | Source | Items | Notes |
 |---|---:|---|
-| Domain 1 | 13 | Q1–Q13 |
-| Domains 2–6 | 15 each | 75 total |
-| Domain bank subtotal | 88 | All objective-level questions |
+| Domain 1 | 36 | Q1–Q36 |
+| Domain 2 | 36 | Q1–Q36 |
+| Domains 3–6 | 15 each | 60 total |
+| Domain bank subtotal | 132 | All objective-level questions |
 | Case study | 16 | Four cases, four questions each |
-| **Available now** | **104** | Before writing reserve items |
+| **Available now** | **148** | Before writing reserve items |
 
 The case questions are cross-domain by design. For mock assembly, assign each one to its primary domain so the domain counts stay accurate.
 
@@ -78,31 +79,31 @@ Case items by primary domain: Domain 1 has 1, Domain 2 has 3, Domain 3 has 4, Do
 
 ## 3. Full-mock assembly
 
-The full mock uses every existing item and fills the remaining slots with reserve items.
+The full mock uses existing items up to each domain's target and fills the remaining slots with reserve items. Domain 1's bank exceeds its 16-item target, so 21 of its 37 available items are left unused in the full mock. Domain 2's bank exceeds its 27-item target, so 12 of its 39 available items are left unused. The mock uses 115 existing items and 45 reserve items.
 
 | Domain | Target | Domain bank | Case bank | Available | Reserve needed |
 |---|---:|---:|---:|---:|---:|
-| 1 | 16 | 13 | 1 | 14 | 2 |
-| 2 | 27 | 15 | 3 | 18 | 9 |
+| 1 | 16 | 36 | 1 | 37 | 0 |
+| 2 | 27 | 36 | 3 | 39 | 0 |
 | 3 | 31 | 15 | 4 | 19 | 12 |
 | 4 | 29 | 15 | 4 | 19 | 10 |
 | 5 | 30 | 15 | 2 | 17 | 13 |
 | 6 | 27 | 15 | 2 | 17 | 10 |
-| **Total** | **160** | **88** | **16** | **104** | **56** |
+| **Total** | **160** | **132** | **16** | **148** | **45** |
 
 ### Reserve-item briefs
 
-Write the 56 reserve items against the objectives below. Each cell is the number of new items for that objective. Spread them across different industries, roles, and constraints so they do not repeat the existing stems.
+Write the 45 reserve items against the objectives below. Each cell is the number of new items for that objective. Spread them across different industries, roles, and constraints so they do not repeat the existing stems.
 
 | Domain | Reserve items by objective | Total |
 |---|---|---:|
-| 1 | 1.3 ×1, 1.6 ×1 | 2 |
-| 2 | 2.1 ×2, 2.2 ×1, 2.3 ×2, 2.4 ×1, 2.5 ×1, 2.6 ×1, 2.7 ×1 | 9 |
+| 1 | — | 0 |
+| 2 | — | 0 |
 | 3 | 3.1 ×2, 3.2 ×2, 3.3 ×2, 3.4 ×2, 3.5 ×2, 3.6 ×1, 3.7 ×1 | 12 |
 | 4 | 4.1 ×2, 4.2 ×1, 4.3 ×2, 4.4 ×1, 4.5 ×1, 4.6 ×2, 4.7 ×1 | 10 |
 | 5 | 5.1 ×2, 5.2 ×2, 5.3 ×2, 5.4 ×2, 5.5 ×2, 5.6 ×2, 5.7 ×1 | 13 |
 | 6 | 6.1 ×2, 6.2 ×2, 6.3 ×1, 6.4 ×2, 6.5 ×1, 6.6 ×2 | 10 |
-| **Total** | | **56** |
+| **Total** | | **45** |
 
 ### Reserve-item recipe
 
@@ -192,15 +193,15 @@ If you prefer domain blocks for early practice, use this budget. For a mixed moc
 
 | Domain | Domain-bank items available | Items used |
 |---|---:|---:|
-| 1 | 13 | 8 |
-| 2 | 15 | 14 |
+| 1 | 36 | 8 |
+| 2 | 36 | 14 |
 | 3 | 15 | 15 |
 | 4 | 15 | 14 |
 | 5 | 15 | 15 |
 | 6 | 15 | 14 |
-| **Total** | **88** | **80** |
+| **Total** | **132** | **80** |
 
-Use all 15 items in Domains 3 and 5, 14 of 15 in Domains 2, 4, and 6, and 8 of 13 in Domain 1. Time: 82 minutes answering plus 8 minutes review. Checkpoints: 20 items at 0:20, 40 at 0:41, 60 at 1:01, 80 at 1:22, then review to 1:30.
+Use all 15 items in Domains 3 and 5, 14 items from each of Domains 2, 4, and 6, and 8 of 36 in Domain 1. Time: 82 minutes answering plus 8 minutes review. Checkpoints: 20 items at 0:20, 40 at 0:41, 60 at 1:01, 80 at 1:22, then review to 1:30.
 
 **Sprint: 40 items in 45 minutes.** Use 4 items from Domain 1, 7 from Domain 2, 8 from Domain 3, 7 from Domain 4, 7 from Domain 5, and 7 from Domain 6. Time: 42 minutes answering plus 3 minutes review. Checkpoints: 10 items at 0:10, 20 at 0:21, 30 at 0:31, 40 at 0:42, then review to 0:45.
 
@@ -271,9 +272,9 @@ Before you run the full mock, confirm:
 
 ## 8. Build sequence
 
-1. Gather the 88 domain items and the 16 case items.
+1. Gather the 132 domain items and the 16 case items, then select the items needed for each domain's quota.
 2. Assign each case item to its primary domain using the table in section 2.
-3. Write the 56 reserve items using the briefs in section 3.
+3. Write the 45 reserve items using the briefs in section 3.
 4. Tag every item with domain, objective, difficulty, and answer letter.
 5. Run the QC checklist in section 7.
 6. Shuffle into the four 40-item quarters in section 4.

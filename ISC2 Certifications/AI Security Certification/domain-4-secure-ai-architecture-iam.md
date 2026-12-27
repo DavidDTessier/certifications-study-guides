@@ -353,19 +353,32 @@ flowchart TD
 - **Misconception:** An agent with read-only access cannot exfiltrate data. **Correction:** Read access plus an outbound channel is enough to exfiltrate. Constrain egress and tools as well as data access.
 
 ## Grounding sources
+- Source study guide: "Unofficial Study Guide: ISC2 AI Security Certification Pilot Exam", Vijayamurugan P & Claude (CC BY-SA 4.0, November 2026). Free to share and adapt. 444 pages, 6 domains, 41 subsections, 197 outline topics.
+
+
 
 - ISC2 pilot outline and domain 4 (Secure AI Architecture, Engineering, and IAM, 18%) per isc2.org insights, October 26, 2026.
 - ISC2 experience substitution rule (CISSP, CCSP, and others may substitute for the AI experience requirement), via infosecurity-magazine.com coverage.
-- OWASP Top 10 for LLM Applications 2026: LLM03 Excessive Agency and LLM08 Hidden Context Exposure.
+- OWASP Top 10 for LLM Applications 2026: LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Excessive Agency, LLM04 Supply Chain, LLM05 Data and Model Poisoning, LLM06 Unbounded Consumption, LLM07 Misinformation, LLM08 Hidden Context Exposure, LLM09 Vector and Embedding Weaknesses, and LLM10 Improper Output Handling. The 2026 edition renumbers several 2025 entries, so always name the edition and the number together.
 - MCP and A2A protocol descriptions, Zero Trust, containment and VM isolation: general knowledge, not re-verified in this revision. Check the current MCP and A2A specifications directly.
+- PDF Chapter 20: Agent identity and IAM — agent as principal, least privilege, separation of duties, identity inventory; agentic workflow permission scoping.
+- PDF Chapter 21: AI deployment hardening — minimal services, patch management, secure configuration baselines, GPU driver and firmware awareness, CIS Benchmarks for AI workloads.
+- PDF Chapter 22: Model CI/CD security — version-controlled pipeline code, isolated build environments, pinned and verified dependencies, separated deployment permissions.
+- PDF Chapter 23: Non-human identity management — each non-human identity needs its own identity, not shared accounts; zero trust asset inventory.
+- PDF Chapter 24: Least privilege and separation of duties — scoped permissions for current task only, not standing administrator roles.
+- PDF Chapter 25: AI identity inventory — human and non-human identities with owners, purposes, permissions, status; identifying orphaned and over-privileged identities.
 
-**Deep analysis.** Domain 4 is the domain where the agent becomes the identity. Most exam items in this area can be answered by asking one question: what is the smallest, shortest-lived, most specific authority this action needs, and who approved it? Candidates who think of agents as features rather than principals will choose answers that rely on prompt wording, which is the wrong layer.
+**Deep analysis.** Domain 4 is the domain where the agent becomes the identity. Most exam items in this area can be answered by asking one question: what is the smallest, shortest-lived, most specific authority this action needs, and who approved it? Candidates who think of agents as features rather than principals will choose answers that rely on prompt wording, which is the wrong layer. Source: PDF Chapter 20 - Agent identity and IAM; see also NIST AI RMF Mapping to IAM principles and OWASP LLM Top 10 2026 LLM01 (Prompt Injection) as an agent identity attack vector.
+
+The agent-as-identity framing is the domain's central theme. Exam questions frequently describe an agent action and ask for the appropriate IAM control. The "smallest, shortest-lived, most specific authority" pattern is the expected approach: any wider authority is wrong. Thinking of agents as features (rather than principals) is a common trap — the exam tests whether you understand that agents have independent identities that must be managed separately from the features they run on.
 
 Architecture questions reward explicit trust boundaries. Retrieval stores, tools, other agents, and the model itself should each be treated as parties with their own authorization, not as parts of one trusted process. The exam often gives a diagram or description; sketch the trust boundaries first, then select the control that sits on the boundary.
 
 Pipeline security is an architecture problem with an identity dimension. A poisoned model can enter production through a legitimate pipeline if the pipeline's identities are over-privileged. Separation of duties and gating checkpoints are the controls that matter, and they connect to Domain 5 through the evidence and rollback steps.
 
-**Deep analysis.** Hardening applies to cloud, on-premises, and hybrid AI deployments. It includes minimal services, patched operating systems and drivers, restricted management access, and secure configuration baselines. GPU drivers and firmware are part of the attack surface and are often overlooked.
+**Deep analysis.** Hardening applies to cloud, on-premises, and hybrid AI deployments. It includes minimal services, patched operating systems and drivers, restricted management access, and secure configuration baselines. GPU drivers and firmware are part of the attack surface and are often overlooked. Source: PDF Chapter 21 - AI deployment hardening; see also CIS Benchmarks for AI workloads and OWASP LLM Top 10 2026 LLM09 (Security Misconfiguration).
+
+Hardening is a defense-in-depth domain where each layer reduces the attack surface. The exam presents hardening questions as "which control MOST reliably prevents" — the answer is always the deterministic boundary (e.g., restricted management access) rather than a probabilistic layer (e.g., monitoring). GPU drivers and firmware are commonly overlooked because they are outside the typical IT security scope; the exam specifically tests whether you've considered these attack surface components. CIS Benchmarks for AI workloads provide the specific configuration baselines that the exam expects you to know.
 
 Isolation and sandboxing for AI training and inference workloads: separate workloads from each other and from the rest of the environment; sandbox generated code and tool execution. Code generated by a model should run in a container with no network and read-only access to a single input file. Containers provide lightweight isolation but share a kernel, so they are weaker than virtual machines for hostile tenants. Sandboxes for agent tool execution should restrict file system, network, and process access.
 
@@ -375,7 +388,9 @@ Isolated accelerator capacity reduces side-channel and noisy-neighbor risk. Shar
 
 Physical and environmental security covers data center power, cooling, rack security, and fire suppression. AI hardware draws high power and generates heat, so failures in power or cooling can take down capacity quickly. Fire suppression must suit electrical equipment. Physical access controls protect hardware containing model weights and sensitive data.
 
-**Deep analysis.** CI/CD pipelines for models automate build, test, and deployment. Security requires that pipeline code and configuration be version-controlled, that build environments be isolated, that dependencies be pinned and verified, and that deployment permissions be separated from development permissions. A compromised pipeline can push a backdoored model to production without anyone touching the model directly.
+**Deep analysis.** CI/CD pipelines for models automate build, test, and deployment. Security requires that pipeline code and configuration be version-controlled, that build environments be isolated, that dependencies be pinned and verified, and that deployment permissions be separated from development permissions. A compromised pipeline can push a backdoored model to production without anyone touching the model directly. Source: PDF Chapter 22 - Model CI/CD security; see also MITRE ATLAS T1190 (supply chain compromise) and NIST SP 800-64 (software development security).
+
+CI/CD pipeline security is a frequent exam topic. The key principle is that every stage of the pipeline — build, test, deployment — must have independent security controls. A compromised pipeline can indeed push a backdoored model without touching the model directly, which is why pipeline code and configuration must be version-controlled and dependencies pinned and verified. The exam distinguishes between a compromised source code repository (which affects all downstream builds) and a compromised deployment target (which affects only that target).
 
 Packaging and containerization produce deployable artifacts. Container images should be scanned, signed, and built from trusted base images. Model artifacts should be packaged in formats that do not execute code on line.
 
@@ -395,7 +410,9 @@ Testing for guardrails includes functional testing that the controls work as des
 
 Know that guardrails are layered and that prompt sanitization alone is insufficient. Expect questions about fail-safe versus fail-open behavior and about why the model should propose actions that a separate system approves.
 
-**Deep analysis.** AI systems have human and non-human identities. Non-human identities include workloads, services, agents, and tools, and in agentic systems they can outnumber human identities. Each needs its own identity, not a shared account. Shared identities destroy accountability.
+**Deep analysis.** AI systems have human and non-human identities. Non-human identities include workloads, services, agents, and tools, and in agentic systems they can outnumber human identities. Each needs its own identity, not a shared account. Shared identities destroy accountability. Source: PDF Chapter 23 - Non-human identity management; see also NIST SP 800-207 (Zero Trust Architecture) and OWASP LLM Top 10 2026 LLM01 (Prompt Injection) as a non-human identity attack vector.
+
+Non-human identity management is a growing domain where each non-human identity (workload, service, agent, tool) must have its own identity with scoped permissions. Shared accounts destroy accountability because you cannot trace which identity performed which action — the exam expects you to identify scenarios where shared identities are present and select the answer that assigns unique identities. In agentic systems, non-human identities can outnumber human identities by orders of magnitude, and the exam tests whether you understand the scaling implications for access control and audit logging.
 
 Classification of human vs. non-human identities (workloads, agents, services, tools): non-human identities need their own credentials, owners, and lifecycle. Identity architectures for non-repudiation and verified accountability: actions must be attributable to an identity that cannot later deny them. Machine-to-Machine (M2M) authentication protocols and API tokens: OAuth 2.0 client credentials, mutual TLS, and signed tokens authenticate services; tokens should be scoped and short-lived. Federated identities, MFA, and SSO: federation lets users sign in through a central provider; MFA adds a second factor; SSO reduces credential sprawl. Secrets and key management for AI platforms: keys and credentials belong in a secrets manager and must not appear in prompts, notebooks, or logs.
 
@@ -409,7 +426,9 @@ Secrets and key management for AI platforms cover model API keys, database crede
 
 Know the distinction between human and non-human identity and that agents need their own identity. Expect questions on short-lived scoped tokens versus long-lived keys, and on where secrets must not appear.
 
-**Deep analysis.** Principle of Least Privilege means each identity has only the access needed for its task. Separation of Duties means no single identity can complete a sensitive process alone; for example, the person who can deploy a model should not be the only person who can approve it. For agentic workflows, least privilege means an agent receives permissions scoped to the current task, not a standing administrator role.
+**Deep analysis.** Principle of Least Privilege means each identity has only the access needed for its task. Separation of Duties means no single identity can complete a sensitive process alone; for example, the person who can deploy a model should not be the only person who can approve it. For agentic workflows, least privilege means an agent receives permissions scoped to the current task, not a standing administrator role. Source: PDF Chapter 24 - Least privilege and separation of duties; see also NIST SP 800-53 AC-6 (least privilege) and OWASP LLM Top 10 2026 LLM02 (Hallucination) as a misapplied control.
+
+Least privilege and separation of duties are foundational IAM principles that the exam returns to in multiple contexts. The exam presents scenarios and asks whether least privilege or separation of duties applies — the correct answer always scopes permissions to the minimum necessary for the task. For agentic workflows, a standing administrator role is a common trap: the correct answer scopes the agent's permissions to the current task only, not a standing role that persists beyond the task. Misapplying least privilege (e.g., giving too broad access "just in case") is tested as an incorrect answer.
 
 Authorization methodologies and Just-in-Time (JIT) access (RBAC, ABAC, PBAC): RBAC grants by role; ABAC by attributes; PBAC by policy evaluated at decision time; JIT grants temporary elevated access. Execution boundaries and API scope limitations: limit which tools an agent can call and with which parameters. A file tool permits read in one directory and blocks delete entirely, enforced on every call. Prevention of excessive agency, over-delegation, and lateral movement by autonomous agents: agents should not hold more authority than the task needs, and should not reach systems outside their scope.
 
@@ -421,7 +440,9 @@ Excessive agency is the risk that an agent does more than it should, because it 
 
 Expect scenarios where an agent is over-privileged or has delegated authority that was never intended. The correct response usually narrows scope, adds JIT credentials, and inserts an approval gate. Know the difference between RBAC, ABAC, and PBAC.
 
-**Deep analysis.** AI identity inventory lists all human and non-human identities with their owners, purposes, permissions, and status. Agents and service accounts are often missing from inventories, which is where orphaned or over-privileged identities hide.
+**Deep analysis.** AI identity inventory lists all human and non-human identities with their owners, purposes, permissions, and status. Agents and service accounts are often missing from inventories, which is where orphaned or over-privileged identities hide. Source: PDF Chapter 25 - AI identity inventory; see also NIST SP 800-207 (Zero Trust) asset inventory requirements and MITRE ATLAS T1560 (identity-related vulnerabilities).
+
+AI identity inventory is the foundation for all subsequent IAM controls — without a complete and accurate inventory, no least privilege or separation of duties policy can be effectively enforced. The exam describes inventories that are incomplete or out of date, and asks what gap or risk exists. Agents and service accounts are the most commonly missing entries, and orphaned identities (no assigned owner) and over-privileged identities (more permissions than needed) are the specific risks the exam expects you to recognize.
 
 Provisioning and deprovisioning transitions: access is granted when needed and removed when not. When an agent is retired, its tokens, secrets, and scheduled jobs are removed as part of the decommission checklist. Periodic access reviews and Identity Security Posture Management (ISPM): reviews confirm continued need; ISPM continuously checks identity configuration for risky combinations such as an agent with both data read access and unrestricted outbound network access, a combination that enables exfiltration.
 

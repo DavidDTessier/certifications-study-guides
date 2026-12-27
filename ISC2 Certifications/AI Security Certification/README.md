@@ -49,7 +49,7 @@ The overview suggests a seven-week sequence. Readiness targets in this guide are
 | Domains | 6 |
 | Objectives covered | 41 of 41 |
 | Outline topics covered | 197 of 197 |
-| Practice questions | 88 (Domain 1 has 13; Domains 2–6 have 15 each) |
+| Practice questions | 132 (Domains 1 and 2 have 36 each; Domains 3–6 have 15 each) |
 | Diagrams | 20 Mermaid diagrams and 10 images |
 | Key terms | 149 (Domains 1–5 have 22–32 each; Domain 6 has 11) |
 | Common misconceptions | 62 (10–12 per domain) |
@@ -58,6 +58,7 @@ The overview suggests a seven-week sequence. Readiness targets in this guide are
 | Case study | 4 linked cases and 16 questions in [CASE-STUDY.md](CASE-STUDY.md) |
 | Exam blueprint | 160-item timed plan in [EXAM-BLUEPRINT.md](EXAM-BLUEPRINT.md) |
 | Coverage matrix | 41 objectives and 197 topics mapped in [COVERAGE.md](COVERAGE.md) |
+| Source PDF reference | "Unofficial Study Guide: ISC2 AI Security Certification Pilot Exam", Vijayamurugan P & Claude (CC BY-SA 4.0, November 2026). Free to share and adapt. 444 pages, 6 domains, 41 subsections, 2 full practice exams. |
 
 ## Coverage status
 
@@ -73,6 +74,7 @@ This guide is a living document. All 41 objectives and 197 topics in the officia
 - Community guides reviewed for cross-checking:
   - *AI Security Study Guide (Unofficial)*, Christopher Mosby / Movaci, Edition 1.2.4, December 2026
   - *AI Security Study Guide — Complete edition*, Thameem Ansari, Version V1, November 2026
+- Source study guide: "Unofficial Study Guide: ISC2 AI Security Certification Pilot Exam", Vijayamurugan P & Claude (CC BY-SA 4.0, November 2026). Free to share and adapt under the same license. 444 pages, 6 domains, 41 subsections, 197 outline topics.
 
 Per-domain grounding sources are listed at the bottom of each domain file.
 
